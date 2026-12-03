@@ -205,6 +205,203 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);verti
 th{font-weight:700;color:var(--redt);border-bottom:1.5px solid var(--red)}
 td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
 .conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:2px 10px;font:500 14px var(--mono)}
+
+[hidden]{display:none!important}
+/* materi */
+.mat{display:grid;grid-template-columns:250px minmax(0,1fr);gap:44px;align-items:start}
+.toc{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:4px 6px 12px 0;font-size:14px}
+.toc h3{font-size:22px}
+.toc .note{margin:4px 0 6px}
+.tbar{height:6px;background:var(--grey);margin-bottom:10px}.tbar i{display:block;height:100%;background:var(--red)}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:5px 8px;border-radius:4px;color:var(--ink);text-decoration:none;line-height:1.3}
+.toc .tl1>li>a{font-weight:700;margin-top:6px}
+.toc .sub a{padding-left:18px;color:var(--mut);font-size:13.5px}
+.toc a:hover{background:var(--grey)}
+.toc a.on{background:var(--soft);color:var(--redt)}
+.toc a.done::after{content:" ✓";color:var(--redt)}
+.mtx{max-width:900px}
+.mintro{border-bottom:1.5px solid var(--red);padding-bottom:14px}
+.mintro p{font-size:17px}
+.bab{margin-top:30px;padding-top:24px;border-top:3px solid var(--ink)}
+.bno{color:var(--redt);font-weight:700;font-size:15px}
+.bh h2{font-size:clamp(34px,4.4vw,48px);margin:4px 0 8px}
+.lead{font-size:18px;color:var(--mut);margin-bottom:4px}
+.mtx h3{font-size:clamp(24px,2.6vw,30px);margin:38px 0 10px;scroll-margin-top:16px}
+.mtx h4{font-size:17px;margin:18px 0 6px}
+.mtx p,.mtx li,.mtx dd{font-size:17px;line-height:1.65}
+.mtx .note,.mtx .note li{font-size:14.5px}
+.ana{background:var(--grey);padding:14px 16px;margin:14px 0;border-radius:4px;font-size:16.5px}
+.ana>b:first-child{display:block;color:var(--redt);font-size:14px}
+.ingat{border:1.5px solid var(--red);background:var(--soft);padding:14px 16px;margin:18px 0;font-size:16.5px}
+.ingat>b:first-child{display:block;font:800 21px var(--disp);margin-bottom:4px}
+.ingat ul{margin:4px 0 0;padding-left:1.2em}
+.box2{border:1.5px dashed var(--line);padding:12px 16px;margin:14px 0;font-size:16.5px}
+.box2 table{margin:8px 0}
+.peng{display:inline-block;font-size:12px;font-weight:700;border:1.5px solid var(--redt);color:var(--redt);border-radius:999px;padding:0 8px;line-height:20px;vertical-align:1px;white-space:nowrap}
+.defs{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:10px 18px;margin:12px 0}
+.defs dt{font-weight:700;font-size:17px}
+.defs dd{margin:0}
+.defs .sub{margin:6px 0 0;padding-left:1.1em}
+.defs .sub li{font-size:15.5px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));border-top:3px solid var(--red);margin:20px 0 12px}
+.tl>div{position:relative;padding:14px 14px 4px 0}
+.tl>div::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--red)}
+.tl b{display:block}
+.tl span{font-size:15px;display:block}
+.fig2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:center;margin:16px 0}
+.fig2 svg{width:100%;height:auto;display:block}
+.parts{margin:0;padding-left:1.5em}
+.mtx .parts li{font-size:15.5px;margin:3px 0;line-height:1.45}
+.stackbar{display:flex;min-height:46px;margin:12px 0;font-weight:700;font-size:14px}
+.stackbar span{display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6px;line-height:1.1}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));gap:12px;margin:12px 0}
+.cards3>div{border:1.5px solid var(--line);padding:12px 14px}
+.cards3 h4{margin:0 0 4px}
+.mtx .cards3 p{font-size:15.5px;margin:0}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16em),1fr));gap:14px 24px;margin:12px 0;align-items:start}
+.pc h4{margin:0 0 4px}
+.pc ul{margin:0;padding-left:1.2em}
+.pc pre{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.flow>div{flex:1 1 9em;border:1.5px solid var(--ink);padding:10px 12px;display:grid;gap:2px;align-content:start}
+.flow>div.hl{background:var(--red);border-color:var(--red);color:#160a06}
+.flow span{font-size:14px}
+.flow>i{align-self:center;font-style:normal;font-weight:800;color:var(--redt)}
+.flow-mem{border:1.5px dashed var(--ink);padding:8px 12px}
+.regs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));border:1.5px solid var(--ink);margin:12px 0}
+.regs>div{padding:12px;display:grid;gap:4px;border-right:1px solid var(--line)}
+.regs>div:last-child{border-right:0}
+.regs b{font-family:var(--mono);font-size:14px}
+.regs span{font-size:15.5px}
+.lanes{margin:14px 0;display:grid;gap:8px}
+.ln{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:10px;align-items:center}
+.lt{display:flex;min-height:42px;gap:2px}
+.lt span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;padding:2px 4px;text-align:center;line-height:1.15}
+.k1{background:var(--ink);color:var(--bg)}
+.k2{background:var(--red);color:#160a06}
+.k3{background:var(--grey);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.sw{display:inline-block;width:12px;height:12px;margin:0 5px 0 10px;vertical-align:-1px}
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:0;margin:10px 0;list-style:none;counter-reset:s}
+.mtx .steps4 li{border-top:3px solid var(--ink);padding:6px 4px 0;font-size:15px;line-height:1.4;counter-increment:s}
+.steps4 li::before{content:counter(s);display:block;font:800 22px var(--disp);color:var(--redt)}
+.pcie{display:grid;gap:6px;margin:12px 0}
+.pcie>div{display:grid;grid-template-columns:3em minmax(0,1fr);gap:10px;align-items:center;font-family:var(--mono)}
+.lanebar{display:block;height:16px;width:calc(var(--n)/16*100%);background:repeating-linear-gradient(90deg,var(--ink) 0 calc(100%/var(--n) - 3px),transparent 0 calc(100%/var(--n)))}
+.layers{display:grid;gap:4px;margin:14px 0;max-width:560px}
+.layers>div{border:1.5px solid var(--ink);padding:10px 14px;text-align:center;font-weight:600}
+.layers .thin{border-style:dashed;font-weight:500;font-size:15px}
+.layers .hl{background:var(--ink);color:var(--bg)}
+.sched{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;margin:16px 0}
+.sched .sn{border:1.5px solid var(--ink);padding:10px 8px;text-align:center;font-weight:700}
+.sched .sn.hl{background:var(--red);border-color:var(--red);color:#160a06}
+.sched .sa{font-size:13px;text-align:center;color:var(--redt);font-weight:700;line-height:1.2}
+.sched .sa small{color:var(--mut);font-weight:500}
+.sched .sa::after{content:"→";display:block;font-size:20px}
+.sched .sside{grid-column:3;display:grid;gap:4px}
+.sched .sside .sa::after{content:"⇅"}
+.sched .sside .sn{border-style:dashed;font-weight:600}
+.gblock{margin:14px 0}
+.gblock h4{margin:0 0 4px}
+.gantt{display:flex;height:42px;margin-top:6px}
+.gantt span{display:flex;align-items:center;justify-content:center;font:700 13px var(--mono);box-shadow:inset -2px 0 0 var(--bg);overflow:hidden}
+.gtime{position:relative;height:20px;font:500 12px var(--mono);color:var(--mut);margin-bottom:4px}
+.gtime span{position:absolute;top:2px;transform:translateX(-50%)}
+.gtime span:first-child{transform:none}
+.gtime span:last-child{transform:translateX(-100%)}
+.mtx .gm{font-size:15px;margin:2px 0}
+.p0,.pdot.p0{background:var(--ink);color:var(--bg)}
+.p1,.pdot.p1{background:var(--red);color:#160a06}
+.p2,.pdot.p2{background:var(--mut);color:var(--bg)}
+.p3,.pdot.p3{background:var(--line);color:var(--ink)}
+.p4,.pdot.p4{background:var(--redt);color:var(--bg)}
+.p5,.pdot.p5{background:var(--grey);color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.idle{background:repeating-linear-gradient(45deg,var(--grey) 0 5px,var(--bg) 5px 10px);color:var(--mut)}
+.pdot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.mt tr.avg td{font-weight:700;border-top:1.5px solid var(--ink)}
+.pmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0;align-items:start}
+.pmap h4{margin:0 0 6px;font-size:14px}
+.pmap ol{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+.mtx .pmap li{border:1px solid var(--line);padding:3px 8px;font:500 14px/1.5 var(--mono)}
+.m0{background:var(--ink);color:var(--bg)}
+.m1{background:var(--red);color:#160a06}
+.mtx .pmap .m2{border-style:dashed;border-color:var(--ink)}
+.m3{background:var(--mut);color:var(--bg)}
+.xflow{display:grid;gap:6px;margin:14px 0;max-width:660px}
+.xflow .sn{border:1.5px solid var(--ink);padding:8px 12px;text-align:center;font-weight:600}
+.xflow .hl{background:var(--red);border-color:var(--red);color:#160a06}
+.xflow>i{text-align:center;font-style:normal;color:var(--redt);font-weight:800}
+.xflow .br{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}
+.xflow .br>div{border:1px dashed var(--ink);padding:8px 10px;font-size:15px}
+.pv{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch;margin:12px 0}
+.pv span{display:grid;justify-items:center;border:1.5px solid var(--ink);padding:6px 10px;min-width:3.2em}
+.pv b{font:700 20px var(--mono)}
+.pv small{font-size:13px;color:var(--mut)}
+.pv em{align-self:center;font-style:normal;font-weight:600;margin-left:8px}
+.pv.bin span{min-width:2.9em;padding:6px 4px}
+.pv.bin b{font-size:17px}
+.cnt{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.2em,1fr));gap:4px;margin:10px 0}
+.cnt>div{border:1px solid var(--line);padding:6px 8px;display:grid;font:500 13px/1.45 var(--mono)}
+.cnt b{font:800 20px var(--disp)}
+.cnt sub{color:var(--mut)}
+.ex3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:12px;margin:12px 0}
+.ex3 h4{margin:0 0 4px}
+.ex3 pre{margin:0}
+.rule{width:auto}
+.tight{margin:0;padding-left:1.3em}
+.mtx .tight li{font-size:15.5px;line-height:1.5}
+.mtx .conv{margin:12px 0}
+.tool{border:2px solid var(--ink);padding:16px 18px;margin:22px 0}
+.tool h4{margin:0 0 2px;font:800 23px var(--disp)}
+.tctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end;margin:10px 0 12px}
+.tctl label{display:grid;gap:4px;font-weight:600;font-size:14px}
+.tctl input,.tctl select{font:600 16px var(--mono);min-height:44px;padding:6px 10px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg);width:9.5em}
+.tctl input[type=number]{width:6em}
+.seg{display:inline-flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;border:0;border-right:1px solid var(--line);background:var(--bg);font-weight:700}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.raid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:10px 0}
+.disk{display:grid;gap:3px}
+.disk button{min-height:44px;border:1.5px solid var(--ink);background:var(--bg);border-radius:4px;font-weight:700;font-size:13px;padding:2px}
+.disk.bad button{background:var(--red);border-color:var(--red);color:#160a06}
+.blk{font:600 13px var(--mono);text-align:center;padding:7px 0;background:var(--grey);border:1px solid var(--line)}
+.blk.par{background:var(--soft);color:var(--redt);border-color:var(--red)}
+.disk.bad .blk{opacity:.35;text-decoration:line-through}
+.mtx .rout{font-size:16px}
+.okt{font-weight:800}
+.badt{color:var(--redt);font-weight:800}
+.ptab{width:auto}
+.ptab input{width:5em;font:600 15px var(--mono);min-height:40px;padding:4px 6px;border:1.5px solid var(--ink);border-radius:4px;background:var(--bg)}
+.ptab td,.ptab th{padding:4px 8px 4px 0;border:0}
+.ptab button{min-height:36px;border:1px solid var(--line);background:var(--bg);border-radius:4px;font-size:13px}
+.bits{font:600 17px var(--mono);overflow-wrap:anywhere}
+.bpg{background:var(--ink);color:var(--bg);padding:2px 3px}
+.bof{background:var(--red);color:#160a06;padding:2px 3px}
+.cvr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9em),1fr));gap:6px;margin:4px 0 12px}
+.cvr>div{border:1.5px solid var(--ink);padding:8px 10px;display:grid}
+.cvr>div.src{background:var(--grey)}
+.cvr small{color:var(--mut);font-weight:600}
+.cvr b{font:700 19px var(--mono);overflow-wrap:anywhere}
+.cvs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19em),1fr));gap:12px}
+.cvs h4{margin:0 0 4px}
+.cvs pre{margin:0}
+.mtx .cah{font-size:18px}
+.nand{display:grid;margin:10px 0}
+.nr{display:grid;grid-template-columns:4em minmax(0,1fr);gap:2px 14px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.nr>b{font:800 22px var(--disp)}
+.lv{display:flex;gap:2px;height:22px}
+.lv span{flex:1}
+.mtx .nr p{grid-column:2;margin:0;font-size:15px}
+.cek{border-top:1.5px solid var(--red);margin-top:28px;padding-top:12px}
+.cek h4{font:800 23px var(--disp);margin:0 0 6px}
+.cek details{border-bottom:1px dashed var(--line);padding:4px 0}
+.cek summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;font-size:16.5px}
+.mtx .cek details p{margin:0 0 10px;padding-left:16px}
+.bend{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media(max-width:900px){.mat{grid-template-columns:minmax(0,1fr);gap:14px}.toc{position:static;max-height:none;border:1.5px solid var(--red);padding:12px}.toc .sub{display:none}.toc .tl1{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14em),1fr));gap:0 10px}}
+@media(max-width:860px){.fig2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.defs{grid-template-columns:minmax(0,1fr);gap:2px}.defs dd{margin-bottom:10px}.ln{grid-template-columns:minmax(0,1fr);gap:4px}.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}.sched{grid-template-columns:minmax(0,1fr)}.sched .sa::after{content:"↓"}.sched>:nth-child(n+4){order:2}.sched .sside{grid-column:1;order:1}.pmap{grid-template-columns:minmax(0,1fr)}.xflow .br{grid-template-columns:minmax(0,1fr)}.mtx p,.mtx li,.mtx dd{font-size:16px}.tool{padding:14px 12px}.lt span{font-size:12px}}
 /* modal */
 .modal{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:grid;place-items:center;padding:16px;z-index:20}
 .modal[hidden]{display:none}
@@ -230,6 +427,7 @@ td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
     </div>
     <nav class="tabs" aria-label="Bagian">
       <a href="#kuis" data-v="kuis">Kuis</a>
+      <a href="#materi" data-v="materi">Materi</a>
       <a href="#latihan-npm" data-v="latihan-npm">Latihan slide (NPM)</a>
       <a href="#ringkasan" data-v="ringkasan">Ringkasan</a>
     </nav>
@@ -279,6 +477,7 @@ td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
         <div class="legend" id="tLeg"></div>
       </div>
       <button class="btn pri wide" id="start" type="button">Mulai kuis</button>
+      <p class="note" style="margin:-4px 0 0">Belum siap? <a href="#materi">Baca materi lengkap</a> dulu.</p>
       <button class="btn red" id="redo" type="button" hidden></button>
       <div class="hist" id="hist"></div>
       <p class="kbd">Pintasan: <b>A–E</b> atau <b>1–5</b> pilih jawaban · <b>Enter</b> periksa/lanjut · <b>←</b> <b>→</b> pindah soal · <b>R</b> ragu-ragu</p>
@@ -335,10 +534,726 @@ td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
   </div>
 </section>
 
+<!-- ===== MATERI ===== -->
+<section class="view wrap" id="v-mat" hidden>
+<div class="mat">
+<aside class="toc" id="toc" aria-label="Daftar isi materi"></aside>
+<article class="mtx" id="mtx">
+<div class="mintro">
+  <h2>Materi lengkap Pertemuan 8–14</h2>
+  <p>Bacaan ini menjelaskan ulang isi slide dengan bahasa sederhana, lengkap dengan analogi, contoh hitungan, diagram, dan alat coba sendiri. Kotak <b>Ingat untuk kuis</b> berisi hal yang paling sering ditanyakan. Bagian berlabel <span class="peng">Pengayaan</span> tidak tertulis langsung di slide, tetapi membantu memahami atau menjawab soal hitungan.</p>
+</div>
+
+<!-- ================= BAB 1 ================= -->
+<section class="bab" id="m-mem" data-t="mem">
+<header class="bh"><span class="bno">Bab 1 · Pertemuan 8–9</span><h2>Memori eksternal</h2>
+<p class="lead">Setelah membaca bab ini kamu bisa menjelaskan fungsi media penyimpanan jangka panjang, cara kerja HDD, RAID, SSD, memori optik, pita magnetik, serta arah tren penyimpanan.</p></header>
+
+<h3 id="m-mem-dasar">1.1 Apa itu memori eksternal?</h3>
+<p>Komputer punya dua jenis "tempat menyimpan". <b>Memori utama (RAM)</b> sangat cepat tetapi <b>volatile</b>: isinya hilang begitu listrik mati. <b>Memori eksternal</b> sebaliknya bersifat <b>non-volatile</b>: data tetap tersimpan walaupun daya dimatikan, sehingga dipakai untuk <b>penyimpanan jangka panjang</b>. Memori eksternal <i>melengkapi</i> RAM, bukan menggantikannya.</p>
+<div class="ana"><b>Analogi</b> RAM itu seperti meja belajar: kecil, semua yang sedang dikerjakan ada di sana dan cepat diambil, tetapi dibersihkan setiap kamu pulang. Memori eksternal itu lemari dan rak buku: lebih lambat dijangkau, tetapi barangnya tetap ada besok pagi.</div>
+<p>Contoh memori eksternal di materi: <b>HDD, SSD, RAID, memori optik, dan pita magnetik</b>.</p>
+<h4>Sejarah singkat</h4>
+<div class="tl">
+  <div><b>1950-an</b><span>Drum magnetik dan pita. Media generasi awal dengan kapasitas terbatas.</span></div>
+  <div><b>1980-an</b><span>Hard Disk Drive (HDD) menjadi standar industri: akses acak yang cepat dan kapasitas besar.</span></div>
+  <div><b>2000-an</b><span>Solid State Drive (SSD) hadir menggantikan komponen mekanik: kecepatan dan keandalan tinggi.</span></div>
+</div>
+
+<h3 id="m-mem-hdd">1.2 Hard Disk Drive (HDD)</h3>
+<p>HDD menyimpan data pada <b>piringan logam berlapis bahan magnetik</b>. Setiap bit disimpan sebagai <b>orientasi magnet</b> yang mewakili 0 atau 1. Piringan berputar <b>5400–15000 rpm</b> (putaran per menit), sementara <b>kepala baca/tulis</b> melayang sangat dekat di atas permukaannya. HDD banyak dipakai di komputer pribadi dan server.</p>
+<div class="ana"><b>Analogi</b> Bayangkan pemutar piringan hitam. Piringan berputar terus, dan jarum (head) dipindahkan ke jalur lagu yang diinginkan. Bedanya, HDD tidak hanya membaca tetapi juga menulis, dan putarannya jauh lebih cepat.</div>
+<div class="fig2">
+<svg viewBox="0 0 520 330" role="img" aria-label="Diagram bagian-bagian hard disk dilihat dari atas">
+  <rect x="8" y="8" width="504" height="314" rx="18" fill="var(--grey)" stroke="var(--ink)" stroke-width="2"/>
+  <circle cx="200" cy="165" r="140" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+  <g fill="none" stroke="var(--line)" stroke-width="1.5"><circle cx="200" cy="165" r="122"/><circle cx="200" cy="165" r="104"/><circle cx="200" cy="165" r="86"/><circle cx="200" cy="165" r="68"/><circle cx="200" cy="165" r="50"/></g>
+  <path d="M 319.4 154.6 A 120 120 0 0 1 318.2 189.0 L 300.9 185.4 A 102 102 0 0 0 301.9 155.6 Z" fill="var(--red)" opacity=".75"/>
+  <circle cx="200" cy="165" r="22" fill="var(--ink)"/><circle cx="200" cy="165" r="8" fill="var(--bg)"/>
+  <line x1="440" y1="268" x2="318" y2="170" stroke="var(--ink)" stroke-width="14" stroke-linecap="round"/>
+  <rect x="300" y="160" width="22" height="16" rx="3" fill="var(--red)" stroke="var(--ink)" stroke-width="2" transform="rotate(38 311 168)"/>
+  <circle cx="440" cy="268" r="26" fill="var(--ink)"/><circle cx="440" cy="268" r="9" fill="var(--grey)"/>
+  <rect x="470" y="34" width="30" height="26" fill="var(--ink)"/><rect x="470" y="74" width="30" height="40" fill="var(--mut)"/>
+  <rect x="24" y="270" width="120" height="38" fill="none" stroke="var(--ink)" stroke-dasharray="6 4"/>
+  <g font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle">
+    <g><circle cx="82" cy="58" r="14" fill="var(--red)"/><text x="82" y="63" fill="#160a06">1</text></g>
+    <g><circle cx="352" cy="130" r="14" fill="var(--red)"/><text x="352" y="135" fill="#160a06">2</text></g>
+    <g><circle cx="200" cy="120" r="14" fill="var(--red)"/><text x="200" y="125" fill="#160a06">3</text></g>
+    <g><circle cx="282" cy="200" r="14" fill="var(--red)"/><text x="282" y="205" fill="#160a06">4</text></g>
+    <g><circle cx="392" cy="198" r="14" fill="var(--red)"/><text x="392" y="203" fill="#160a06">5</text></g>
+    <g><circle cx="482" cy="300" r="14" fill="var(--red)"/><text x="482" y="305" fill="#160a06">6</text></g>
+    <g><circle cx="446" cy="47" r="14" fill="var(--red)"/><text x="446" y="52" fill="#160a06">7</text></g>
+    <g><circle cx="446" cy="94" r="14" fill="var(--red)"/><text x="446" y="99" fill="#160a06">8</text></g>
+    <g><circle cx="84" cy="289" r="14" fill="var(--red)"/><text x="84" y="294" fill="#160a06">9</text></g>
+  </g>
+</svg>
+<ol class="parts">
+  <li><b>Platter (disk)</b>: piringan dengan lapisan magnetik.</li>
+  <li><b>Track &amp; sector</b>: lokasi logis data. Track = lingkaran konsentris, sector = potongan dari track (bagian merah).</li>
+  <li><b>Spindle</b>: memutar piringan pada kecepatan tertentu.</li>
+  <li><b>Read/write head</b>: membaca dan menulis data.</li>
+  <li><b>Actuator arm</b>: memposisikan head ke track tujuan.</li>
+  <li><b>Actuator</b>: menggerakkan lengan head.</li>
+  <li><b>Power connector</b>: sambungan daya.</li>
+  <li><b>Data connector</b>: sambungan data, misalnya SATA.</li>
+  <li><b>PCB/controller</b>: rangkaian pengendali HDD (di sisi bawah drive).</li>
+</ol>
+</div>
+<p class="note">Hafalkan pasangannya: <b>spindle memutar piringan</b>, <b>actuator menggerakkan arm</b>, <b>arm memposisikan head</b>, <b>head membaca/menulis</b>.</p>
+
+<h3 id="m-mem-kinerja">1.3 Kinerja HDD: seek, rotasi, transfer</h3>
+<p>Untuk membaca satu blok data, HDD melewati tiga tahap. Total waktunya menentukan performa perangkat.</p>
+<div class="stackbar" aria-label="Komponen waktu akses HDD">
+  <span style="flex:4;background:var(--ink);color:var(--bg)">Seek time</span><span style="flex:4.2;background:var(--red);color:#160a06">Rotational delay</span><span style="flex:1.3;background:var(--line);color:var(--ink)">Transfer</span>
+</div>
+<dl class="defs">
+  <dt>Seek time</dt><dd>Waktu <b>memindahkan head</b> ke posisi (track) data. Seperti memindahkan jarum ke jalur lagu.</dd>
+  <dt>Rotational delay</dt><dd>Waktu <b>menunggu sektor</b> yang dituju berputar sampai berada di bawah head. Head sudah di track yang benar, tinggal menunggu.</dd>
+  <dt>Transfer rate</dt><dd><b>Jumlah data yang dibaca per detik</b> setelah sektor ditemukan.</dd>
+</dl>
+<div class="box2"><span class="peng">Pengayaan</span> <b>Menghitung rata-rata rotational delay.</b> Satu putaran butuh 60 detik ÷ rpm. Rata-rata kita menunggu <b>setengah putaran</b>.
+<div class="scroll"><table><thead><tr><th>Kecepatan</th><th class="n">1 putaran</th><th class="n">Rata-rata rotational delay</th></tr></thead><tbody>
+<tr><td>5400 rpm</td><td class="n">11,11 ms</td><td class="n">5,56 ms</td></tr>
+<tr><td>7200 rpm</td><td class="n">8,33 ms</td><td class="n">4,17 ms</td></tr>
+<tr><td>10000 rpm</td><td class="n">6,00 ms</td><td class="n">3,00 ms</td></tr>
+<tr><td>15000 rpm</td><td class="n">4,00 ms</td><td class="n">2,00 ms</td></tr></tbody></table></div>
+Contoh: 6000 rpm → 60 000 ms ÷ 6000 = 10 ms per putaran → rata-rata 5 ms.</div>
+
+<h3 id="m-mem-modern">1.4 Teknologi HDD modern, keunggulan, keterbatasan</h3>
+<div class="cards3">
+  <div><h4>Helium drive</h4><p>Drive diisi helium yang lebih ringan dari udara, sehingga <b>hambatan udara</b> pada piringan berkurang.</p></div>
+  <div><h4>SMR</h4><p><i>Shingled Magnetic Recording</i>: track magnetik ditulis <b>saling tumpang tindih</b> seperti susunan genteng, sehingga kepadatan naik.</p></div>
+  <div><h4>HAMR</h4><p><i>Heat Assisted Magnetic Recording</i>: <b>pemanasan lokal</b> sesaat membantu menulis bit pada media berkerapatan sangat tinggi.</p></div>
+</div>
+<p>Ketiga teknologi ini mendukung HDD berkapasitas <b>puluhan TB</b> (slide versi lama menyebut "hingga 20 TB"; kapasitas terus bertambah).</p>
+<div class="pc"><div><h4>Keunggulan HDD</h4><ul><li>Kapasitas besar.</li><li>Harga per GB rendah.</li></ul></div><div><h4>Keterbatasan HDD</h4><ul><li>Lebih lambat daripada SSD.</li><li>Sensitif guncangan karena ada komponen mekanik.</li></ul></div></div>
+
+<h3 id="m-mem-raid">1.5 RAID</h3>
+<p><b>RAID (Redundant Array of Independent Disks)</b> menggabungkan beberapa disk menjadi <b>satu unit logis</b>. Sistem operasi melihatnya seperti satu disk besar, padahal di dalamnya ada beberapa disk yang bekerja sama. RAID memakai tiga teknik dasar:</p>
+<dl class="defs">
+  <dt>Striping</dt><dd>Data dibagi menjadi blok dan disebar ke beberapa disk agar dibaca/ditulis <b>paralel</b>, sehingga <b>throughput naik</b>. <i>Analogi: tugas kelompok membaca buku, tiap anggota membaca satu bab, jadi selesai lebih cepat.</i></dd>
+  <dt>Mirroring</dt><dd>Menyimpan <b>salinan data</b> pada disk berbeda. <i>Analogi: memfotokopi catatan; kalau satu hilang, masih ada salinannya.</i></dd>
+  <dt>Parity</dt><dd>Menyimpan <b>informasi hasil perhitungan</b> yang bisa dipakai untuk <b>merekonstruksi</b> data jika satu disk gagal.</dd>
+</dl>
+<div class="box2"><span class="peng">Pengayaan</span> <b>Cara kerja parity dengan XOR.</b> Misalkan disk A berisi <code>1011</code> dan disk B berisi <code>0110</code>. Parity P = A XOR B = <code>1101</code> (bit sama → 0, bit beda → 1). Jika disk B rusak, isinya dihitung ulang: A XOR P = <code>1011</code> XOR <code>1101</code> = <code>0110</code>. Data B kembali tanpa menyimpan salinan penuh.</div>
+<h4>Level RAID 0–6</h4>
+<div class="scroll"><table class="stack"><thead><tr><th>Level</th><th>Teknik</th><th>Tahan gagal</th><th>Kapasitas efektif (n disk)</th><th>Catatan</th></tr></thead><tbody>
+<tr><td>RAID 0</td><td>Striping</td><td>0 disk</td><td>n × ukuran</td><td>Paling cepat, tetapi satu disk rusak = semua data hilang.</td></tr>
+<tr><td>RAID 1</td><td>Mirroring</td><td>Selama satu salinan selamat</td><td>1 × ukuran</td><td>Aman, kapasitas efektif berkurang (2 disk → separuhnya).</td></tr>
+<tr><td>RAID 2</td><td>Bit-level + kode Hamming</td><td>—</td><td>—</td><td>Kompleks, jarang digunakan.</td></tr>
+<tr><td>RAID 3</td><td>Byte-level + satu disk parity</td><td>1 disk</td><td>(n−1) × ukuran</td><td>Jarang digunakan.</td></tr>
+<tr><td>RAID 4</td><td>Block-level + disk parity khusus</td><td>1 disk</td><td>(n−1) × ukuran</td><td>Disk parity jadi bottleneck: setiap penulisan memperbaruinya.</td></tr>
+<tr><td>RAID 5</td><td>Block-level + parity terdistribusi</td><td>1 disk</td><td>(n−1) × ukuran</td><td>Parity disebar ke semua disk; seimbang antara performa, kapasitas, dan keandalan.</td></tr>
+<tr><td>RAID 6</td><td>Dual parity terdistribusi</td><td>2 disk</td><td>(n−2) × ukuran</td><td>Bertahan walau dua disk gagal bersamaan.</td></tr>
+</tbody></table></div>
+<p class="note">Rumus kapasitas efektif adalah <span class="peng">Pengayaan</span> yang diturunkan dari cara kerja tiap level. Jumlah disk minimum yang umum: RAID 0 dan 1 = 2 disk, RAID 5 = 3 disk, RAID 6 = 4 disk.</p>
+<div class="tool" id="w-raid">
+  <h4>Coba sendiri: simulator RAID</h4>
+  <p class="note">Pilih level dan jumlah disk, lalu klik nama disk untuk merusaknya. Lihat apakah data masih selamat.</p>
+  <div class="tctl">
+    <div class="seg" id="raidLv" role="group" aria-label="Level RAID"></div>
+    <label>Jumlah disk <input type="number" id="raidN" min="2" max="8" value="4"></label>
+    <label>Ukuran tiap disk <select id="raidS"><option value="1">1 TB</option><option value="2" selected>2 TB</option><option value="4">4 TB</option></select></label>
+  </div>
+  <div class="raid" id="raidGrid"></div>
+  <p class="rout" id="raidOut" aria-live="polite"></p>
+</div>
+<h4>Contoh penerapan (dari slide)</h4>
+<ul>
+  <li><b>NAS</b> dapat memakai RAID 1, 5, 6, atau skema lain sesuai kebutuhan dan jumlah disk.</li>
+  <li><b>Server penyimpanan</b> dapat memilih RAID 6 agar tahan kegagalan dua disk.</li>
+  <li><b>Server akademik</b> dapat memakai RAID 1 untuk redundansi sederhana.</li>
+</ul>
+<div class="ingat"><b>Ingat untuk kuis</b> RAID meningkatkan <b>ketersediaan</b>, tetapi <b>bukan pengganti backup</b>. Jika file terhapus tidak sengaja, terkena ransomware, atau rusak, kerusakan itu ikut tersalin atau tersebar ke semua disk. Backup terpisah tetap diperlukan.</div>
+
+<h3 id="m-mem-ssd">1.6 Solid State Drive (SSD)</h3>
+<p><b>SSD</b> adalah media penyimpanan berbasis <b>semikonduktor (NAND flash memory)</b> yang menyimpan data secara non-volatile, <b>tanpa komponen mekanik</b>. Data disimpan dalam sel memori elektronik sebagai <b>keadaan muatan listrik</b>. Karena tidak ada piringan yang berputar atau head yang bergerak, SSD <b>tidak punya seek time dan rotational delay</b>. Hasilnya: akses jauh lebih cepat dan konsumsi daya lebih rendah.</p>
+<p><b>Keunggulan umum:</b> baca/tulis cepat, tahan guncangan, senyap, dan efisien terhadap panas. Karena itu SSD kini menjadi pilihan utama untuk laptop, server, dan perangkat mobile.</p>
+<h4>Tiga komponen utama SSD</h4>
+<dl class="defs">
+  <dt>Controller (pengendali)</dt><dd>"Otak" SSD. Mengatur komunikasi <b>host–NAND</b>, koreksi error (<b>ECC</b>), <b>wear leveling</b>, dan <b>garbage collection</b>.
+    <ul class="sub"><li><b>Wear leveling</b>: sel NAND punya batas jumlah tulis, jadi controller membagi penulisan secara merata agar tidak ada sel yang cepat aus. Mirip merotasi ban mobil.</li><li><b>Garbage collection</b>: merapikan blok yang berisi data tidak terpakai supaya bisa ditulis ulang.</li><li><b>ECC</b>: mendeteksi dan membetulkan bit yang salah.</li></ul></dd>
+  <dt>Cache (DRAM atau SLC cache)</dt><dd><b>Menyangga data sementara</b> agar respons lebih cepat. Catatan: <b>tidak semua SSD punya DRAM khusus</b>.</dd>
+  <dt>NAND flash memory</dt><dd>Sel non-volatile tempat data benar-benar disimpan sebagai keadaan muatan listrik.</dd>
+</dl>
+<h4>Jenis NAND berdasarkan bit per sel</h4>
+<div class="nand" id="nandViz"></div>
+<p>Semakin banyak bit per sel, semakin banyak <b>level muatan</b> yang harus dibedakan (2<sup>bit</sup>). Selisih antar-level jadi makin tipis, sehingga kapasitas naik tetapi kecepatan dan umur tulis turun.</p>
+<h4>Antarmuka SSD</h4>
+<div class="pc"><div><h4>SATA III</h4><p>Antarmuka klasik dengan kecepatan <b>6 Gbps</b>. Ibarat jalan biasa: cukup, tetapi terbatas.</p></div><div><h4>NVMe</h4><p><i>Non-Volatile Memory Express</i>, berbasis <b>PCIe</b>: bandwidth tinggi dan latensi sangat rendah. Ibarat jalan tol banyak lajur. Standar untuk SSD performa tinggi di server dan workstation.</p></div></div>
+<p><b>Aplikasi nyata:</b> server database, laptop ultrabook, pusat data, dan sistem operasi modern. SSD mempercepat booting, memperpendek waktu muat aplikasi, dan meningkatkan efisiensi energi.</p>
+
+<h3 id="m-mem-optik">1.7 Memori optik</h3>
+<p>Memori optik memakai <b>sinar laser</b> untuk membaca dan menulis data. Jenis umumnya CD, DVD, dan Blu-ray Disc. Cocok untuk <b>distribusi konten</b> dan <b>arsip jangka panjang</b>.</p>
+<div class="scroll"><table><thead><tr><th>Jenis</th><th>Kapasitas</th><th>Keterangan</th></tr></thead><tbody>
+<tr><td>CD</td><td>± 650–700 MB</td><td>CD-ROM (baca saja), CD-R (tulis sekali), CD-RW (tulis ulang)</td></tr>
+<tr><td>DVD</td><td>4,7 GB (satu sisi, satu lapis); ± 8,5 GB (dual-layer)</td><td>Slide versi lama menulis rentang 4,7–17 GB (termasuk dua sisi)</td></tr>
+<tr><td>Blu-ray Disc</td><td>25 GB (satu lapis); 50 GB (dua lapis)</td><td>Format berlapis lebih banyak tersedia untuk kapasitas lebih tinggi</td></tr>
+</tbody></table></div>
+<div class="pc"><div><h4>Kelebihan</h4><ul><li>Tahan lama dan portabel.</li><li>Biaya produksi massal rendah.</li></ul></div><div><h4>Keterbatasan</h4><ul><li>Kecepatan baca/tulis terbatas.</li></ul></div></div>
+
+<h3 id="m-mem-tape">1.8 Pita magnetik (magnetic tape)</h3>
+<p>Pita magnetik adalah media <b>sequential (berurutan)</b>: data diakses sesuai urutan, bukan langsung ke posisi acak. Umumnya dipakai untuk <b>backup dan arsip besar</b>.</p>
+<div class="ana"><b>Analogi</b> Seperti kaset lagu. Untuk mendengar lagu ke-8, pita harus digulung melewati lagu 1–7 dulu. HDD dan SSD lebih mirip daftar putar digital yang bisa langsung lompat ke lagu mana pun.</div>
+<h4>LTO (Linear Tape-Open)</h4>
+<ul>
+  <li>Format pita untuk backup dan arsip. Perekaman <b>multi-track</b> meningkatkan kapasitas dan throughput.</li>
+  <li><b>LTO-8: 12 TB native. LTO-9: 18 TB native.</b></li>
+  <li>LTO-9 terkompresi hingga <b>45 TB</b> dengan asumsi kompresi <b>2,5 : 1</b> (18 × 2,5 = 45).</li>
+  <li>Retensi arsip dapat mencapai <b>puluhan tahun</b> jika disimpan dengan tepat. Slide versi lama: LTO dikembangkan IBM, HP, dan Seagate, umur pakai hingga 30 tahun.</li>
+</ul>
+<div class="pc"><div><h4>Kelebihan</h4><ul><li>Biaya per GB sangat rendah.</li><li>Tahan lama.</li><li>Ideal untuk arsip skala besar dan backup institusional.</li></ul></div><div><h4>Keterbatasan</h4><ul><li>Akses lambat karena berurutan.</li></ul></div></div>
+
+<h3 id="m-mem-banding">1.9 Membandingkan semua media</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Media</th><th>Cara akses</th><th>Kecepatan</th><th>Biaya per GB</th><th>Paling cocok untuk</th></tr></thead><tbody>
+<tr><td>HDD</td><td>Acak (mekanik)</td><td>Sedang</td><td>Rendah</td><td>Kapasitas besar, PC, server, NAS</td></tr>
+<tr><td>SSD</td><td>Acak (elektronik)</td><td>Tinggi</td><td>Lebih tinggi</td><td>OS, aplikasi, laptop, database</td></tr>
+<tr><td>RAID</td><td>Gabungan disk</td><td>Tergantung level</td><td>Tergantung disk</td><td>Ketersediaan dan/atau kecepatan server</td></tr>
+<tr><td>Optik</td><td>Acak (laser)</td><td>Terbatas</td><td>Rendah (massal)</td><td>Distribusi konten, arsip portabel</td></tr>
+<tr><td>Pita</td><td>Berurutan</td><td>Lambat untuk akses</td><td>Sangat rendah</td><td>Backup dan arsip jangka panjang</td></tr>
+</tbody></table></div>
+<p class="note">Isi kolom kecepatan dan biaya adalah perbandingan relatif yang disimpulkan dari kelebihan/keterbatasan di slide.</p>
+
+<h3 id="m-mem-tren">1.10 Tren dan masa depan penyimpanan</h3>
+<div class="cards3">
+  <div><h4>Cloud storage</h4><p>Data disimpan di layanan seperti Google Drive, AWS S3, Microsoft Azure.</p></div>
+  <div><h4>Hybrid storage</h4><p>Kombinasi <b>SSD (kecepatan)</b> dan <b>HDD (kapasitas)</b>.</p></div>
+  <div><h4>Edge/Fog storage</h4><p>Menyimpan data <b>dekat sumbernya</b> untuk latensi rendah.</p></div>
+</div>
+<p><b>Arah masa depan (masih penelitian):</b></p>
+<ul>
+  <li><b>DNA storage</b>: mengodekan data pada molekul DNA; densitas potensial sangat tinggi.</li>
+  <li><b>Holographic storage</b>: menyimpan informasi di dalam <b>volume</b> material optik.</li>
+  <li><b>Quantum memory</b>: menyimpan keadaan kuantum untuk komunikasi/komputasi kuantum.</li>
+</ul>
+<p>Ketiganya <b>belum setara HDD/SSD</b> sebagai penyimpanan konsumen umum.</p>
+<div class="ingat"><b>Ingat untuk kuis</b>
+<ul><li>Setiap media punya peran spesifik; pilih berdasarkan <b>kapasitas, kecepatan, dan biaya</b>.</li><li>Tren bergerak ke efisiensi energi dan integrasi cloud.</li><li>Angka wajib hafal: 5400–15000 rpm · SATA III 6 Gbps · SLC/MLC/TLC/QLC = 1/2/3/4 bit · CD 650–700 MB · DVD 4,7/8,5 GB · Blu-ray 25/50 GB · LTO-8 12 TB · LTO-9 18 TB (45 TB terkompresi 2,5:1).</li></ul></div>
+<div class="cek" data-t="mem"><h4>Cek pemahaman</h4>
+<details><summary>Head sudah di track yang benar tetapi harus menunggu sektor lewat. Ini disebut apa?</summary><p>Rotational delay. Seek time sudah selesai karena head sudah di track yang benar.</p></details>
+<details><summary>4 disk × 4 TB dalam RAID 5. Berapa kapasitas efektifnya?</summary><p>(4 − 1) × 4 TB = 12 TB, tahan 1 disk gagal.</p></details>
+<details><summary>Kenapa sel QLC lebih cepat aus daripada SLC?</summary><p>QLC menyimpan 4 bit per sel, sehingga harus membedakan 2⁴ = 16 level muatan. Selisih antar-level sangat tipis dan sel lebih cepat kehilangan ketelitian setelah banyak ditulis.</p></details>
+<details><summary>Mengapa pita magnetik tetap dipakai walau lambat?</summary><p>Biaya per GB sangat rendah, kapasitas besar, dan tahan lama: ideal untuk arsip dan backup yang jarang dibuka.</p></details>
+</div>
+</section>
+
+<!-- ================= BAB 2 ================= -->
+<section class="bab" id="m-io" data-t="io">
+<header class="bh"><span class="bno">Bab 2 · Pertemuan 10</span><h2>Sistem Input/Output</h2>
+<p class="lead">Bagaimana data, perintah (command), dan status berpindah antara komputer dan dunia luar. Fokusnya: arsitektur I/O, tiga metode transfer, cache-aware I/O, standar interkoneksi, dan cara memilihnya.</p></header>
+
+<h3 id="m-io-arsi">2.1 Gambaran besar arsitektur I/O</h3>
+<p>Perangkat luar (keyboard, disk, kartu jaringan, sensor) sangat beragam: kecepatannya berbeda, format datanya berbeda, cara memberi sinyalnya pun berbeda. CPU tidak mungkin mengurus semua perbedaan itu sendiri. Karena itu ada lapisan perantara:</p>
+<div class="flow">
+  <div><b>CPU</b><span>Menjalankan instruksi dan driver</span></div><i>↔</i>
+  <div><b>System interconnect</b><span>Menghubungkan komponen</span></div><i>↔</i>
+  <div class="hl"><b>I/O module</b><span>Command, data, status</span></div><i>↔</i>
+  <div><b>External device</b><span>Sensor, disk, NIC, display</span></div>
+</div>
+<p class="flow-mem"><b>Main memory</b> berperan sebagai <b>data buffer</b> (tempat penampungan data) bagi transfer I/O.</p>
+<div class="ingat"><b>Ingat untuk kuis</b> I/O module <b>bukan sekadar konektor fisik</b>. Ia menyesuaikan <b>protocol, timing, dan status</b> perangkat, mengoordinasikan command dan perpindahan data, serta menangani error.</div>
+<div class="ana"><b>Analogi</b> I/O module itu seperti resepsionis sekaligus penerjemah hotel. Tamu (perangkat) datang dengan bahasa dan jadwal berbeda-beda. Resepsionis menerima pesan, menyesuaikan formatnya, lalu menyampaikannya ke manajer (CPU) dengan cara yang dimengerti.</div>
+
+<h3 id="m-io-device">2.2 Jenis dan isi perangkat eksternal</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Kelas</th><th>Contoh</th><th>Orientasi</th></tr></thead><tbody>
+<tr><td>Human-readable</td><td>Keyboard, monitor, printer, touchscreen</td><td>Interaksi manusia dengan sistem</td></tr>
+<tr><td>Machine-readable</td><td>Sensor, actuator, scanner, storage drive</td><td>Mesin, kontrol, dan data otomatis</td></tr>
+<tr><td>Communication</td><td>NIC, modem, transceiver</td><td>Memindahkan data lewat jaringan kabel atau nirkabel</td></tr>
+</tbody></table></div>
+<p>Di dalam sebuah perangkat eksternal ada tiga bagian dengan fungsi berbeda:</p>
+<div class="cards3">
+  <div><h4>Transducer</h4><p>Mengonversi <b>sinyal fisik ↔ sinyal elektrik</b>. Contoh: mikrofon (suara → listrik), speaker (listrik → suara), sensor.</p></div>
+  <div><h4>Control logic</h4><p>Mengendalikan operasi perangkat dan menangani <b>command</b> serta <b>device status</b>.</p></div>
+  <div><h4>Buffer</h4><p>Menyimpan data sementara ketika <b>kecepatan perangkat dan host tidak sama</b>. Seperti ember penampung saat keran lebih deras dari saluran pembuangan.</p></div>
+</div>
+
+<h3 id="m-io-reg">2.3 Register I/O: command, data, status</h3>
+<p>Prosesor "berbicara" dengan controller perangkat lewat tiga jenis register:</p>
+<div class="regs">
+  <div><b>Command register</b><span>Menyatakan operasi yang diinginkan: <i>read, write, reset, start</i>.</span></div>
+  <div><b>Data register</b><span>Menyimpan data sementara atau menjadi tempat pertukaran data pada controller.</span></div>
+  <div><b>Status register</b><span>Melaporkan <i>ready, busy, completion</i>, dan kondisi <i>error</i> kepada driver.</span></div>
+</div>
+<p><b>Contoh alur mencetak satu karakter:</b> driver menulis karakter ke <i>data register</i> → menulis perintah "write" ke <i>command register</i> → membaca <i>status register</i>: <code>busy</code> berarti printer masih bekerja, <code>ready</code> berarti siap menerima data berikutnya, <code>error</code> berarti ada masalah (kertas habis, misalnya).</p>
+
+<h3 id="m-io-metode">2.4 Tiga metode transfer I/O</h3>
+<p>Ketiga metode dibedakan oleh <b>seberapa banyak CPU terlibat</b> dan <b>bagaimana selesainya transfer dideteksi</b>. Perhatikan apa yang dilakukan CPU pada tiap baris di bawah.</p>
+<div class="lanes" aria-label="Perbandingan kegiatan CPU pada tiga metode">
+  <div class="ln"><b>Programmed I/O</b><div class="lt"><span class="k1" style="flex:1">perintah</span><span class="k2" style="flex:5">cek status… cek… cek… (polling)</span><span class="k1" style="flex:2">transfer</span><span class="k1" style="flex:1">lanjut</span></div></div>
+  <div class="ln"><b>Interrupt-driven</b><div class="lt"><span class="k1" style="flex:1">mulai I/O</span><span class="k3" style="flex:5">mengerjakan task lain</span><span class="k2" style="flex:1">interrupt</span><span class="k1" style="flex:2">ISR</span></div></div>
+  <div class="ln"><b>DMA</b><div class="lt"><span class="k1" style="flex:1.5">setup</span><span class="k3" style="flex:6">task lain (DMA engine memindahkan blok)</span><span class="k1" style="flex:1.5">selesai</span></div></div>
+  <p class="note"><span class="sw k1"></span>CPU sibuk untuk I/O <span class="sw k2"></span>CPU menunggu/terganggu <span class="sw k3"></span>CPU bebas mengerjakan hal lain</p>
+</div>
+
+<h4>a. Programmed I/O (polling)</h4>
+<p>CPU melakukan semuanya sendiri: memberi perintah, <b>terus memeriksa status</b> perangkat (polling), lalu memindahkan data.</p>
+<ol class="steps4"><li><b>Issue command</b>: CPU menulis register.</li><li><b>Poll status</b>: CPU cek <i>ready/busy</i>.</li><li><b>Transfer data</b>: CPU melakukan akses I/O.</li><li><b>Complete</b>: lanjutkan program.</li></ol>
+<div class="ana"><b>Analogi</b> Memasak air sambil terus berdiri di depan panci dan mengecek apakah sudah mendidih. Sederhana, tetapi waktumu habis untuk menunggu.</div>
+<p><b>Trade-off:</b> implementasi sederhana versus waktu CPU terbuang untuk memeriksa status (busy waiting).</p>
+
+<h4>b. Interrupt-driven I/O</h4>
+<p>Perangkat <b>memberi sinyal interrupt</b> ketika perlu ditangani. Sebelum itu, CPU bebas mengerjakan task lain.</p>
+<ol class="steps4"><li><b>Start I/O</b>: driver mengirim command.</li><li><b>Continue work</b>: CPU menjalankan task lain.</li><li><b>Device interrupt</b>: controller memberi event.</li><li><b>Handle event</b>: CPU menjalankan <b>ISR</b> (Interrupt Service Routine) atau <i>deferred work</i>.</li></ol>
+<div class="ana"><b>Analogi</b> Memakai ketel bersiul. Kamu mengerjakan tugas lain dan baru datang ke dapur ketika ketel berbunyi.</div>
+<p><b>Penting:</b> interrupt hanya <b>memberi tahu adanya event</b>; mekanisme penyalinan datanya bisa tetap terpisah (bisa oleh CPU atau oleh DMA). <b>Trade-off:</b> ada <b>overhead interrupt handler</b> setiap kali interrupt terjadi.</p>
+
+<h4>c. Direct Memory Access (DMA)</h4>
+<p>CPU hanya <b>menyiapkan</b> transfer; <b>DMA engine</b> pada perangkat yang memindahkan <b>blok data</b> langsung antara device dan memory, tanpa CPU menyalin setiap byte.</p>
+<div class="flow small"><div><b>1. Setup</b><span>Alamat, panjang, arah, descriptor</span></div><i>→</i><div class="hl"><b>2. Transfer</b><span>Device ↔ memory via interconnect</span></div><i>→</i><div><b>3. Completion</b><span>Status, interrupt, atau queue</span></div></div>
+<div class="ana"><b>Analogi</b> Jasa pindahan. Kamu cukup memberi alamat asal, alamat tujuan, dan daftar barang (setup). Petugas mengangkut semuanya (transfer), lalu menelepon saat selesai (completion). Kamu tidak mengangkat kardus satu per satu.</div>
+<div class="ingat"><b>Ingat untuk kuis</b> Pada DMA, CPU <b>tidak menyalin setiap byte</b>, tetapi <b>tetap terlibat</b>: mengatur setup, completion, dan keselamatan akses. Jadi pernyataan "CPU sama sekali tidak terlibat" itu <b>salah</b>. Performa DMA bergantung pada <b>buffer management, interconnect bandwidth, dan memory hierarchy</b>. Trade-off: biaya setup dan <b>memory coherence</b>.</div>
+
+<h3 id="m-io-cache">2.5 Cache-aware I/O: DCA dan Intel DDIO</h3>
+<p>Biasanya data dari perangkat ditulis DMA ke <b>DRAM</b> (memori utama), lalu CPU mengambilnya ke cache. Pada platform tertentu, fitur <b>Direct Cache Access (DCA)</b> seperti <b>Intel DDIO (Data Direct I/O)</b> dapat menaruh data I/O <b>langsung di last-level cache (LLC)</b> prosesor, sehingga akses ke DRAM berkurang.</p>
+<div class="flow small"><div><b>NIC / perangkat PCIe</b></div><i>→</i><div class="hl"><b>Last-level cache</b><span>alokasi tergantung platform</span></div><i>→</i><div><b>CPU cores</b></div></div>
+<p><b>Risiko yang perlu diperhatikan:</b></p>
+<ul><li><b>Cache contention</b>: LLC kapasitasnya terbatas. Data I/O dapat "mengusir" data aplikasi dari cache sehingga aplikasi justru melambat.</li><li><b>NUMA</b>: pada server banyak prosesor (socket), cache/memori ada yang "dekat" dan "jauh" dari perangkat. Manfaat DDIO bergantung lokasi tersebut.</li></ul>
+<div class="pc"><div><h4>DMA</h4><p>Mekanisme <b>memindahkan data device–memory</b> dengan CPU melakukan setup/completion. Tidak harus membuat data menetap di cache prosesor.</p></div><div><h4>DDIO / cache-aware</h4><p>Fitur hardware platform tertentu yang <b>mengubah jalur data memory–cache</b> untuk mengurangi perjalanan lewat DRAM. Bergantung pada LLC, NUMA, dan pola workload.</p></div></div>
+
+<h3 id="m-io-channel">2.6 I/O channel dan I/O processor</h3>
+<p>Untuk workload besar, sebagian pekerjaan I/O didelegasikan ke hardware khusus:</p>
+<ul><li><b>I/O channel</b>: menjalankan alur I/O khusus dan menangani operasi perangkat dengan keterlibatan CPU lebih terbatas. CPU cukup mengirim <b>operasi tingkat tinggi</b>.</li><li><b>I/O processor</b>: komponen pemroses khusus untuk mengelola perintah, queue, dan operasi I/O yang lebih kompleks.</li></ul>
+<p><b>Manfaat:</b> parallel I/O, pengurangan pekerjaan kontrol di CPU, dan reliability pada workload besar. <b>Trade-off:</b> kompleksitas dan biaya platform.</p>
+<p><b>Studi kasus IBM zEnterprise EC12</b> (mainframe historis): <i>CPUs/Memory</i> (workload aplikasi) → <i>Channel Subsystem</i> (koordinasi parallel I/O) → <i>Control Units</i> (akses storage/network). Pelajarannya: dedicated I/O processing dan redundancy tetap relevan secara arsitektural.</p>
+
+<h3 id="m-io-pilih">2.7 Memilih mekanisme transfer</h3>
+<p>Tabel ini adalah <b>kerangka perbandingan, bukan peringkat kecepatan absolut</b>.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Mekanisme</th><th>Peran utama CPU</th><th>Kekuatan</th><th>Trade-off penting</th></tr></thead><tbody>
+<tr><td>Programmed I/O</td><td>Polling dan transfer</td><td>Kontrol sederhana</td><td>CPU sibuk saat polling</td></tr>
+<tr><td>Interrupt-driven</td><td>Start dan tangani event</td><td>Tidak perlu busy waiting terus</td><td>Overhead interrupt handler</td></tr>
+<tr><td>DMA</td><td>Setup dan completion</td><td>Efisien untuk block transfer</td><td>Setup, memory coherence</td></tr>
+<tr><td>DDIO / cache-aware</td><td>Driver dan hardware path</td><td>Dapat mengurangi traffic DRAM</td><td>LLC contention dan NUMA</td></tr>
+<tr><td>I/O channel</td><td>Kirim operasi tingkat tinggi</td><td>Parallel I/O kompleks</td><td>Kompleksitas dan biaya platform</td></tr>
+</tbody></table></div>
+<h4>Contoh kasus</h4>
+<dl class="defs">
+  <dt>Sensor sederhana</dt><dd>Dibaca jarang di mikrokontroler yang tidak punya tugas lain → <b>programmed I/O</b> sudah cukup dan paling sederhana. Kalau event-nya jarang dan tak terduga sementara CPU punya tugas lain → <b>interrupt</b>.</dd>
+  <dt>SSD NVMe</dt><dd>Memindahkan blok besar → <b>DMA</b>.</dd>
+  <dt>NIC cepat</dt><dd>Paket sangat banyak, DRAM jadi bottleneck → DMA dengan <b>cache-aware I/O (DDIO)</b>, sambil mewaspadai LLC contention dan NUMA.</dd>
+</dl>
+
+<h3 id="m-io-inter">2.8 Standar interkoneksi eksternal</h3>
+<p>Kunci bagian ini: bedakan <b>connector</b> (bentuk colokan), <b>protocol</b> (aturan transport data), dan <b>capability</b> (kemampuan sebenarnya perangkat, host, dan kabel).</p>
+<div class="cards3">
+  <div><h4>Peripheral</h4><p>USB, USB4, Thunderbolt: perangkat eksternal, data dan display.</p></div>
+  <div><h4>Storage &amp; expansion</h4><p>SATA untuk storage; PCIe untuk NVMe, GPU, NIC, accelerator.</p></div>
+  <div><h4>Network</h4><p>Ethernet menghubungkan host dan switch; bandwidth efektif tergantung standar dan konfigurasi.</p></div>
+</div>
+<h4>USB (Universal Serial Bus)</h4>
+<p>Topologi <b>host-driven</b>: <b>host controller</b> menjadwalkan transfer, <b>hub</b> memperluas port, dan <b>device</b> (keyboard, storage, kamera) ada di ujung. USB punya beberapa generasi kecepatan. <b>USB-C adalah jenis connector</b>; data rate ditentukan kemampuan host, device, dan kabel. <b>USB4 v2.0</b> punya profil hingga <b>80 Gbps</b> jika perangkat dan kabel mendukung.</p>
+<h4>SATA (Serial ATA)</h4>
+<p>Koneksi serial untuk HDD, SATA SSD, dan perangkat penyimpanan kompatibel. Generasi link speed: <b>1,5 / 3 / 6 Gbps</b>. Angka ini adalah <b>signaling rate</b>, jadi <b>throughput efektif lebih rendah</b>. Performa juga bergantung pada drive, workload, controller, dan fitur seperti hot plugging.</p>
+<div class="box2"><span class="peng">Pengayaan</span> SATA memakai encoding 8b/10b: setiap 8 bit data dikirim sebagai 10 bit. Jadi 6 Gbps × 8/10 = 4,8 Gbps data ≈ <b>600 MB/s</b>. Ini contoh nyata "throughput efektif lebih rendah dari signaling rate".</div>
+<h4>PCI Express (PCIe)</h4>
+<p>PCIe memakai <b>link serial point-to-point</b> (satu jalur khusus untuk tiap perangkat, bukan bus bersama). Kecepatannya diskalakan lewat <b>jumlah lane</b> dan <b>generasi</b>. Setiap lane berisi <b>pasangan transmit (TX) dan receive (RX)</b> yang independen, jadi kirim dan terima bisa bersamaan.</p>
+<div class="pcie" aria-label="Lebar link PCIe">
+  <div><b>x1</b><span class="lanebar" style="--n:1"></span></div>
+  <div><b>x4</b><span class="lanebar" style="--n:4"></span></div>
+  <div><b>x8</b><span class="lanebar" style="--n:8"></span></div>
+  <div><b>x16</b><span class="lanebar" style="--n:16"></span></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Generasi</th><th class="n">Raw rate per lane</th><th class="n">x4</th><th class="n">x16</th></tr></thead><tbody>
+<tr><td>PCIe 5.0</td><td class="n">32 GT/s</td><td class="n">128 GT/s</td><td class="n">512 GT/s</td></tr>
+<tr><td>PCIe 6.0</td><td class="n">64 GT/s</td><td class="n">256 GT/s</td><td class="n">1024 GT/s</td></tr>
+<tr><td>PCIe 7.0 (spesifikasi 2025)</td><td class="n">128 GT/s</td><td class="n">512 GT/s</td><td class="n">2048 GT/s</td></tr>
+</tbody></table></div>
+<p class="note">Kolom x4 dan x16 adalah <span class="peng">Pengayaan</span>: raw rate per lane × jumlah lane, per arah. Perhatikan PCIe 7.0 x4 = PCIe 5.0 x16 = 512 GT/s.</p>
+<div class="ingat"><b>Ingat untuk kuis</b> <b>Raw transfer rate ≠ application payload throughput.</b> Sebagian bandwidth terpakai untuk encoding dan protokol, jadi data yang diterima aplikasi lebih kecil dari angka raw.</div>
+<h4>Thunderbolt dan ekosistem USB-C</h4>
+<ul><li><b>Multi-protocol</b>: tunneling data dan display bisa lewat satu kabel yang sesuai.</li><li><b>Connector ≠ capability</b>: port USB-C <b>tidak menjamin</b> semua fitur Thunderbolt/USB4 tersedia.</li><li><b>Shared resources</b>: beberapa perangkat di satu dock <b>berbagi bandwidth</b>, jadi throughput perlu diuji.</li></ul>
+<h4>Ethernet</h4>
+<ul><li>Standar <b>IEEE 802.3</b>, memakai media fisik sesuai varian: kabel tembaga (copper) atau serat optik.</li><li><b>NIC</b> menjembatani Ethernet dengan memory/CPU melalui <b>driver, DMA, dan system interconnect</b>.</li><li>Link speed saja tidak cukup; periksa juga <b>packets per second, buffering, CPU cost, dan packet loss</b>.</li></ul>
+
+<h3 id="m-io-tren">2.9 Tren modern dan prinsip desain</h3>
+<div class="cards3">
+  <div><h4>PCIe 7.0</h4><p>Spesifikasi 2025: hingga 128 GT/s raw per lane; ketersediaan perangkat bergantung platform.</p></div>
+  <div><h4>USB4 v2.0</h4><p>Profil hingga 80 Gbps dengan perangkat dan kabel yang mendukung; konektor bukan jaminan.</p></div>
+  <div><h4>CXL</h4><p>Compute Express Link: kemampuan interconnect/memory untuk platform kompatibel; <b>bukan USB atau SATA</b>.</p></div>
+</div>
+<p><b>DMA dan DDIO</b> terus dioptimalkan untuk transfer dan lokasi data dalam memory hierarchy, <b>tanpa menghapus peran CPU/driver</b>.</p>
+<h4>Lima prinsip desain sistem I/O</h4>
+<ol>
+  <li><b>Device and controller fit</b>: perangkat dan controller kompatibel dalam format, timing, dan kebutuhan layanan.</li>
+  <li><b>CPU involvement</b>: programmed, interrupt, dan DMA memberi biaya CPU dan kompleksitas berbeda.</li>
+  <li><b>Memory hierarchy</b>: cache-aware I/O bisa mempercepat, tetapi berisiko contention.</li>
+  <li><b>Interconnect selection</b>: pilih USB, SATA, PCIe, Thunderbolt, Ethernet <b>sesuai workload</b>.</li>
+  <li><b>Evidence-based evaluation</b>: ukur effective throughput, latency, CPU cost, dan reliability.</li>
+</ol>
+<div class="cek" data-t="io"><h4>Cek pemahaman</h4>
+<details><summary>Driver membaca bit busy = 1 lalu ready = 1. Register apa yang dibaca?</summary><p>Status register.</p></details>
+<details><summary>Apa urutan siklus DMA dan isi tahap pertamanya?</summary><p>Setup → Transfer → Completion. Setup berisi alamat, panjang, arah, dan descriptor.</p></details>
+<details><summary>Laptop punya port USB-C, tetapi monitor Thunderbolt tidak menyala. Kenapa?</summary><p>USB-C hanya bentuk konektor. Port tersebut belum tentu punya kemampuan Thunderbolt/USB4.</p></details>
+<details><summary>Berapa raw rate total PCIe 6.0 x8 per arah?</summary><p>64 GT/s × 8 = 512 GT/s.</p></details>
+</div>
+</section>
+
+<!-- ================= BAB 3 ================= -->
+<section class="bab" id="m-os" data-t="os">
+<header class="bh"><span class="bno">Bab 3 · Pertemuan 11</span><h2>Dukungan sistem operasi</h2>
+<p class="lead">Sistem operasi mengoordinasikan process, CPU, memory, dan I/O agar aplikasi berjalan aman dan efisien. Bab ini membahas peran dan evolusi OS, penjadwalan (scheduling) beserta metriknya, lalu manajemen memori: paging, virtual memory, TLB, segmentation, dan dukungan prosesor x86/ARM.</p></header>
+
+<h3 id="m-os-apa">3.1 Apa itu sistem operasi?</h3>
+<p><b>Sistem operasi (OS)</b> adalah perangkat lunak yang <b>mengelola resources komputer</b> dan <b>menyediakan layanan bagi aplikasi</b>. Aplikasi <b>meminta layanan OS melalui interface</b>, bukan mengendalikan seluruh hardware secara langsung. CPU, memory, storage, dan I/O dipakai bersama dan diatur agar aman serta efisien.</p>
+<div class="layers" aria-label="Lapisan sistem komputer">
+  <div>Aplikasi (browser, game, editor)</div>
+  <div class="thin">System call interface · library</div>
+  <div class="hl">Kernel sistem operasi</div>
+  <div>Hardware: CPU · memory · storage · I/O</div>
+</div>
+<div class="ana"><b>Analogi</b> OS seperti manajer restoran. Tamu (aplikasi) memesan lewat pelayan (system call), bukan masuk ke dapur dan menyalakan kompor sendiri. Manajer membagi koki, meja, dan bahan (CPU, memory, I/O) agar semua tamu terlayani dengan adil dan aman.</div>
+
+<h3 id="m-os-jenis">3.2 Jenis sistem operasi</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Jenis</th><th>Ciri utama</th><th>Yang diutamakan</th></tr></thead><tbody>
+<tr><td>Batch</td><td>Jobs diproses dengan sedikit interaksi pengguna</td><td>Throughput</td></tr>
+<tr><td>Time-sharing</td><td>CPU dibagi untuk banyak pengguna atau task interaktif</td><td>Response time</td></tr>
+<tr><td>Desktop</td><td>Mengutamakan interaksi pengguna</td><td>Kenyamanan interaktif</td></tr>
+<tr><td>Server</td><td>Melayani banyak request</td><td>Multiuser, networking, skala besar</td></tr>
+<tr><td>Mobile</td><td>Touch, app isolation, sensor</td><td>Energi (baterai) dan sensor</td></tr>
+<tr><td>Real-time</td><td>Harus memenuhi batas waktu</td><td>Deadline; latensi yang dapat diprediksi</td></tr>
+<tr><td>Embedded</td><td>Disesuaikan dengan fungsi perangkat</td><td>Sumber daya terbatas, fungsi khusus</td></tr>
+<tr><td>Distributed</td><td>Mengoordinasikan beberapa komputer</td><td>Komunikasi, koordinasi, fault tolerance</td></tr>
+</tbody></table></div>
+<div class="ingat"><b>Ingat untuk kuis</b> Pada <b>real-time</b>, <b>deadline dan predictable latency adalah bagian dari correctness</b>: jawaban yang benar tetapi terlambat dianggap salah (contoh: sistem rem ABS). Batch menekankan <b>throughput</b>, interaktif menekankan <b>response time pendek</b>, mobile/terhubung mengelola <b>energi, mobilitas, isolation, dan ketersediaan jaringan</b>.</div>
+
+<h3 id="m-os-evolusi">3.3 Evolusi sistem operasi</h3>
+<div class="tl">
+  <div><b>1950-an · Batch</b><span>Jobs dikumpulkan dan dijalankan berurutan; interaksi pengguna sangat terbatas.</span></div>
+  <div><b>1960-an · Multiprogramming</b><span>Beberapa jobs berada di memory; CPU mengerjakan job lain saat satu job menunggu I/O.</span></div>
+  <div><b>1960–70-an · Time-sharing</b><span>CPU dibagi menjadi interval eksekusi agar terminal multiuser mendapat respons interaktif.</span></div>
+  <div><b>1980-an · Personal computing</b><span>OS PC berkembang dari CLI menuju GUI dengan multitasking yang makin kuat.</span></div>
+  <div><b>1990–2000-an · Networked servers</b><span>Unix-like, Windows Server, dan Linux untuk multiuser, networking, dan layanan skala besar.</span></div>
+  <div><b>2010–2020-an · Modern platforms</b><span>Virtualization, containers, multicore awareness, dan security isolation.</span></div>
+</div>
+<p><b>Mengapa multiprogramming penting?</b> CPU zaman dulu sangat mahal. Pada batch murni, saat job menunggu I/O (misalnya membaca pita), CPU menganggur. Multiprogramming menyimpan beberapa job di memory sehingga CPU langsung pindah ke job lain.</p>
+<div class="lanes" aria-label="CPU pada batch vs multiprogramming">
+  <div class="ln"><b>Batch</b><div class="lt"><span class="k1" style="flex:2">Job A</span><span class="k2" style="flex:2">CPU nganggur (A tunggu I/O)</span><span class="k1" style="flex:2">Job A</span><span class="k1" style="flex:2">Job B</span></div></div>
+  <div class="ln"><b>Multiprogramming</b><div class="lt"><span class="k1" style="flex:2">Job A</span><span class="k3" style="flex:2">Job B (A tunggu I/O)</span><span class="k1" style="flex:2">Job A</span><span class="k3" style="flex:1">Job B</span></div></div>
+</div>
+<p><b>Real-time &amp; embedded:</b> awalnya sistem kontrol industri memakai software berorientasi timing dan hardware tertentu → <b>RTOS matang (1980–2000-an)</b> dengan scheduling berbasis <b>priority</b>, <b>bounded latency</b>, dan mekanisme synchronization yang formal → kini <b>connected embedded</b> (IoT, automotive, edge) menuntut real-time sekaligus konektivitas dan keamanan.</p>
+<p><b>Mobile, distributed, cloud:</b> mobile OS (2000-an–kini) menggabungkan touch interface, app isolation, sensor, dan power management. Sistem terdistribusi memerlukan communication, coordination, availability, dan fault tolerance. Cloud-native: VM, containers, orchestration, dan workload isolation di atas OS host dan jaringan.</p>
+
+<h3 id="m-os-fungsi">3.4 Fungsi inti, antarmuka, dan kernel</h3>
+<div class="cards3">
+  <div><h4>Process management</h4><p>Membuat, menjadwalkan, menyinkronkan, dan menghentikan process atau thread.</p></div>
+  <div><h4>Memory management</h4><p>Mengalokasikan memory, memetakan address, dan mengisolasi ruang process.</p></div>
+  <div><h4>I/O dan file systems</h4><p>Mengendalikan devices, mengelola file, buffer, dan penanganan error.</p></div>
+</div>
+<p><b>OS sebagai resource manager:</b> scheduler membagi kesempatan eksekusi kepada task yang siap jalan (<i>CPU allocation</i>); OS menyediakan ruang address dan proteksi antar-process (<i>memory allocation</i>); driver dan layanan I/O mengatur akses ke storage, jaringan, dan periferal (<i>device coordination</i>). Tujuannya menyeimbangkan <b>utilization, isolation, dan responsiveness</b>.</p>
+<h4>Cara pengguna dan program mengakses OS</h4>
+<dl class="defs">
+  <dt>CLI</dt><dd><i>Command Line Interface</i>: perintah teks, misalnya shell di Linux atau Windows.</dd>
+  <dt>GUI</dt><dd><i>Graphical User Interface</i>: window, icon, menu, dan perangkat penunjuk.</dd>
+  <dt>System call interface</dt><dd>Cara <b>program</b> meminta layanan kernel, seperti membuka file atau membuat process.</dd>
+</dl>
+<h4>Kernel</h4>
+<p><b>Kernel</b> adalah bagian inti OS yang punya <b>privilege</b> (hak istimewa) untuk mengendalikan process, memory, dan akses hardware. Di atasnya, <b>system libraries and services</b> menyediakan API dan layanan umum. Desain kernel ada tiga pendekatan yang berbeda dalam pembagian layanan dan isolation:</p>
+<ul><li><b>Monolithic</b>: sebagian besar layanan OS berjalan di dalam kernel. <span class="peng">Pengayaan</span> cepat, tetapi satu bagian bermasalah dapat memengaruhi seluruh kernel.</li><li><b>Microkernel</b>: kernel dibuat minimal; layanan lain berjalan di luar kernel. <span class="peng">Pengayaan</span> isolation lebih baik, ada biaya komunikasi.</li><li><b>Hybrid</b>: menggabungkan keduanya.</li></ul>
+
+<h3 id="m-os-sched">3.5 Penjadwalan process (scheduling)</h3>
+<dl class="defs">
+  <dt>Scheduling</dt><dd>Kebijakan OS untuk menentukan <b>kapan</b> task mendapat kesempatan eksekusi.</dd>
+  <dt>Ready / runnable task</dt><dd>Process atau thread yang <b>siap</b> memakai CPU tetapi mungkin sedang menunggu giliran.</dd>
+  <dt>CPU burst</dt><dd>Periode task mengeksekusi instruksi CPU sebelum <b>blocking</b> (misalnya menunggu I/O) atau selesai.</dd>
+  <dt>CPU-bound vs I/O-bound</dt><dd><span class="peng">Pengayaan</span> CPU-bound banyak menghitung (burst panjang); I/O-bound sering menunggu I/O (burst pendek).</dd>
+</dl>
+<h4>Tiga tingkat penjadwalan</h4>
+<div class="sched" aria-label="Tingkat penjadwalan">
+  <div class="sn">Job baru</div><div class="sa">long-term<br><small>boleh masuk?</small></div>
+  <div class="sn hl">Ready queue</div><div class="sa">short-term<br><small>siapa dapat CPU?</small></div>
+  <div class="sn">CPU</div>
+  <div class="sside"><div class="sa">medium-term<br><small>suspend / resume</small></div><div class="sn">Suspended (di-swap ke storage)</div></div>
+</div>
+<div class="scroll"><table class="stack"><thead><tr><th>Tingkat</th><th>Keputusan</th><th>Konsep terkait</th></tr></thead><tbody>
+<tr><td>Long-term</td><td>Jobs mana yang boleh <b>masuk</b> untuk diproses</td><td><b>Admission decision</b> sesuai resource; <b>degree of multiprogramming</b> = jumlah pekerjaan aktif yang berbagi kemampuan komputasi; <b>workload balance</b> = menimbang CPU-bound dan I/O-bound agar resource tidak timpang</td></tr>
+<tr><td>Medium-term</td><td><b>Menangguhkan</b> atau mengaktifkan kembali process</td><td><b>Suspension/resumption</b>; <b>swapping</b> = memindahkan state/memory process ke storage; <b>memory pressure</b> = kebutuhan memory aktif mendekati atau melebihi RAM</td></tr>
+<tr><td>Short-term</td><td>Memilih <b>ready task berikutnya</b> untuk mendapat CPU</td><td><b>Ready queue</b>; <b>scheduler</b> memilih task, <b>dispatcher</b> mengalihkan execution context ke task terpilih; kebijakan FCFS, SJF/SJN, Round Robin, Priority</td></tr>
+</tbody></table></div>
+<div class="ana"><b>Analogi</b> Klinik dokter. Long-term = satpam yang memutuskan berapa pasien boleh masuk ruang tunggu. Medium-term = petugas yang meminta sebagian pasien menunggu di luar dulu saat ruang tunggu penuh. Short-term = perawat yang memanggil pasien berikutnya ke ruang dokter. Dispatcher = membukakan pintu dan menyiapkan berkas pasien itu.</div>
+
+<h3 id="m-os-metrik">3.6 Metrik penjadwalan</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Metrik</th><th>Arti</th><th>Rumus / catatan</th></tr></thead><tbody>
+<tr><td>CPU utilization</td><td>Proporsi waktu CPU bekerja</td><td>Makin tinggi makin baik</td></tr>
+<tr><td>Throughput</td><td>Jumlah task selesai per satuan waktu</td><td>Utama untuk batch</td></tr>
+<tr><td>Waiting time</td><td>Waktu di ready queue</td><td>= turnaround − burst</td></tr>
+<tr><td>Turnaround time</td><td>Dari arrival hingga completion</td><td>= selesai − datang</td></tr>
+<tr><td>Response time</td><td>Dari arrival hingga pertama mendapat CPU</td><td>= mulai pertama − datang</td></tr>
+<tr><td>Fairness</td><td>Alokasi CPU sesuai policy</td><td>Tidak ada task yang "kelaparan"</td></tr>
+</tbody></table></div>
+<p class="note">Rumus waiting = turnaround − burst berlaku untuk task tanpa I/O di tengah, seperti pada contoh soal. Rumus-rumus ini <span class="peng">Pengayaan</span> dari definisi di slide.</p>
+
+<h3 id="m-os-algo">3.7 Algoritma short-term dan contoh hitungan</h3>
+<dl class="defs">
+  <dt>FCFS</dt><dd><i>First Come First Served</i>: siapa datang duluan dilayani duluan, seperti antrean kasir. Sederhana, tetapi job pendek bisa menunggu lama di belakang job panjang.</dd>
+  <dt>SJF / SJN</dt><dd><i>Shortest Job First/Next</i>: burst terpendek dilayani duluan. Rata-rata waiting time minimal, tetapi job panjang bisa terus tertunda.</dd>
+  <dt>Round Robin (RR)</dt><dd>Setiap task mendapat jatah waktu tetap (<b>quantum</b>), lalu kembali ke belakang antrean jika belum selesai. Response time bagus untuk sistem interaktif.</dd>
+  <dt>Priority</dt><dd>Task berprioritas tertinggi dilayani duluan. Pada contoh di sini, <b>angka kecil = prioritas tinggi</b>.</dd>
+</dl>
+<h4>Contoh: P1 = 24, P2 = 3, P3 = 3 (semua datang t = 0, urutan P1, P2, P3)</h4>
+<div class="gx" id="gxStatic"></div>
+<p>Inti pelajarannya: urutan eksekusi sangat memengaruhi waiting time. SJF memberi rata-rata waiting terkecil, sedangkan RR memberi response time yang adil untuk semua task.</p>
+<div class="tool" id="w-sched">
+  <h4>Coba sendiri: simulator penjadwalan</h4>
+  <p class="note">Ubah arrival, burst, atau prioritas, lalu pilih algoritma. Gantt chart dan semua metrik dihitung ulang.</p>
+  <div class="tctl">
+    <div class="seg" id="schAlg" role="group" aria-label="Algoritma"></div>
+    <label id="qWrap">Quantum <input type="number" id="schQ" min="1" max="20" value="4"></label>
+    <button type="button" class="btn" id="schPre">Contoh 24/3/3</button>
+    <button type="button" class="btn" id="schAdd">+ Process</button>
+  </div>
+  <div class="scroll"><table class="ptab" id="schIn"></table></div>
+  <div id="schOut"></div>
+</div>
+
+<h3 id="m-os-mem">3.8 Manajemen memori dan paging</h3>
+<div class="cards3">
+  <div><h4>Memory allocation</h4><p>OS menyediakan physical memory untuk kebutuhan program dan kernel.</p></div>
+  <div><h4>Address space</h4><p>Rentang <b>virtual addresses</b> yang dilihat sebuah process. Setiap process merasa punya ruang alamatnya sendiri.</p></div>
+  <div><h4>Memory protection</h4><p>Membatasi akses agar process tidak sembarang membaca atau menulis memori process lain.</p></div>
+</div>
+<h4>Paging: page, frame, page table</h4>
+<dl class="defs">
+  <dt>Page</dt><dd>Blok <b>berukuran tetap</b> pada <b>virtual</b> address space process.</dd>
+  <dt>Frame</dt><dd>Blok <b>berukuran sama</b> pada <b>physical memory</b> (RAM).</dd>
+  <dt>Page table</dt><dd>Struktur data yang <b>memetakan virtual page ke physical frame</b>.</dd>
+</dl>
+<div class="pmap" aria-label="Contoh pemetaan page ke frame">
+  <div><h4>Virtual pages (process)</h4><ol start="0"><li class="m0">Page 0</li><li class="m1">Page 1</li><li class="m2">Page 2</li><li class="m3">Page 3</li></ol></div>
+  <div><h4>Page table</h4><ol start="0"><li class="m0">0 → frame 5</li><li class="m1">1 → frame 2</li><li class="m2">2 → (belum di RAM)</li><li class="m3">3 → frame 7</li></ol></div>
+  <div><h4>Physical frames (RAM)</h4><ol start="0"><li>Frame 0</li><li>Frame 1</li><li class="m1">Frame 2</li><li>Frame 3</li><li>Frame 4</li><li class="m0">Frame 5</li><li>Frame 6</li><li class="m3">Frame 7</li></ol></div>
+</div>
+<p>Page yang berurutan di virtual address boleh tersebar di frame mana saja. Karena itu <b>paging menghindari kebutuhan alokasi physical memory yang berurutan (contiguous)</b>.</p>
+<div class="box2"><span class="peng">Pengayaan</span> <b>Memecah alamat virtual.</b> Alamat terdiri atas <b>page number</b> dan <b>offset</b>. Jumlah bit offset = log₂(ukuran page). Page 4 KB = 2¹² byte → offset 12 bit. Pada alamat 32-bit: page number 32 − 12 = 20 bit, sehingga page table satu level punya 2²⁰ entri. Saat diterjemahkan, <b>offset tidak berubah</b>; hanya page number yang diganti frame number.<br>Contoh: alamat <code>0x3A7C</code>, page 4 KB → page <code>0x3</code>, offset <code>0xA7C</code>. Jika page 3 ada di frame 7, alamat fisiknya <code>0x7A7C</code>.</div>
+<div class="tool" id="w-page">
+  <h4>Coba sendiri: penerjemah alamat</h4>
+  <div class="tctl">
+    <label>Alamat virtual (hex) <input id="pgA" value="3A7C" autocomplete="off" spellcheck="false"></label>
+    <label>Ukuran page <select id="pgS"><option value="10">1 KB</option><option value="11">2 KB</option><option value="12" selected>4 KB</option><option value="13">8 KB</option></select></label>
+    <label>Frame untuk page ini <input type="number" id="pgF" value="7" min="0"></label>
+  </div>
+  <div id="pgOut" aria-live="polite"></div>
+</div>
+
+<h3 id="m-os-vm">3.9 Virtual memory, page fault, dan TLB</h3>
+<dl class="defs">
+  <dt>Virtual address</dt><dd>Alamat logis yang dikeluarkan instruksi program <b>sebelum</b> diterjemahkan.</dd>
+  <dt>Demand paging</dt><dd>Page dimuat ke RAM <b>hanya ketika benar-benar dibutuhkan</b>.</dd>
+  <dt>Page fault</dt><dd>Event ketika mapping atau akses page <b>membutuhkan penanganan oleh OS</b>, misalnya page belum ada di RAM.</dd>
+  <dt>TLB</dt><dd><i>Translation Lookaside Buffer</i>: <b>cache hardware</b> yang menyimpan mapping virtual-to-physical terbaru.</dd>
+  <dt>TLB hit / miss</dt><dd><b>Hit</b>: terjemahan ada di TLB dan langsung dipakai. <b>Miss</b>: tidak ada, jadi perlu <b>page-table walk</b> atau penanganan lain.</dd>
+</dl>
+<div class="xflow" aria-label="Alur penerjemahan alamat">
+  <div class="sn">CPU mengeluarkan alamat virtual</div><i>↓</i>
+  <div class="sn hl">Cek TLB</div>
+  <div class="br"><div><b>Hit</b> → alamat fisik langsung didapat (cepat)</div><div><b>Miss</b> → page-table walk</div></div><i>↓</i>
+  <div class="br"><div>Page ada di RAM → simpan ke TLB → akses</div><div><b>Page fault</b> → OS memuat page dari storage → ulangi akses</div></div>
+</div>
+<div class="ana"><b>Analogi</b> Perpustakaan. TLB = catatan kecil di sakumu berisi lokasi buku yang baru dicari (cepat). Page table = katalog lengkap (lebih lambat dibuka). Page fault = bukunya tidak ada di rak dan petugas harus mengambilkannya dari gudang (paling lambat).</div>
+<h4>Segmentation</h4>
+<p><b>Segment</b> adalah wilayah logis program seperti <b>code, data, atau stack</b> dengan <b>ukuran bervariasi</b>. Model klasiknya memakai <b>base</b> (lokasi awal) dan <b>limit</b> (batas ukuran segment).</p>
+<div class="box2"><span class="peng">Pengayaan</span> Segment data punya base = 4000 dan limit = 1000. Alamat logis 250 → fisik 4000 + 250 = 4250 (valid karena 250 &lt; 1000). Alamat logis 1200 melewati limit → akses ditolak (pelanggaran proteksi).</div>
+<div class="pc"><div><h4>Segmentation</h4><p>Mengikuti wilayah logis program; ukuran bervariasi; base + limit.</p></div><div><h4>Paging</h4><p>Memakai blok berukuran tetap (fixed-size); page ↔ frame lewat page table.</p></div></div>
+
+<h3 id="m-os-arsi">3.10 Dukungan prosesor: x86 dan ARM</h3>
+<p><b>ISA</b> (<i>Instruction Set Architecture</i>) menetapkan instruksi dan model eksekusi prosesor; kernel memanfaatkan fitur prosesor untuk mengelola hardware.</p>
+<div class="pc"><div><h4>x86</h4><ul><li>Keluarga ISA yang berkembang dari <b>Intel 8086</b>; umum di PC dan server.</li><li>Mendukung <b>hierarchical page tables</b>.</li><li>Page permissions + <b>privilege levels</b> membatasi akses user dan kernel.</li><li>Segmentation penting secara historis; <b>x86-64 modern terutama memakai paging</b>.</li></ul></div>
+<div><h4>ARM</h4><ul><li>Keluarga ISA berbasis <b>RISC</b>; di smartphone, embedded, laptop, dan server.</li><li><b>MMU</b> (Memory Management Unit): hardware yang menerjemahkan virtual address dan memeriksa permissions.</li><li><b>Translation tables</b> bertingkat memetakan virtual pages ke physical memory.</li></ul></div></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Prinsip bersama</th><th>Perbedaan arsitektur</th><th>Kriteria evaluasi</th></tr></thead><tbody>
+<tr><td>Virtual memory, paging, TLB, address translation, protection</td><td>Format page table, execution levels, translation granularity, register</td><td>Workload, TLB misses, page faults, memory latency, energi</td></tr>
+</tbody></table></div>
+
+<h3 id="m-os-modern">3.11 Arah OS modern dan sintesis</h3>
+<ul>
+  <li><b>Virtualization dan containers</b>: VM menyediakan lingkungan mesin virtual; <b>containers mengisolasi workload pada kernel bersama</b>.</li>
+  <li><b>Heterogeneous computing</b>: OS mengoordinasikan CPU, GPU, dan accelerator melalui driver serta runtime.</li>
+  <li><b>Security dan power management</b>: isolation, privilege control, dan kebijakan energi memengaruhi performa.</li>
+</ul>
+<p><b>Scheduling dan memory saling terkait.</b> Keputusan scheduling menentukan siapa menjalankan instruksi berikutnya; keputusan memory menentukan tempat, mapping, dan proteksi data. <b>Response time</b> sebuah aplikasi dapat dipengaruhi oleh <b>waiting, page faults, I/O, dan overhead</b>.</p>
+<h4>Lima prinsip dukungan OS</h4>
+<ol><li><b>OS abstraction</b>: menyederhanakan interaksi aplikasi dengan hardware.</li><li><b>Resource management</b>: CPU, memory, I/O dikelola bersama dengan isolation.</li><li><b>Scheduling</b>: bedakan tingkat keputusan dan tujuan metriknya.</li><li><b>Memory translation</b>: paging, virtual memory, TLB, dan segmentation punya fungsi berbeda.</li><li><b>Architecture awareness</b>: x86 dan ARM berbagi prinsip, detail implementasinya berbeda.</li></ol>
+<div class="cek" data-t="os"><h4>Cek pemahaman</h4>
+<details><summary>Apa beda scheduler dan dispatcher?</summary><p>Scheduler memilih task berikutnya; dispatcher mengalihkan execution context ke task terpilih.</p></details>
+<details><summary>Tingkat penjadwalan mana yang menangani memory pressure dengan swapping?</summary><p>Medium-term scheduling.</p></details>
+<details><summary>FCFS dengan burst 6, 3, 9 (datang t = 0). Rata-rata waiting?</summary><p>Waiting 0, 6, 9 → 15 ÷ 3 = 5.</p></details>
+<details><summary>Apa yang terjadi saat TLB miss?</summary><p>Dilakukan page-table walk. Jika page tidak ada di RAM, terjadi page fault dan OS menanganinya.</p></details>
+</div>
+</section>
+
+<!-- ================= BAB 4 ================= -->
+<section class="bab" id="m-bil" data-t="bil">
+<header class="bh"><span class="bno">Bab 4 · Pertemuan 12–13</span><h2>Sistem bilangan</h2>
+<p class="lead">Bagaimana komputer merepresentasikan data dengan biner, oktal, desimal, dan heksadesimal, serta cara mengonversi di antaranya. Semua contoh di bab ini diambil dari slide.</p></header>
+
+<h3 id="m-bil-dasar">4.1 Konsep dasar: basis dan nilai posisi</h3>
+<p><b>Sistem bilangan</b> adalah cara merepresentasikan nilai numerik memakai <b>simbol dan basis</b> tertentu. Di komputer, sistem bilangan menentukan bagaimana data direpresentasikan, disimpan, dan diolah oleh hardware. Komputer modern memakai <b>biner (basis 2)</b> karena hanya mengenali <b>dua kondisi logika: 0 (off) dan 1 (on)</b>.</p>
+<p>Satu nilai dapat ditulis dalam berbagai basis <b>tanpa mengubah maknanya</b>. Yang berubah hanya cara penulisannya. Basis ditulis sebagai subskrip: 1001₂, 527₁₀, 624₈, 70A₁₆.</p>
+<p><b>Kunci semua konversi adalah nilai posisi.</b> Dalam desimal, 527 artinya 5 ratusan + 2 puluhan + 7 satuan:</p>
+<div class="pv"><span><b>5</b><small>×10²</small></span><span><b>2</b><small>×10¹</small></span><span><b>7</b><small>×10⁰</small></span><em>= 500 + 20 + 7 = 527</em></div>
+<p>Basis lain bekerja dengan cara yang sama; hanya angka dasarnya yang berbeda. Di biner, bobot tiap posisi adalah pangkat 2:</p>
+<div class="pv bin"><span><b>128</b><small>2⁷</small></span><span><b>64</b><small>2⁶</small></span><span><b>32</b><small>2⁵</small></span><span><b>16</b><small>2⁴</small></span><span><b>8</b><small>2³</small></span><span><b>4</b><small>2²</small></span><span><b>2</b><small>2¹</small></span><span><b>1</b><small>2⁰</small></span></div>
+
+<h3 id="m-bil-empat">4.2 Empat sistem bilangan</h3>
+<div class="scroll"><table><thead><tr><th>Sistem</th><th class="n">Basis</th><th>Digit</th><th>Contoh slide</th></tr></thead><tbody>
+<tr><td>Biner</td><td class="n">2</td><td>0, 1</td><td>1001₂</td></tr>
+<tr><td>Oktal</td><td class="n">8</td><td>0–7</td><td>624₈</td></tr>
+<tr><td>Desimal</td><td class="n">10</td><td>0–9</td><td>527₁₀</td></tr>
+<tr><td>Heksadesimal</td><td class="n">16</td><td>0–9, A, B, C, D, E, F (A = 10 … F = 15)</td><td>70A₁₆</td></tr>
+</tbody></table></div>
+<h4>Tabel hitung 0–16 di empat basis</h4>
+<div class="scroll"><table id="countTab"></table></div>
+<p class="note">Cara cepat: digit tertinggi selalu basis − 1. Karena itu angka 8 dan 9 tidak pernah muncul di oktal, dan 1298₈ adalah penulisan yang tidak valid.</p>
+
+<h3 id="m-bil-d2x">4.3 Desimal → biner, oktal, heksadesimal</h3>
+<p><b>Metode: bagi berulang dengan basis tujuan</b>, catat sisanya, lalu <b>baca sisa dari bawah ke atas</b>. Sisa pertama adalah digit paling kanan (bobot terkecil), sisa terakhir adalah digit paling kiri.</p>
+<div class="ex3">
+<div><h4>9₁₀ = …₂</h4><pre class="steps">9 ÷ 2 = 4  sisa 1   ← kanan
+4 ÷ 2 = 2  sisa 0
+2 ÷ 2 = 1  sisa 0
+1 ÷ 2 = 0  sisa 1   ← kiri
+Jadi 9₁₀ = 1001₂</pre></div>
+<div><h4>529₁₀ = …₈</h4><pre class="steps">529 ÷ 8 = 66  sisa 1
+ 66 ÷ 8 = 8   sisa 2
+  8 ÷ 8 = 1   sisa 0
+  1 ÷ 8 = 0   sisa 1
+Jadi 529₁₀ = 1021₈</pre></div>
+<div><h4>2479₁₀ = …₁₆</h4><pre class="steps">2479 ÷ 16 = 154  sisa 15 (F)
+ 154 ÷ 16 = 9    sisa 10 (A)
+   9 ÷ 16 = 0    sisa 9
+Jadi 2479₁₀ = 9AF₁₆</pre></div>
+</div>
+<div class="box2"><span class="peng">Pengayaan</span> <b>Cara cepat ke biner: kurangi pangkat 2 terbesar.</b> 205 = 128 + 64 + 8 + 4 + 1. Tandai 1 pada bobot yang dipakai: 128 64 32 16 8 4 2 1 → 1 1 0 0 1 1 0 1 → <b>11001101₂</b>. Hasilnya sama dengan metode pembagian, dan bisa dipakai untuk mengecek.</div>
+
+<h3 id="m-bil-x2d">4.4 Biner, oktal, heksadesimal → desimal</h3>
+<p><b>Metode: kalikan setiap digit dengan bobot posisinya</b> (basis pangkat posisi, mulai dari 0 di paling kanan), lalu jumlahkan.</p>
+<div class="ex3">
+<div><h4>1011₂ = …₁₀</h4><pre class="steps">= 1×2³ + 0×2² + 1×2¹ + 1×2⁰
+= 8 + 0 + 2 + 1
+= 11₁₀</pre></div>
+<div><h4>624₈ = …₁₀</h4><pre class="steps">= 6×8² + 2×8¹ + 4×8⁰
+= 384 + 16 + 4
+= 404₁₀</pre></div>
+<div><h4>624₁₆ = …₁₀</h4><pre class="steps">= 6×16² + 2×16¹ + 4×16⁰
+= 1536 + 32 + 4
+= 1572₁₀</pre></div>
+</div>
+<p class="note">Perhatikan: digit "624" yang sama memberi nilai berbeda di basis 8 (404) dan basis 16 (1572). Itulah pentingnya menulis subskrip basis.</p>
+
+<h3 id="m-bil-grup">4.5 Jalan pintas: biner ↔ oktal dan heksadesimal</h3>
+<p>Karena <b>8 = 2³</b>, satu digit oktal tepat sama dengan <b>3 bit</b>. Karena <b>16 = 2⁴</b>, satu digit heksadesimal tepat sama dengan <b>4 bit</b>. Jadi konversi bisa dilakukan tanpa lewat desimal.</p>
+<div class="pc"><div><h4>Biner → oktal</h4><p>Kelompokkan <b>3 bit dari kanan</b>; tambah nol di kiri bila kurang. Ubah tiap kelompok jadi satu digit.</p><pre class="steps">110010₂ → 110 010 → 6 2 → 62₈</pre></div>
+<div><h4>Oktal → biner</h4><p>Ubah tiap digit menjadi 3 bit.</p><pre class="steps">624₈ → 6|2|4 → 110|010|100 → 110010100₂</pre></div>
+<div><h4>Biner → heksadesimal</h4><p>Kelompokkan <b>4 bit dari kanan</b>.</p><pre class="steps">100111001011₂ → 1001 1100 1011 → 9 C B → 9CB₁₆</pre></div>
+<div><h4>Heksadesimal → biner</h4><p>Ubah tiap digit menjadi 4 bit; buang nol di depan hasil akhir.</p><pre class="steps">2AC₁₆ → 0010|1010|1100 → 1010101100₂</pre></div></div>
+<div class="conv" id="convTab2"></div>
+<div class="box2"><b>Oktal ↔ heksadesimal:</b> lewat biner. 755₈ → 111 101 101 → kelompokkan ulang 4 bit dari kanan: 0001 1110 1101 → <b>1ED₁₆</b>.</div>
+<div class="ingat"><b>Ingat untuk kuis</b> Kesalahan paling umum:
+<ul><li>Membaca sisa pembagian dari atas ke bawah (hasilnya terbalik).</li><li>Mengelompokkan bit dari kiri, bukan dari kanan.</li><li>Lupa bahwa A–F bernilai 10–15 saat menghitung ke desimal.</li><li>Menulis digit yang tidak valid untuk basisnya (8 atau 9 di oktal).</li><li>Untuk soal dengan N (angka terakhir NPM), ganti N dulu, baru hitung. Contoh N = 3: 1NAB₁₆ = 13AB₁₆.</li></ul></div>
+<div class="tool" id="w-conv">
+  <h4>Coba sendiri: konverter dengan langkah</h4>
+  <div class="tctl">
+    <label>Bilangan <input id="cvV" value="205" autocomplete="off" spellcheck="false"></label>
+    <div class="seg" id="cvB" role="group" aria-label="Basis asal"></div>
+  </div>
+  <div id="cvOut" aria-live="polite"></div>
+</div>
+<p>Latihan dari slide 33–36 (dengan N = angka terakhir NPM) ada di tab <a href="#latihan-npm">Latihan slide (NPM)</a>.</p>
+<div class="cek" data-t="bil"><h4>Cek pemahaman</h4>
+<details><summary>205₁₀ dalam heksadesimal?</summary><p>205 ÷ 16 = 12 sisa 13 (D); 12 = C → CD₁₆.</p></details>
+<details><summary>B4F₁₆ dalam desimal?</summary><p>11×256 + 4×16 + 15 = 2816 + 64 + 15 = 2895.</p></details>
+<details><summary>1110101₂ dalam oktal?</summary><p>001 110 101 → 165₈ (kelompok dari kanan, tambah nol di kiri).</p></details>
+<details><summary>Mana yang terbesar: 11111111₂, 377₈, FF₁₆, atau 256₁₀?</summary><p>Tiga pertama sama-sama 255. Jadi 256₁₀ yang terbesar.</p></details>
+</div>
+</section>
+
+<!-- ================= BAB 5 ================= -->
+<section class="bab" id="m-ari" data-t="ari">
+<header class="bh"><span class="bno">Bab 5 · Pertemuan 14</span><h2>Operasi aritmatika biner</h2>
+<p class="lead">Penjumlahan, pengurangan, perkalian, dan pembagian langsung dalam basis 2, lalu verifikasi hasilnya dengan desimal.</p></header>
+
+<h3 id="m-ari-tambah">5.1 Penjumlahan</h3>
+<div class="pc"><div><table class="rule"><thead><tr><th>Operasi</th><th>Hasil</th></tr></thead><tbody><tr><td>0 + 0</td><td>0</td></tr><tr><td>0 + 1</td><td>1</td></tr><tr><td>1 + 0</td><td>1</td></tr><tr><td>1 + 1</td><td>10₂ → tulis 0, carry 1</td></tr><tr><td>1 + 1 + 1</td><td>11₂ → tulis 1, carry 1</td></tr></tbody></table></div>
+<div><p>Mirip penjumlahan bersusun desimal: dalam desimal kita menyimpan 1 saat hasil ≥ 10, dalam biner saat hasil ≥ 2. <b>Carry</b> dipindahkan ke kolom berikutnya di sebelah kiri. Baris terakhir (1 + 1 + carry 1) adalah <span class="peng">Pengayaan</span> yang sering muncul.</p></div></div>
+<h4>Contoh slide: 1011₂ + 0110₂</h4>
+<div class="pc"><pre class="steps">carry  1 1 1
+         1 0 1 1
+     +   0 1 1 0
+       ─────────
+       1 0 0 0 1</pre>
+<ol class="tight"><li>Mulai dari kolom paling kanan: 1 + 0 = 1.</li><li>1 + 1 = 10₂: tulis 0, simpan carry 1.</li><li>Dua kolom berikutnya juga menghasilkan carry 1.</li><li>Carry terakhir menjadi digit paling kiri → <b>10001₂</b>.</li></ol></div>
+<p><b>Verifikasi desimal:</b> 1011₂ = 11, 0110₂ = 6, 11 + 6 = 17, dan 10001₂ = 16 + 1 = 17 ✓.</p>
+
+<h3 id="m-ari-kurang">5.2 Pengurangan</h3>
+<div class="pc"><div><table class="rule"><thead><tr><th>A</th><th>B</th><th>A − B</th><th>Borrow</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>1 (pinjam dari kiri)</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>
+<div><p>Saat 0 − 1, kita <b>meminjam</b> dari kolom kiri. Pinjaman bernilai 2 di kolom sekarang (karena basis 2), jadi 2 − 1 = 1. Kolom yang dipinjami berkurang 1. <b>Catat setiap peminjaman</b> agar digit tidak diubah dua kali.</p></div></div>
+<h4>Contoh slide: 10110₂ − 01101₂ (pinjam pada bit 2⁰ dan 2³)</h4>
+<div class="pc"><pre class="steps">     1 0 1 1 0
+  −  0 1 1 0 1
+     ─────────
+     0 1 0 0 1</pre>
+<ol class="tight"><li>Bit 2⁰: 0 − 1 → pinjam dari bit 2¹ → hasil 1.</li><li>Bit 2¹: donor menjadi 0; 0 − 0 = 0.</li><li>Bit 2²: 1 − 1 = 0.</li><li>Bit 2³: 0 − 1 → pinjam dari bit 2⁴ → hasil 1.</li><li>Bit 2⁴: sisa 0. Hasil <b>01001₂</b>.</li></ol></div>
+<p><b>Verifikasi desimal:</b> 22 − 13 = 9 = 01001₂ ✓.</p>
+
+<h3 id="m-ari-kali">5.3 Perkalian</h3>
+<div class="pc"><div><table class="rule"><thead><tr><th>A</th><th>B</th><th>A × B</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table></div>
+<div><p>Tabel ini sama dengan operasi logika <b>AND</b>. Perkalian bersusun memakai <b>hasil kali parsial dan pergeseran posisi</b>: untuk tiap bit pengali, tulis bilangan yang dikalikan (jika bit = 1) atau baris nol (jika bit = 0), geser satu posisi ke kiri setiap baris, lalu jumlahkan.</p></div></div>
+<h4>Contoh slide: 1011₂ × 0101₂</h4>
+<div class="pc"><pre class="steps">        1 0 1 1
+  ×     0 1 0 1
+  ─────────────
+        1 0 1 1     ← bit kanan 1
+      0 0 0 0       ← bit 0: baris nol
+    1 0 1 1         ← bit 1: geser 2 tempat
+  0 0 0 0           ← bit 0: baris nol
+  ─────────────
+  0 1 1 0 1 1 1</pre>
+<div><p>Jumlah seluruh baris parsial = <b>110111₂</b>.</p><p><b>Verifikasi:</b> 11 × 5 = 55 = 32 + 16 + 4 + 2 + 1 ✓.</p><p class="note"><span class="peng">Pengayaan</span> Menggeser bilangan biner satu posisi ke kiri = mengalikan 2. Geser dua posisi = × 4.</p></div></div>
+
+<h3 id="m-ari-bagi">5.4 Pembagian</h3>
+<div class="scroll"><table class="rule"><thead><tr><th>Kondisi bagian sementara</th><th>Bit hasil bagi</th><th>Tindakan</th></tr></thead><tbody>
+<tr><td>Nilai &lt; pembagi</td><td>0</td><td>Turunkan bit berikutnya</td></tr>
+<tr><td>Nilai ≥ pembagi</td><td>1</td><td>Kurangi dengan pembagi</td></tr>
+<tr><td>Masih ada bit</td><td>—</td><td>Lanjutkan proses</td></tr>
+<tr><td>Semua bit diproses</td><td>—</td><td>Periksa sisa akhir</td></tr>
+</tbody></table></div>
+<p><b>Pemeriksaan: pembilang = pembagi × hasil bagi + sisa.</b></p>
+<h4>Contoh slide: 110010₂ ÷ 101₂</h4>
+<div class="pc"><pre class="steps">Hasil bagi:         1 0 1 0
+              ┌────────────
+         101  │ 1 1 0 0 1 0
+              − 1 0 1
+                ─────
+                0 0 1 0
+                  0 1 0 1
+              −     1 0 1
+                    ─────
+                    0 0 0 0   → sisa 0</pre>
+<ol class="tight"><li><b>Ambil 3 bit pertama</b> (pembagi 3 bit): 110 ≥ 101 → tulis 1; 110 − 101 = 001.</li><li>Turunkan 0 → 010 &lt; 101 → tulis 0.</li><li>Turunkan 1 → 101 ≥ 101 → tulis 1; 101 − 101 = 000.</li><li>Turunkan 0 → 000 &lt; 101 → tulis 0. Bit habis.</li></ol></div>
+<p>Digit hasil bagi didapat berurutan 1 → 0 → 1 → 0, jadi <b>110010₂ ÷ 101₂ = 1010₂ sisa 0</b>. Verifikasi: 50 ÷ 5 = 10, dan 5 × 10 + 0 = 50 ✓.</p>
+<div class="tool" id="w-calc">
+  <h4>Coba sendiri: kalkulator bersusun</h4>
+  <div class="tctl">
+    <label>Bilangan A (biner) <input id="caA" value="1011" autocomplete="off" spellcheck="false"></label>
+    <div class="seg" id="caOp" role="group" aria-label="Operasi"></div>
+    <label>Bilangan B (biner) <input id="caB" value="0110" autocomplete="off" spellcheck="false"></label>
+  </div>
+  <div id="caOut" aria-live="polite"></div>
+</div>
+<div class="ingat"><b>Ingat untuk kuis</b>
+<ul><li>Penjumlahan dan pengurangan mengikuti aturan <b>carry</b> dan <b>borrow</b>.</li><li>Perkalian memakai <b>hasil kali parsial dan pergeseran</b>.</li><li>Pembagian menghasilkan <b>hasil bagi dan sisa</b> yang bisa diperiksa.</li><li><b>Selalu verifikasi dengan desimal</b>: ubah operand ke desimal, hitung, lalu cocokkan dengan hasil biner.</li></ul></div>
+<div class="cek" data-t="ari"><h4>Cek pemahaman</h4>
+<details><summary>1101₂ + 0111₂ = ?</summary><p>13 + 7 = 20 = 10100₂.</p></details>
+<details><summary>100000₂ − 001101₂ = ?</summary><p>32 − 13 = 19 = 010011₂.</p></details>
+<details><summary>110₂ × 101₂ = ?</summary><p>6 × 5 = 30 = 11110₂.</p></details>
+<details><summary>11011₂ ÷ 101₂ = ?</summary><p>27 ÷ 5 = 5 sisa 2 → 101₂ sisa 10₂. Cek: 5 × 5 + 2 = 27.</p></details>
+</div>
+</section>
+</article>
+</div>
+</section>
+
 <!-- ===== RINGKASAN ===== -->
 <section class="view wrap" id="v-sum" hidden>
   <h2 style="margin-bottom:6px">Ringkasan kilat sebelum kuis</h2>
-  <p class="note" style="margin-bottom:14px">Disarikan dari slide Pertemuan 8–14. Angka yang berbeda antar-versi slide memakai versi revisi (Pertemuan 8 berkas kedua).</p>
+  <p class="note" style="margin-bottom:14px">Versi singkat untuk dibaca ulang menjelang kuis. Penjelasan lengkap ada di tab <a href="#materi">Materi</a>. Disarikan dari slide Pertemuan 8–14. Angka yang berbeda antar-versi slide memakai versi revisi (Pertemuan 8 berkas kedua).</p>
   <nav class="sum-nav" aria-label="Topik ringkasan">
     <a href="#s-mem">Memori eksternal</a><a href="#s-io">Input/Output</a><a href="#s-os">Sistem operasi</a><a href="#s-bil">Sistem bilangan</a><a href="#s-ari">Aritmatika biner</a>
   </nav>
@@ -790,6 +1705,7 @@ I('ari',3,'11011₂ ÷ 101₂ (latihan slide)',[['Hasil bagi (biner)',{b:2,n:5}]
 I('ari',3,'101101₂ ÷ 11₂',[['Hasil bagi (biner)',{b:2,n:15}],['Sisa (biner)',{b:2,n:0}]],'45 ÷ 3 = 15 → 1111₂ sisa 0.');
 I('ari',3,'(1110₂ − 101₂) × 11₂ = …₂',{b:2,n:27},'14 − 5 = 9; 9 × 3 = 27 = 11011₂.');
 I('ari',2,'1 + 1 + 1 (biner) = …₂',{b:2,n:3},'3 = 11₂ → tulis 1, carry 1.');
+
 </script>
 <script>
 {
@@ -811,7 +1727,7 @@ $('#totq').textContent=BANK.length;
 
 /* ===== storage (per viewer, optional) ===== */
 const LSK='kuisOAK.v1';
-let store={hist:[],wrong:[],npm:0};
+let store={hist:[],wrong:[],npm:0,read:[]};
 try{const s=JSON.parse(localStorage.getItem(LSK)||'null');if(s)store=Object.assign(store,s)}catch(e){}
 const persist=()=>{try{localStorage.setItem(LSK,JSON.stringify(store))}catch(e){}};
 
@@ -1194,18 +2110,202 @@ $('#npmKeys').onclick=()=>{const ds=[...document.querySelectorAll('#nlist detail
 /* ===== ringkasan: tabel konversi ===== */
 $('#convTab').innerHTML=Array.from({length:16},(_,i)=>`<span>${i.toString(2).padStart(4,'0')} = ${tb(i,16)}${i<8?' · '+i.toString(2).padStart(3,'0')+' = '+i+'₈':''}</span>`).join('');
 
+/* ===== MATERI ===== */
+const MB=[...document.querySelectorAll('#mtx .bab')];
+if(!Array.isArray(store.read))store.read=[];
+function renderTOC(){
+  const read=new Set(store.read);
+  $('#toc').innerHTML=`<h3>Daftar isi</h3><p class="note">${read.size} dari ${MB.length} bab ditandai selesai</p><div class="tbar"><i style="width:${read.size/MB.length*100}%"></i></div><ol class="tl1">${MB.map(b=>{
+    const subs=[...b.querySelectorAll('h3[id]')];const bno=b.querySelector('.bno').textContent.split('·')[0].trim();
+    return `<li><a href="#${b.id}" data-id="${b.id}" class="${read.has(b.id)?'done':''}">${esc(bno)} · ${esc(b.querySelector('h2').textContent)}</a><ol class="sub">${subs.map(s=>`<li><a href="#${s.id}" data-id="${s.id}">${esc(s.textContent)}</a></li>`).join('')}</ol></li>`}).join('')}</ol>`;
+}
+function renderBends(){
+  const read=new Set(store.read);
+  MB.forEach(b=>{let d=b.querySelector('.bend');if(!d){d=document.createElement('div');d.className='bend';b.appendChild(d)}
+    const t=b.dataset.t,ok=read.has(b.id);
+    d.innerHTML=`<button type="button" class="btn ${ok?'':'pri'}" data-read="${b.id}" aria-pressed="${ok}">${ok?'Sudah dibaca ✓':'Tandai sudah dibaca'}</button><button type="button" class="btn red" data-latih="${t}">Latih 15 soal ${TOP[t][0]}</button>`});
+}
+function startTopic(t){
+  const items=shuffle(BANK.filter(q=>q.t===t)).slice(0,15);
+  if(GK[t])for(let i=0;i<5;i++){const [tt,k]=pickKind([t]);items.push(genQ(tt,k,Math.random()<.5))}
+  startQuiz(shuffle(items),'latihan',60,'Latihan '+TOP[t][0]);
+}
+$('#mtx').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.read){const s=new Set(store.read);s.has(b.dataset.read)?s.delete(b.dataset.read):s.add(b.dataset.read);store.read=[...s];persist();renderTOC();renderBends();spyMark()}
+  else if(b.dataset.latih)startTopic(b.dataset.latih);
+});
+let curSec='';
+function spyMark(){document.querySelectorAll('#toc a').forEach(a=>a.classList.toggle('on',a.dataset.id===curSec||(curSec.startsWith(a.dataset.id+'-'))))}
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){curSec=e.target.id;spyMark()}})},{rootMargin:'0px 0px -75% 0px'});
+document.querySelectorAll('#mtx .bab, #mtx h3[id]').forEach(el=>spy.observe(el));
+
+/* tabel hitung & tabel konversi */
+$('#countTab').outerHTML=`<div class="cnt">${Array.from({length:17},(_,i)=>`<div><b>${i}</b><span>${tb(i,2)}<sub>2</sub></span><span>${tb(i,8)}<sub>8</sub></span><span>${tb(i,16)}<sub>16</sub></span></div>`).join('')}</div>`;
+const convHTML=Array.from({length:16},(_,i)=>`<span>${i.toString(2).padStart(4,'0')} = ${tb(i,16)}${i<8?' · '+i.toString(2).padStart(3,'0')+' = '+i+'₈':''}</span>`).join('');
+$('#convTab2').innerHTML=convHTML;
+
+/* NAND */
+$('#nandViz').innerHTML=[['SLC',1,'Single-Level Cell: paling cepat dan tahan lama'],['MLC',2,'Multi-Level Cell: seimbang antara kinerja dan kapasitas'],['TLC',3,'Triple-Level Cell: umum di perangkat konsumen'],['QLC',4,'Quad-Level Cell: kapasitas tinggi, umur tulis lebih pendek']].map(([n,b,d])=>{const L=2**b;
+  return `<div class="nr"><b>${n}</b><div class="lv" aria-hidden="true">${Array.from({length:L},(_,i)=>`<span style="background:color-mix(in srgb,var(--red) ${Math.round(i/(L-1)*100)}%,var(--ink))"></span>`).join('')}</div><p><b>${b} bit/sel · ${L} level muatan.</b> ${d}.</p></div>`}).join('');
+
+/* RAID */
+const RAID={lv:5,n:4,s:2,bad:new Set()},RMIN={0:2,1:2,5:3,6:4},RTOL=n=>({0:0,1:n-1,5:1,6:2});
+function renderRaid(){
+  const {lv,s}=RAID;RAID.n=Math.min(8,Math.max(RMIN[lv],RAID.n|0||RMIN[lv]));const n=RAID.n;
+  [...RAID.bad].forEach(d=>{if(d>=n)RAID.bad.delete(d)});
+  $('#raidN').value=n;$('#raidN').min=RMIN[lv];
+  $('#raidLv').innerHTML=[0,1,5,6].map(l=>`<button type="button" data-l="${l}" aria-pressed="${l===lv}">RAID ${l}</button>`).join('');
+  let html='';
+  for(let d=0;d<n;d++){let bl='';
+    for(let r=0;r<4;r++){let lab,par=false;
+      if(lv===0)lab='D'+(r*n+d+1);
+      else if(lv===1)lab='D'+(r+1);
+      else{const p=(n-1-r%n+n)%n,q=(p-1+n)%n,dd=lv===5?n-1:n-2;
+        if(d===p){lab='P'+(r+1);par=true}else if(lv===6&&d===q){lab='Q'+(r+1);par=true}else lab='D'+(r*dd+(d-p-1+n)%n+1)}
+      bl+=`<div class="blk ${par?'par':''}">${lab}</div>`}
+    html+=`<div class="disk ${RAID.bad.has(d)?'bad':''}"><button type="button" data-d="${d}" aria-pressed="${RAID.bad.has(d)}">Disk ${d+1}${RAID.bad.has(d)?' ✕':''}</button>${bl}</div>`}
+  const g=$('#raidGrid');g.style.setProperty('--n',n);g.innerHTML=html;
+  const cap={0:n*s,1:s,5:(n-1)*s,6:(n-2)*s}[lv],tol=RTOL(n)[lv],f=RAID.bad.size;
+  const how=lv===1?'dibaca dari salinan (mirror)':'dihitung ulang dari parity';
+  $('#raidOut').innerHTML=`Kapasitas efektif <b>${cap} TB</b> dari total ${n*s} TB (${Math.round(cap/(n*s)*100)}%) · tahan maksimal <b>${tol} disk</b> gagal.<br>`+(f===0?'Semua disk sehat. Klik nama disk untuk mensimulasikan kerusakan.':f<=tol?`<span class="okt">Data masih utuh.</span> Blok pada ${f} disk yang rusak bisa ${how}. Segera ganti disk tersebut.`:`<span class="badt">Data hilang.</span> ${f} disk rusak melebihi toleransi RAID ${lv} (${tol} disk).`);
+}
+$('#raidLv').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;RAID.lv=+b.dataset.l;RAID.bad.clear();renderRaid()});
+$('#raidN').addEventListener('change',()=>{RAID.n=+$('#raidN').value;renderRaid()});
+$('#raidS').addEventListener('change',()=>{RAID.s=+$('#raidS').value;renderRaid()});
+$('#raidGrid').addEventListener('click',ev=>{const b=ev.target.closest('button[data-d]');if(!b)return;const d=+b.dataset.d;RAID.bad.has(d)?RAID.bad.delete(d):RAID.bad.add(d);renderRaid()});
+
+/* SCHEDULING */
+function sim(ps,alg,q){
+  const n=ps.length,rem=ps.map(p=>p.b),start=Array(n).fill(null),fin=Array(n).fill(null),segs=[];let t=0;
+  const push=(i,s,e)=>{const l=segs[segs.length-1];if(l&&l.i===i&&l.e===s)l.e=e;else segs.push({i,s,e})};
+  if(alg!=='RR'){
+    const done=new Set();
+    while(done.size<n){
+      const av=ps.map((p,i)=>i).filter(i=>!done.has(i)&&ps[i].a<=t);
+      if(!av.length){const nt=Math.min(...ps.map((p,i)=>done.has(i)?Infinity:p.a));push(-1,t,nt);t=nt;continue}
+      const key=i=>alg==='FCFS'?[ps[i].a,i]:alg==='SJF'?[ps[i].b,ps[i].a,i]:[ps[i].p,ps[i].a,i];
+      av.sort((x,y)=>{const a=key(x),b=key(y);for(let k=0;k<a.length;k++)if(a[k]!==b[k])return a[k]-b[k];return 0});
+      const i=av[0];start[i]=t;push(i,t,t+ps[i].b);t+=ps[i].b;fin[i]=t;done.add(i);
+    }
+  }else{
+    const order=ps.map((p,i)=>i).sort((x,y)=>ps[x].a-ps[y].a||x-y);let k=0;const Q=[];
+    const admit=()=>{while(k<n&&ps[order[k]].a<=t)Q.push(order[k++])};
+    admit();
+    while(Q.length||k<n){
+      if(!Q.length){const nt=ps[order[k]].a;push(-1,t,nt);t=nt;admit();continue}
+      const i=Q.shift();if(start[i]===null)start[i]=t;
+      const r=Math.min(q,rem[i]);push(i,t,t+r);t+=r;rem[i]-=r;admit();
+      if(rem[i]>0)Q.push(i);else fin[i]=t;
+    }
+  }
+  const rows=ps.map((p,i)=>({i,a:p.a,b:p.b,st:start[i],c:fin[i],tat:fin[i]-p.a,wt:fin[i]-p.a-p.b,rt:start[i]-p.a}));
+  return {segs,rows,end:t};
+}
+function gantt(segs,end){
+  const W=s=>(s.e-s.s)/end*100;
+  let ticks=[0,...segs.map(s=>s.e)],shown=[];ticks.forEach(t=>{if(!shown.length||(t-shown[shown.length-1])/end>=.045)shown.push(t);else if(t===end){shown[shown.length-1]=t}});
+  return `<div class="gantt">${segs.map(s=>`<span class="${s.i<0?'idle':'p'+(s.i%6)}" style="width:${W(s)}%" title="${s.i<0?'CPU idle':'P'+(s.i+1)} ${s.s}–${s.e}">${W(s)>=5?(s.i<0?'idle':'P'+(s.i+1)):''}</span>`).join('')}</div><div class="gtime">${shown.map(t=>`<span style="left:${t/end*100}%">${t}</span>`).join('')}</div>`;
+}
+const avg=(rows,k)=>{const v=rows.reduce((a,r)=>a+r[k],0)/rows.length;return (Math.round(v*100)/100).toString().replace('.',',')};
+function metricTable(rows){
+  return `<div class="scroll"><table class="mt"><thead><tr><th>Proses</th><th class="n">Arrival</th><th class="n">Burst</th><th class="n">Mulai</th><th class="n">Selesai</th><th class="n">Turnaround</th><th class="n">Waiting</th><th class="n">Response</th></tr></thead><tbody>${rows.map(r=>`<tr><td>P${r.i+1}</td><td class="n">${r.a}</td><td class="n">${r.b}</td><td class="n">${r.st}</td><td class="n">${r.c}</td><td class="n">${r.c} − ${r.a} = ${r.tat}</td><td class="n">${r.tat} − ${r.b} = ${r.wt}</td><td class="n">${r.st} − ${r.a} = ${r.rt}</td></tr>`).join('')}<tr class="avg"><td>Rata-rata</td><td></td><td></td><td></td><td></td><td class="n">${avg(rows,'tat')}</td><td class="n">${avg(rows,'wt')}</td><td class="n">${avg(rows,'rt')}</td></tr></tbody></table></div>`;
+}
+{const P=[{a:0,b:24,p:1},{a:0,b:3,p:1},{a:0,b:3,p:1}];
+ $('#gxStatic').innerHTML=[['FCFS','FCFS: urutan datang P1, P2, P3'],['SJF','SJF: burst terpendek dulu (P2, P3, P1)'],['RR','Round Robin, quantum = 4']].map(([al,lab])=>{const r=sim(P,al,4);
+  return `<div class="gblock"><h4>${lab}</h4>${gantt(r.segs,r.end)}<p class="gm">Waiting: ${r.rows.map(x=>'P'+(x.i+1)+' = '+x.wt).join(', ')} → rata-rata <b>${avg(r.rows,'wt')}</b> · turnaround rata-rata <b>${avg(r.rows,'tat')}</b> · response rata-rata <b>${avg(r.rows,'rt')}</b></p></div>`}).join('');}
+const SCH={alg:'FCFS',q:4,ps:[{a:0,b:8,p:3},{a:1,b:4,p:1},{a:2,b:9,p:4},{a:3,b:5,p:2}]};
+const ALG=[['FCFS','FCFS'],['SJF','SJF'],['PRI','Priority'],['RR','Round Robin']];
+function renderSchIn(){
+  $('#schAlg').innerHTML=ALG.map(([k,l])=>`<button type="button" data-a="${k}" aria-pressed="${SCH.alg===k}">${l}</button>`).join('');
+  $('#qWrap').hidden=SCH.alg!=='RR';
+  $('#schIn').innerHTML=`<thead><tr><th>Proses</th><th>Arrival</th><th>Burst</th><th>Prioritas</th><th></th></tr></thead><tbody>${SCH.ps.map((p,i)=>`<tr><td><span class="pdot p${i%6}"></span>P${i+1}</td>${['a','b','p'].map(k=>`<td><input type="number" id="sch-${i}-${k}" data-i="${i}" data-k="${k}" value="${p[k]}" min="${k==='b'?1:0}" max="50" aria-label="${k==='a'?'Arrival':k==='b'?'Burst':'Prioritas'} P${i+1}"></td>`).join('')}<td>${SCH.ps.length>2?`<button type="button" data-del="${i}" aria-label="Hapus P${i+1}">Hapus</button>`:''}</td></tr>`).join('')}</tbody>`;
+}
+function renderSch(){
+  const r=sim(SCH.ps,SCH.alg,SCH.q);
+  const desc={FCFS:'Dilayani sesuai urutan kedatangan.',SJF:'Non-preemptive: dari proses yang sudah datang, burst terpendek dipilih; proses yang sedang jalan tidak disela.',PRI:'Non-preemptive: dari proses yang sudah datang, angka prioritas terkecil dipilih.',RR:`Setiap proses jalan maksimal ${SCH.q} satuan waktu, lalu kembali ke belakang antrean. Proses yang baru datang masuk antrean sebelum proses yang baru disela.`}[SCH.alg];
+  $('#schOut').innerHTML=`<p class="note">${desc}</p>${gantt(r.segs,r.end)}${metricTable(r.rows)}<p class="note">Turnaround = selesai − arrival · Waiting = turnaround − burst · Response = mulai pertama − arrival.</p>`;
+}
+$('#schAlg').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;SCH.alg=b.dataset.a;renderSchIn();renderSch()});
+$('#schQ').addEventListener('input',()=>{const v=+$('#schQ').value;if(v>=1&&v<=50){SCH.q=v;renderSch()}});
+$('#schIn').addEventListener('input',ev=>{const el=ev.target;if(el.dataset.i==null)return;const v=+el.value;const k=el.dataset.k;if(!Number.isInteger(v)||v<(k==='b'?1:0)||v>50)return;SCH.ps[+el.dataset.i][k]=v;renderSch()});
+$('#schIn').addEventListener('click',ev=>{const b=ev.target.closest('button[data-del]');if(!b)return;SCH.ps.splice(+b.dataset.del,1);renderSchIn();renderSch()});
+$('#schPre').onclick=()=>{SCH.ps=[{a:0,b:24,p:1},{a:0,b:3,p:2},{a:0,b:3,p:3}];SCH.q=4;$('#schQ').value=4;renderSchIn();renderSch()};
+$('#schAdd').onclick=()=>{if(SCH.ps.length>=6)return;const l=SCH.ps[SCH.ps.length-1];SCH.ps.push({a:l?l.a+1:0,b:3,p:SCH.ps.length+1});renderSchIn();renderSch()};
+
+/* PAGING */
+function renderPage(){
+  const raw=$('#pgA').value.trim().replace(/^0x/i,''),k=+$('#pgS').value,F=+$('#pgF').value;
+  if(!/^[0-9a-f]{1,8}$/i.test(raw)||!Number.isInteger(F)||F<0){$('#pgOut').innerHTML='<p class="badt">Masukkan alamat hex (maks. 8 digit) dan nomor frame bulat ≥ 0.</p>';return}
+  const A=parseInt(raw,16),P=2**k,pg=Math.floor(A/P),off=A%P,phys=F*P+off;
+  const bits=A.toString(2).padStart(k+4,'0'),hi=bits.slice(0,bits.length-k),lo=bits.slice(-k);
+  const H=x=>'0x'+x.toString(16).toUpperCase();
+  $('#pgOut').innerHTML=`<p>Ukuran page ${P/1024} KB = 2<sup>${k}</sup> byte → <b>offset ${k} bit</b>.</p>
+  <p class="bits"><span class="bpg">${hi}</span><span class="bof">${lo}</span></p>
+  <p class="note"><span class="sw k1"></span>page number <span class="sw k2"></span>offset (tetap)</p>
+  <div class="cards3"><div><h4>Page number</h4><p>${H(pg)} = ${pg}</p></div><div><h4>Offset</h4><p>${H(off)} = ${off}</p></div><div><h4>Alamat fisik</h4><p>frame ${F} × ${P} + ${off} = <b>${H(phys)}</b> (${phys})</p></div></div>`;
+}
+['#pgA','#pgS','#pgF'].forEach(s=>$(s).addEventListener('input',renderPage));
+
+/* KONVERTER */
+let CVB=10;
+function renderConv(){
+  $('#cvB').innerHTML=[[2,'Biner'],[8,'Oktal'],[10,'Desimal'],[16,'Heksa']].map(([b,l])=>`<button type="button" data-b="${b}" aria-pressed="${CVB===b}">${l}</button>`).join('');
+  const raw=$('#cvV').value.trim(),n=parseBase(raw,CVB);
+  if(!raw||Number.isNaN(n)||(CVB===10&&!/^\d+$/.test(raw.replace(/[\s_]/g,'')))){$('#cvOut').innerHTML=`<p class="badt">Digit tidak valid untuk basis ${CVB}.</p>`;return}
+  if(n>2147483647){$('#cvOut').innerHTML='<p class="badt">Bilangan terlalu besar untuk ditampilkan langkahnya.</p>';return}
+  if(n===0){$('#cvOut').innerHTML='<p>Nol tetap 0 di semua basis.</p>';return}
+  const src=tb(n,CVB),bases=[2,8,10,16];
+  const res=`<div class="cvr">${bases.map(b=>`<div class="${b===CVB?'src':''}"><small>Basis ${b}</small><b>${tb(n,b)}</b></div>`).join('')}</div>`;
+  const parts=[];
+  if(CVB!==10)parts.push(['Ke desimal',stepsToDec(src,CVB)]);
+  bases.filter(b=>b!==CVB&&b!==10).forEach(b=>{let x,lab=`Ke basis ${b}`;
+    if(CVB===10)x=stepsDec(n,b);
+    else if(CVB===2)x=stepsGroup(src,b);
+    else if(b===2)x=stepsExpand(src,CVB);
+    else x=stepsExpand(src,CVB)+'\n\nLalu:\n'+stepsGroup(tb(n,2),b);
+    parts.push([lab,x])});
+  $('#cvOut').innerHTML=res+`<div class="cvs">${parts.map(([l,x])=>`<div><h4>${l}</h4><pre class="steps">${esc(x)}</pre></div>`).join('')}</div>`;
+}
+$('#cvB').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const n=parseBase($('#cvV').value,CVB);CVB=+b.dataset.b;if(!Number.isNaN(n)&&n>0)$('#cvV').value=tb(n,CVB);renderConv()});
+$('#cvV').addEventListener('input',renderConv);
+
+/* KALKULATOR BERSUSUN */
+let CAOP='+';
+function renderCalc(){
+  $('#caOp').innerHTML=['+','−','×','÷'].map(o=>`<button type="button" data-o="${o}" aria-pressed="${CAOP===o}" aria-label="${{'+':'Tambah','−':'Kurang','×':'Kali','÷':'Bagi'}[o]}">${o}</button>`).join('');
+  const A=$('#caA').value.trim(),B=$('#caB').value.trim();
+  if(!/^[01]{1,16}$/.test(A)||!/^[01]{1,16}$/.test(B)){$('#caOut').innerHTML='<p class="badt">Isi A dan B dengan digit 0/1 saja (maks. 16 bit).</p>';return}
+  const a=parseInt(A,2),b=parseInt(B,2),L=Math.max(A.length,B.length);let head,x;
+  if(CAOP==='+'){head=`${A}₂ + ${B}₂ = <b>${tb(a+b,2)}₂</b> (${a} + ${b} = ${a+b})`;x=stepsAdd(a,b,L)}
+  else if(CAOP==='−'){if(a<b){$('#caOut').innerHTML='<p class="badt">A harus ≥ B. Pengurangan dengan hasil negatif tidak dibahas di Pertemuan 14.</p>';return}
+    head=`${A}₂ − ${B}₂ = <b>${tb(a-b,2).padStart(L,'0')}₂</b> (${a} − ${b} = ${a-b})`;x=stepsSub(a,b,L)}
+  else if(CAOP==='×'){head=`${A}₂ × ${B}₂ = <b>${tb(a*b,2)}₂</b> (${a} × ${b} = ${a*b})`;x=stepsMul(a,b)}
+  else{if(b===0){$('#caOut').innerHTML='<p class="badt">Tidak bisa membagi dengan nol.</p>';return}
+    const q=Math.floor(a/b),r=a%b;head=`${A}₂ ÷ ${B}₂ = <b>${tb(q,2)}₂ sisa ${tb(r,2)}₂</b> (${a} ÷ ${b} = ${q} sisa ${r})`;
+    x=a<b?`Pembilang lebih kecil dari pembagi → hasil bagi 0, sisa = pembilang.\nCek: ${b} × 0 + ${a} = ${a} ✓`:stepsDiv(a,b)}
+  $('#caOut').innerHTML=`<p class="cah">${head}</p><pre class="steps">${esc(x)}</pre>`;
+}
+$('#caOp').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;CAOP=b.dataset.o;renderCalc()});
+['#caA','#caB'].forEach(s=>$(s).addEventListener('input',renderCalc));
+
+let matReady=false;
+function initMat(){if(matReady)return;matReady=true;renderTOC();renderBends();renderRaid();renderSchIn();renderSch();renderPage();renderConv();renderCalc()}
+
 /* ===== navigasi ===== */
-const VIEWS={kuis:'#v-setup','kuis-aktif':'#v-quiz',hasil:'#v-result','latihan-npm':'#v-npm',ringkasan:'#v-sum'};
+const VIEWS={kuis:'#v-setup','kuis-aktif':'#v-quiz',hasil:'#v-result',materi:'#v-mat','latihan-npm':'#v-npm',ringkasan:'#v-sum'};
 function go(v){
   for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;
   const tab=v==='kuis-aktif'||v==='hasil'?'kuis':v;
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v==='kuis')renderTally();
   if(v==='latihan-npm')renderNPM();
+  if(v==='materi')initMat();
 }
 function route(){
   const h=location.hash.slice(1);
   if(h==='latihan-npm'||h==='ringkasan'){go(h);return}
+  if(h==='materi'||h.startsWith('m-')){const was=$('#v-mat').hidden;go('materi');const el=h.startsWith('m-')&&document.getElementById(h);if(el)el.scrollIntoView({block:'start'});else if(was)window.scrollTo(0,0);return}
   if(h==='kuis'||!h){if(S&&!S.over){go('kuis-aktif');renderQ()}else if(S&&S.over){go('hasil')}else go('kuis')}
 }
 document.querySelector('.tabs').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();
@@ -1222,5 +2322,6 @@ function boot(data){
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
+
 </script>
 </body></html>
