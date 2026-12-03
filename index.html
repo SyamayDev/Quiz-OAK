@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kuis OAK</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool for the night before a quiz: focused, exact
+   IDEA the LJK (lembar jawaban komputer): drop-out vermilion print, pencil-black bubbles, timing marks
+   PICTURE the live answer sheet: question card + bubble grid that fills as you answer
+   COLOUR white paper, graphite ink, vermilion #ff4a1c print; night: vermilion on #120d0b
+   TYPE Sofia Sans Condensed 800 for titles + Instrument Sans text, JetBrains Mono for numbers
+   LAYOUT laptop: sheet left / tally right, card left / bubble sheet right; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#141414,#f3ebe6);--mut:light-dark(#5d5753,#b4a69d);--red:light-dark(#ff4a1c,#ff6a3d);--redt:light-dark(#d93a10,#ff8a63);--line:light-dark(#ffb39f,#6b2d1b);--soft:light-dark(#fff1ec,#2a1610);--grey:light-dark(#f4f2f0,#1f1714);--band:#ff4a1c;--bandink:#160a06;--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--disp:'Sofia Sans Condensed','Arial Narrow',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Instrument Sans',system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sr{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+code,.mono{font-family:var(--mono);font-size:.92em;overflow-wrap:anywhere}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:22px}
+p{margin:.4em 0}
+/* masthead */
+.mast{background:var(--band);color:var(--bandink);position:relative}
+.mast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--bandink) 0 14px,transparent 14px 30px);opacity:.9}
+.mast .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end;justify-content:space-between;padding-block:22px 26px}
+.mast h1{font-size:clamp(40px,5.4vw,56px)}
+.mast p{margin:4px 0 0;font-weight:600;font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--bandink);border-radius:999px;color:var(--bandink);text-decoration:none;font-weight:700;font-size:15px}
+.tabs a[aria-current=page]{background:var(--bandink);color:var(--band)}
+main{padding-block:28px 64px}
+.view[hidden]{display:none}
+/* LJK fields */
+.sheet{border:1.5px solid var(--red);padding:6px 20px 18px;position:relative}
+.sheet::before{content:"";position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:8px;background:repeating-linear-gradient(180deg,var(--ink) 0 10px,transparent 10px 26px)}
+fieldset{border:0;border-top:1.5px solid var(--line);margin:0;padding:14px 0 6px 4px}
+fieldset:first-of-type{border-top:0}
+legend{color:var(--redt);font-weight:700;font-size:14px;padding:0;float:left;width:100%;margin-bottom:8px}
+legend small{color:var(--mut);font-weight:500;margin-left:6px}
+.bub{flex:none;width:26px;height:26px;border:1.6px solid var(--red);border-radius:50%;display:inline-grid;place-items:center;font:700 12px/1 var(--mono);color:var(--redt);background:var(--bg);transition:background .15s,color .15s}
+.pick{display:flex;flex-wrap:wrap;gap:6px 10px;clear:both}
+.pick label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px 4px 6px;border-radius:999px;cursor:pointer;font-weight:600}
+.pick label:hover{background:var(--soft)}
+.pick input:checked+.bub,.trow input:checked+.bub{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pick input:focus-visible+.bub,.trow input:focus-visible+.bub{outline:3px solid var(--red);outline-offset:2px}
+.trows{clear:both;display:grid}
+.trow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:52px;padding:6px 8px;border-bottom:1px dashed var(--line);cursor:pointer}
+.trow:hover{background:var(--soft)}
+.trow b{font-weight:700}
+.trow .pp{color:var(--mut);font-size:14px;margin-left:6px;white-space:nowrap}
+.trow .ct{font:600 14px var(--mono);color:var(--mut);white-space:nowrap}
+.trow:last-child{border-bottom:0}
+.linkbtn{background:none;border:0;color:var(--redt);font-weight:700;padding:6px 0;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+/* setup */
+.setup{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}
+.tally{position:sticky;top:16px;display:grid;gap:14px}
+.big{font:800 clamp(72px,9vw,112px)/.9 var(--disp);letter-spacing:-.02em}
+.big small{font-size:.32em;font-weight:700;margin-left:6px;letter-spacing:0}
+.mix{display:flex;height:14px;border:1.5px solid var(--ink);margin:6px 0 4px}
+.mix span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:6px;vertical-align:-1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:2px solid var(--ink);background:var(--bg);font-weight:700;border-radius:4px}
+.btn:hover{background:var(--grey)}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:var(--red);border-color:var(--red);color:#160a06}
+.btn.red{border-color:var(--red);color:var(--redt)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.wide{width:100%;min-height:58px;font-size:18px}
+.note{font-size:14px;color:var(--mut)}
+.hist{border-top:1.5px solid var(--line);padding-top:10px}
+.hist h3{font-size:18px;margin-bottom:6px}
+.hist ol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.hist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px dotted var(--line)}
+.hist .sc{font:700 15px var(--mono)}
+/* quiz */
+.qbar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1.5px solid var(--red);margin-top:-28px;margin-bottom:22px}
+.qbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;min-height:60px;padding-block:8px}
+.qbar .pos{font:800 22px var(--disp)}
+.qbar .meta{flex:1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mut)}
+.qbar .clock{font:700 18px var(--mono);white-space:nowrap}
+.clock.low{color:var(--redt)}
+.prog{height:5px;background:var(--grey)}
+.prog i{display:block;height:100%;background:var(--red);transition:width .3s}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+.card{border:1.5px solid var(--red);padding:clamp(16px,3vw,30px);position:relative}
+.qhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.qno{font:800 40px/1 var(--disp)}
+.tag{font-size:14px;font-weight:600;color:var(--mut)}
+.pill{font-size:13px;font-weight:700;border:1.5px solid currentColor;border-radius:999px;padding:1px 10px;white-space:nowrap}
+.lv3{color:var(--redt)}
+.qtext{font-size:clamp(18px,2vw,21px);line-height:1.45;font-weight:500;margin:4px 0 18px}
+.qtext code,.opt code{background:var(--grey);padding:0 4px}
+.opts{display:grid;border-top:1px dashed var(--line)}
+.opt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;min-height:56px;padding:10px 10px;background:none;border:0;border-bottom:1px dashed var(--line)}
+.opt:hover{background:var(--soft)}
+.opt.sel .bub{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt.sel{background:var(--grey)}
+.opt .mk{font-size:13px;font-weight:700;white-space:nowrap}
+.opt.right{background:var(--grey)}
+.opt.right .bub{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.opt.wrong{background:var(--soft)}
+.opt.wrong .bub{background:var(--red);border-color:var(--red);color:#160a06}
+.opt.wrong .mk{color:var(--redt)}
+.opt[disabled]{cursor:default}
+.fields{display:grid;gap:12px}
+.fld{display:grid;gap:4px;font-weight:600;font-size:15px}
+.fld input{font:600 20px var(--mono);min-height:52px;padding:8px 14px;border:1.6px solid var(--ink);border-radius:4px;background:var(--bg);width:100%;max-width:440px}
+.fld input.okf{border-color:var(--ink);background:var(--grey)}
+.fld input.nof{border-color:var(--red);background:var(--soft)}
+.fld .h{font-weight:500;font-size:13px;color:var(--mut)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.acts .sp{flex:1}
+.flagb[aria-pressed=true]{background:var(--soft);border-color:var(--red);color:var(--redt)}
+.fb{margin-top:20px;padding:16px 18px;background:var(--grey);border:1.5px solid var(--ink)}
+.fb.no{background:var(--soft);border-color:var(--red)}
+.fb .v{font:800 24px var(--disp);margin-bottom:4px}
+.fb.no .v{color:var(--redt)}
+.fb .ans{font-weight:600}
+.steps{font:500 14px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);padding:12px 14px;margin:10px 0 0;overflow-x:auto;white-space:pre}
+.side{position:sticky;top:78px;display:grid;gap:14px}
+.ljk{border:1.5px solid var(--red);padding:12px 12px 14px 22px;position:relative}
+.ljk::before{content:"";position:absolute;left:-1.5px;top:-1.5px;bottom:-1.5px;width:8px;background:repeating-linear-gradient(180deg,var(--ink) 0 8px,transparent 8px 20px)}
+.ljk h3{font-size:18px;display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ljk h3 span{font:700 14px var(--mono);color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;max-height:52vh;overflow:auto;padding:2px}
+.cell{display:flex;align-items:center;justify-content:center;gap:4px;min-height:40px;border:0;background:none;font:600 13px var(--mono);color:var(--redt);border-radius:4px;padding:0}
+.cell .b{width:14px;height:14px;border:1.5px solid var(--red);border-radius:50%;display:inline-block}
+.cell.ans .b{background:var(--ink);border-color:var(--ink)}
+.cell.ok .b{background:var(--ink);border-color:var(--ink)}
+.cell.no .b{background:var(--red);border-color:var(--red)}
+.cell.no{color:var(--redt)}
+.cell.ok,.cell.ans{color:var(--ink)}
+.cell.flag .b{border-style:dashed;border-width:2px;box-shadow:0 0 0 2px var(--soft)}
+.cell.cur{outline:2px solid var(--ink);outline-offset:-2px}
+.cell:hover{background:var(--soft)}
+.keyl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mut);margin-top:10px}
+.keyl i{display:inline-block;width:11px;height:11px;border:1.5px solid var(--red);border-radius:50%;margin-right:5px;vertical-align:-1px}
+.keyl .k1{background:var(--ink);border-color:var(--ink)}.keyl .k2{background:var(--red)}.keyl .k3{border-style:dashed}
+.kbd{font-size:13px;color:var(--mut)}
+/* result */
+.res-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center;border-bottom:1.5px solid var(--red);padding-bottom:22px}
+.score{font:800 clamp(96px,14vw,168px)/.85 var(--disp);letter-spacing:-.03em}
+.score small{font-size:.28em;letter-spacing:0;color:var(--mut)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center;font-size:15px}
+.bar{height:18px;background:var(--grey);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar i.lo{background:var(--red)}
+.row .v{font:700 14px var(--mono);white-space:nowrap;min-width:3.6em;text-align:right}
+.res-acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.rev-f{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.rev-f button{min-height:40px;padding:0 14px;border:1.5px solid var(--ink);background:var(--bg);border-radius:999px;font-weight:600;font-size:14px}
+.rev-f button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rev{display:grid;gap:12px}
+.ri{border:1.5px solid var(--line);padding:14px 16px}
+.ri.no{border-color:var(--red)}
+.ri .h{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;margin-bottom:4px}
+.ri .h b{font:800 22px var(--disp)}
+.ri .st{font-weight:700;font-size:14px}
+.ri.no .st{color:var(--redt)}
+.ri .q{font-weight:500;margin-bottom:6px}
+.ri dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;margin:6px 0;font-size:15px}
+.ri dt{color:var(--mut)}
+.ri dd{margin:0;font-weight:600}
+.ri .e{font-size:15px}
+/* npm */
+.npm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:28px;align-items:start}
+.digits{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;clear:both}
+.digits label{display:grid;justify-items:center;gap:2px;font:700 14px var(--mono);color:var(--redt);cursor:pointer;min-width:44px;padding:4px 0}
+.digits input:checked+.bub{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.digits .bub{width:34px;height:34px;font-size:15px}
+.nlist{display:grid;gap:0;border-top:1.5px solid var(--red)}
+.ni{border-bottom:1px dashed var(--line);padding:12px 2px}
+.ni .t{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.ni .t b{font:800 18px var(--disp);color:var(--redt);min-width:2.2em}
+.ni .t span{font:600 18px var(--mono)}
+.ni summary{cursor:pointer;color:var(--redt);font-weight:700;font-size:14px;margin-top:4px;min-height:32px;display:flex;align-items:center}
+.ni .ky{font-weight:700;margin:6px 0 0}
+.nd{color:var(--red);text-decoration:underline;text-decoration-thickness:2px}
+/* ringkasan */
+.sum-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.sum-nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1.5px solid var(--red);border-radius:999px;color:var(--redt);text-decoration:none;font-weight:700;font-size:14px}
+.sum{display:grid;gap:36px}
+.sec{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:24px;border-top:3px solid var(--ink);padding-top:14px}
+.sec h2{font-size:32px}
+.sec h2 small{display:block;font:700 15px 'Instrument Sans',sans-serif;color:var(--redt);margin-top:6px}
+.sec .body{display:grid;gap:14px}
+.sec ul{margin:0;padding-left:1.1em}
+.sec li{margin:2px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:14px 24px}
+.box h4{margin:0 0 4px;font-size:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;color:var(--redt);border-bottom:1.5px solid var(--red)}
+td.n,th.n{text-align:right;font-family:var(--mono);white-space:nowrap}
+.conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:2px 10px;font:500 14px var(--mono)}
+/* modal */
+.modal{position:fixed;inset:0;background:color-mix(in srgb,#000 45%,transparent);display:grid;place-items:center;padding:16px;z-index:20}
+.modal[hidden]{display:none}
+.mbox{background:var(--bg);border:2px solid var(--ink);max-width:440px;width:100%;padding:22px}
+.mbox h3{font-size:26px;margin-bottom:8px}
+.mbox .acts{justify-content:flex-end}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.opt.sel .bub,.cell.ans .b,.cell.ok .b,.cell.no .b{animation:pop .25s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){.quiz{grid-template-columns:minmax(0,1fr)}.side{position:static}.grid{grid-template-columns:repeat(auto-fill,minmax(54px,1fr));max-height:none}}
+@media(max-width:860px){.setup,.npm,.res-top{grid-template-columns:minmax(0,1fr)}.tally{position:static}.sec{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(min-width:861px){.sec h2{position:sticky;top:12px;align-self:start}}
+@media(max-width:600px){.qbar .meta{display:none}.trow{grid-template-columns:auto minmax(0,1fr)}.trow .ct{grid-column:2;font-size:13px;margin-top:-6px}.mast .wrap{padding-block:16px 22px}.tabs a{padding:0 12px;font-size:14px}.sheet{padding:4px 12px 14px 18px}.row{grid-template-columns:minmax(0,1fr) auto}.row .bar{grid-column:1/-1;grid-row:2}.qno{font-size:32px}.opt{gap:10px;padding:10px 4px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:600}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <div>
+      <h1>Kuis OAK</h1>
+      <p>Organisasi &amp; Arsitektur Komputer · Pertemuan 8–14 · <span id="totq">—</span> soal + generator hitungan</p>
+    </div>
+    <nav class="tabs" aria-label="Bagian">
+      <a href="#kuis" data-v="kuis">Kuis</a>
+      <a href="#latihan-npm" data-v="latihan-npm">Latihan slide (NPM)</a>
+      <a href="#ringkasan" data-v="ringkasan">Ringkasan</a>
+    </nav>
+  </div>
+</header>
+<main>
+<!-- ===== SETUP ===== -->
+<section class="view wrap" id="v-setup">
+  <div class="setup">
+    <form class="sheet" id="cfg" onsubmit="return false">
+      <fieldset>
+        <legend>Topik <small>pilih satu atau lebih</small></legend>
+        <div class="trows" id="topics"></div>
+        <button type="button" class="linkbtn" id="allTop">Pilih semua topik</button>
+      </fieldset>
+      <fieldset>
+        <legend>Jenis soal</legend>
+        <div class="pick" id="p-type"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Tingkat</legend>
+        <div class="pick" id="p-lv"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Jumlah soal dari bank</legend>
+        <div class="pick" id="p-count"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Tambahan soal hitungan acak <small>dibuat otomatis dengan langkah pengerjaan · hanya jika Sistem Bilangan/Aritmatika dipilih</small></legend>
+        <div class="pick" id="p-gen"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Mode</legend>
+        <div class="pick" id="p-mode"></div>
+        <p class="note" id="modeNote"></p>
+      </fieldset>
+      <fieldset id="fs-per">
+        <legend>Waktu ujian per soal</legend>
+        <div class="pick" id="p-per"></div>
+      </fieldset>
+    </form>
+    <aside class="tally" aria-live="polite">
+      <div>
+        <div class="big" id="tN">30<small>soal</small></div>
+        <p id="tSub" class="note"></p>
+        <div class="mix" id="tMix"></div>
+        <div class="legend" id="tLeg"></div>
+      </div>
+      <button class="btn pri wide" id="start" type="button">Mulai kuis</button>
+      <button class="btn red" id="redo" type="button" hidden></button>
+      <div class="hist" id="hist"></div>
+      <p class="kbd">Pintasan: <b>A–E</b> atau <b>1–5</b> pilih jawaban · <b>Enter</b> periksa/lanjut · <b>←</b> <b>→</b> pindah soal · <b>R</b> ragu-ragu</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="view" id="v-quiz" hidden>
+  <div class="qbar">
+    <div class="wrap">
+      <span class="pos" id="qPos">1/30</span>
+      <span class="meta" id="qMeta"></span>
+      <span class="clock" id="qClock"></span>
+      <button class="btn" id="qExit" type="button">Keluar</button>
+    </div>
+    <div class="prog"><i id="qProg" style="width:0"></i></div>
+  </div>
+  <div class="wrap quiz">
+    <article class="card" id="qCard"></article>
+    <aside class="side">
+      <div class="ljk">
+        <h3>Lembar jawaban <span id="ljkCount">0/0</span></h3>
+        <div class="grid" id="ljk"></div>
+        <div class="keyl"><span><i></i>kosong</span><span><i class="k1"></i>terisi/benar</span><span><i class="k2"></i>salah</span><span><i class="k3"></i>ragu</span></div>
+      </div>
+      <button class="btn pri" id="qFinish" type="button">Kumpulkan &amp; lihat nilai</button>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== RESULT ===== -->
+<section class="view wrap" id="v-result" hidden></section>
+
+<!-- ===== NPM ===== -->
+<section class="view wrap" id="v-npm" hidden>
+  <div class="npm">
+    <div>
+      <h2>Latihan slide dengan digit NPM</h2>
+      <p>Soal latihan di slide Sistem Bilangan (hal. 33–36) memakai <b>N = angka terakhir NPM</b>. Pilih digitmu, soal langsung terisi beserta kunci dan langkah pengerjaannya.</p>
+      <div class="sheet" style="margin-top:14px">
+        <fieldset>
+          <legend>Angka terakhir NPM (N)</legend>
+          <div class="digits" id="digits"></div>
+        </fieldset>
+      </div>
+      <div class="acts">
+        <button class="btn pri" id="npmGo" type="button">Kerjakan sebagai kuis</button>
+        <button class="btn" id="npmKeys" type="button">Buka semua kunci</button>
+      </div>
+      <p class="note">Mode kuis memakai mode latihan: tiap jawaban langsung diperiksa dan dibahas.</p>
+    </div>
+    <div class="nlist" id="nlist"></div>
+  </div>
+</section>
+
+<!-- ===== RINGKASAN ===== -->
+<section class="view wrap" id="v-sum" hidden>
+  <h2 style="margin-bottom:6px">Ringkasan kilat sebelum kuis</h2>
+  <p class="note" style="margin-bottom:14px">Disarikan dari slide Pertemuan 8–14. Angka yang berbeda antar-versi slide memakai versi revisi (Pertemuan 8 berkas kedua).</p>
+  <nav class="sum-nav" aria-label="Topik ringkasan">
+    <a href="#s-mem">Memori eksternal</a><a href="#s-io">Input/Output</a><a href="#s-os">Sistem operasi</a><a href="#s-bil">Sistem bilangan</a><a href="#s-ari">Aritmatika biner</a>
+  </nav>
+  <div class="sum">
+    <section class="sec" id="s-mem">
+      <h2>Memori eksternal<small>Pertemuan 8–9</small></h2>
+      <div class="body">
+        <div class="cols">
+          <div class="box"><h4>Dasar &amp; sejarah</h4><ul><li>Non-volatile, untuk penyimpanan jangka panjang; melengkapi RAM.</li><li>1950-an drum magnetik &amp; pita → 1980-an HDD standar → 2000-an SSD.</li></ul></div>
+          <div class="box"><h4>HDD</h4><ul><li>Piringan logam berlapis magnet, 5400–15000 rpm.</li><li>Platter, track &amp; sector, spindle (memutar), head (baca/tulis), arm, actuator (menggerakkan arm), PCB/controller.</li><li>Kinerja: <b>seek time</b> (pindah head), <b>rotational delay</b> (tunggu sektor), <b>transfer rate</b> (data/detik).</li><li>Helium (kurangi hambatan udara), SMR (track tumpang tindih), HAMR (pemanasan lokal).</li><li>+ kapasitas besar, murah/GB; − lebih lambat dari SSD, rentan guncangan.</li></ul></div>
+          <div class="box"><h4>SSD</h4><ul><li>NAND flash, tanpa mekanik → tanpa seek &amp; rotational delay.</li><li>Controller (ECC, wear leveling, garbage collection), cache DRAM/SLC (tidak semua punya DRAM), NAND.</li><li>SLC 1 · MLC 2 · TLC 3 · QLC 4 bit/sel.</li><li>SATA III 6 Gbps; NVMe di atas PCIe (latensi sangat rendah).</li></ul></div>
+        </div>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>RAID</th><th>Teknik</th><th>Tahan gagal</th><th>Kapasitas efektif (n disk)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>Striping, cepat</td><td>0 disk</td><td>n × ukuran</td></tr>
+            <tr><td>1</td><td>Mirroring</td><td>Selama satu salinan selamat</td><td>1 × ukuran</td></tr>
+            <tr><td>2</td><td>Bit-level + Hamming (tak dipakai)</td><td>—</td><td>—</td></tr>
+            <tr><td>3</td><td>Byte-level + 1 disk parity</td><td>1 disk</td><td>(n−1) × ukuran</td></tr>
+            <tr><td>4</td><td>Block-level + 1 disk parity (bottleneck)</td><td>1 disk</td><td>(n−1) × ukuran</td></tr>
+            <tr><td>5</td><td>Block-level + parity terdistribusi</td><td>1 disk</td><td>(n−1) × ukuran</td></tr>
+            <tr><td>6</td><td>Dual parity terdistribusi</td><td>2 disk</td><td>(n−2) × ukuran</td></tr>
+          </tbody></table></div>
+        <p><b>RAID bukan backup</b>: meningkatkan ketersediaan, tetapi kesalahan data ikut tersalin ke semua disk.</p>
+        <div class="cols">
+          <div class="box"><h4>Optik (laser)</h4><ul><li>CD ≈ 650–700 MB · DVD 4,7 GB / ≈ 8,5 GB dual layer · Blu-ray 25 / 50 GB.</li><li>Tahan lama, portabel, murah diproduksi massal; kecepatan terbatas.</li></ul></div>
+          <div class="box"><h4>Pita magnetik</h4><ul><li>Akses sequential; backup &amp; arsip besar; biaya/GB sangat rendah.</li><li>LTO-8 12 TB · LTO-9 18 TB native (45 TB terkompresi 2,5:1).</li></ul></div>
+          <div class="box"><h4>Tren &amp; masa depan</h4><ul><li>Cloud, hybrid (SSD + HDD), edge/fog (dekat sumber, latensi rendah).</li><li>DNA, holographic, quantum: masih riset.</li><li>Pilih media berdasar kapasitas, kecepatan, biaya.</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="s-io">
+      <h2>Input/Output<small>Pertemuan 10</small></h2>
+      <div class="body">
+        <div class="cols">
+          <div class="box"><h4>Arsitektur</h4><ul><li>CPU ↔ system interconnect ↔ I/O module ↔ external device; main memory = data buffer.</li><li>I/O module menyesuaikan protocol, timing, status, error.</li><li>Perangkat: human-readable, machine-readable, communication.</li><li>Isi perangkat: transducer, control logic, buffer.</li><li>Register: command (read/write/reset/start), data, status (ready/busy/done/error).</li></ul></div>
+          <div class="box"><h4>Alur tiap metode</h4><ul><li>Programmed: issue command → poll status → transfer → complete.</li><li>Interrupt: start I/O → CPU kerja lain → device interrupt → ISR.</li><li>DMA: setup (alamat, panjang, arah, descriptor) → transfer → completion (status/interrupt/queue).</li></ul></div>
+        </div>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Metode</th><th>Peran CPU</th><th>Kekuatan</th><th>Trade-off</th></tr></thead>
+          <tbody>
+            <tr><td>Programmed I/O</td><td>Polling &amp; transfer</td><td>Kontrol sederhana</td><td>CPU sibuk saat polling</td></tr>
+            <tr><td>Interrupt-driven</td><td>Start &amp; tangani event</td><td>Tanpa busy waiting</td><td>Overhead interrupt handler</td></tr>
+            <tr><td>DMA</td><td>Setup &amp; completion</td><td>Efisien untuk block transfer</td><td>Setup, memory coherence</td></tr>
+            <tr><td>DDIO / cache-aware</td><td>Driver &amp; hardware path</td><td>Kurangi traffic DRAM (data ke LLC)</td><td>LLC contention, NUMA</td></tr>
+            <tr><td>I/O channel</td><td>Kirim operasi tingkat tinggi</td><td>Parallel I/O kompleks</td><td>Kompleksitas &amp; biaya</td></tr>
+          </tbody></table></div>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Interkoneksi</th><th>Inti yang harus diingat</th></tr></thead>
+          <tbody>
+            <tr><td>USB</td><td>Host-driven + hub; USB-C hanya konektor, kecepatan tergantung host, device, kabel. USB4 v2.0 hingga 80 Gbps.</td></tr>
+            <tr><td>SATA</td><td>1,5 / 3 / 6 Gbps (signaling rate, throughput efektif lebih rendah); HDD &amp; SATA SSD.</td></tr>
+            <tr><td>PCIe</td><td>Point-to-point serial, lane = pasangan TX + RX; 5.0 = 32, 6.0 = 64, 7.0 = 128 GT/s per lane; raw ≠ payload.</td></tr>
+            <tr><td>Thunderbolt</td><td>Multi-protokol lewat USB-C; konektor ≠ kapabilitas; dock berbagi bandwidth.</td></tr>
+            <tr><td>Ethernet</td><td>IEEE 802.3; NIC via driver, DMA, interconnect; ukur pps, buffering, CPU cost, packet loss.</td></tr>
+            <tr><td>CXL</td><td>Interconnect/memory untuk platform kompatibel; bukan USB atau SATA.</td></tr>
+          </tbody></table></div>
+        <p>Studi kasus: IBM zEnterprise EC12, CPUs/memory → channel subsystem → control units (delegated &amp; parallel I/O).</p>
+      </div>
+    </section>
+    <section class="sec" id="s-os">
+      <h2>Dukungan sistem operasi<small>Pertemuan 11</small></h2>
+      <div class="body">
+        <div class="cols">
+          <div class="box"><h4>Jenis &amp; evolusi</h4><ul><li>Batch (sedikit interaksi, throughput) → multiprogramming (CPU pindah saat job tunggu I/O) → time-sharing (interaktif).</li><li>1980-an PC: CLI → GUI. 1990–2000-an: server, Unix-like, Linux. 2010-an+: virtualization, containers, multicore, isolation.</li><li>Real-time: deadline = correctness. Mobile: energi &amp; sensor. Distributed: koordinasi banyak komputer.</li></ul></div>
+          <div class="box"><h4>Fungsi &amp; antarmuka</h4><ul><li>Process, memory, I/O &amp; file systems.</li><li>CLI, GUI, system call interface.</li><li>Kernel (privilege); desain monolithic, microkernel, hybrid.</li></ul></div>
+        </div>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Scheduling</th><th>Keputusan</th><th>Kata kunci</th></tr></thead>
+          <tbody>
+            <tr><td>Long-term</td><td>Job mana yang masuk sistem</td><td>Admission, degree of multiprogramming, CPU- vs I/O-bound</td></tr>
+            <tr><td>Medium-term</td><td>Suspend / resume process</td><td>Swapping, memory pressure</td></tr>
+            <tr><td>Short-term</td><td>Ready task berikutnya dapat CPU</td><td>Ready queue, scheduler + dispatcher; FCFS, SJF, RR, Priority</td></tr>
+          </tbody></table></div>
+        <div class="cols">
+          <div class="box"><h4>Metrik</h4><ul><li>Utilization: proporsi CPU bekerja. Throughput: task selesai/waktu.</li><li>Waiting: waktu di ready queue (= turnaround − burst).</li><li>Turnaround = completion − arrival.</li><li>Response = pertama dapat CPU − arrival.</li></ul></div>
+          <div class="box"><h4>Memori</h4><ul><li>Page (virtual) ↔ frame (fisik), ukuran tetap; page table memetakan.</li><li>Demand paging; page fault ditangani OS.</li><li>TLB: cache translasi; miss → page-table walk.</li><li>Segmentation: wilayah logis (code/data/stack), base + limit.</li><li>Offset = log₂(ukuran page); 4 KB → 12 bit.</li></ul></div>
+          <div class="box"><h4>x86 vs ARM</h4><ul><li>x86: dari Intel 8086, hierarchical page tables, x86-64 terutama paging.</li><li>ARM: RISC, MMU + translation tables bertingkat.</li><li>Sama: virtual memory, paging, TLB, protection. Beda: format tabel, execution levels, granularity, register.</li></ul></div>
+        </div>
+      </div>
+    </section>
+    <section class="sec" id="s-bil">
+      <h2>Sistem bilangan<small>Pertemuan 12–13</small></h2>
+      <div class="body">
+        <div class="cols">
+          <div class="box"><h4>Basis</h4><ul><li>Biner 2 (0–1), oktal 8 (0–7), desimal 10, heksadesimal 16 (0–9, A–F).</li><li>Komputer memakai biner: dua kondisi logika 0 (off) dan 1 (on).</li></ul></div>
+          <div class="box"><h4>Cara konversi</h4><ul><li>Desimal → basis b: bagi b berulang, baca <b>sisa dari bawah ke atas</b>.</li><li>Basis b → desimal: jumlahkan digit × b<sup>posisi</sup>.</li><li>Biner → oktal/hex: kelompok 3/4 bit <b>dari kanan</b>.</li><li>Oktal/hex → biner: tiap digit jadi 3/4 bit.</li><li>Oktal ↔ hex: lewat biner.</li></ul></div>
+        </div>
+        <div class="box"><h4>Tabel 4 bit ↔ hex (3 bit pertama ↔ oktal 0–7)</h4>
+          <div class="conv" id="convTab"></div></div>
+        <p>Contoh slide: 9₁₀ = 1001₂ · 529₁₀ = 1021₈ · 2479₁₀ = 9AF₁₆ · 624₈ = 404₁₀ · 624₁₆ = 1572₁₀ · 110010₂ = 62₈ · 100111001011₂ = 9CB₁₆ · 2AC₁₆ = 1010101100₂.</p>
+      </div>
+    </section>
+    <section class="sec" id="s-ari">
+      <h2>Aritmatika biner<small>Pertemuan 14</small></h2>
+      <div class="body">
+        <div class="cols">
+          <div class="box"><h4>Penjumlahan</h4><ul><li>0+0=0, 0+1=1, 1+0=1, 1+1=10 (tulis 0, carry 1).</li><li>1+1+1 = 11 (tulis 1, carry 1).</li><li>1011 + 0110 = 10001 (11 + 6 = 17).</li></ul></div>
+          <div class="box"><h4>Pengurangan</h4><ul><li>0−0=0, 1−0=1, 1−1=0, 0−1=1 pinjam 1.</li><li>Catat peminjaman agar digit tidak diubah dua kali.</li><li>10110 − 01101 = 01001 (22 − 13 = 9).</li></ul></div>
+          <div class="box"><h4>Perkalian</h4><ul><li>Satu bit = AND.</li><li>Baris parsial: bit pengali 1 → tulis bilangan digeser; 0 → baris nol.</li><li>1011 × 0101 = 110111 (11 × 5 = 55).</li></ul></div>
+          <div class="box"><h4>Pembagian</h4><ul><li>Bagian sementara ≥ pembagi → tulis 1, kurangi.</li><li>&lt; pembagi → tulis 0, turunkan bit berikutnya.</li><li>Cek: pembilang = pembagi × hasil bagi + sisa.</li><li>110010 ÷ 101 = 1010 sisa 0 (50 ÷ 5 = 10).</li></ul></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+</main>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mT">
+  <div class="mbox"><h3 id="mT"></h3><p id="mB"></p><div class="acts" id="mA"></div></div>
+</div>
+<script>
+/* ===== BANK SOAL — opsi PG: jawaban benar selalu ditulis pertama, diacak saat kuis ===== */
+const BANK=[];
+const P=(t,lv,q,o,e)=>BANK.push({t,lv,k:'pg',q,o,e});
+const I=(t,lv,q,f,e)=>BANK.push({t,lv,k:'isi',q,f:Array.isArray(f)?f:[['',f]],e});
+
+/* ---------- P8–9 MEMORI EKSTERNAL ---------- */
+P('mem',1,'Sifat utama memori eksternal yang membuatnya cocok untuk penyimpanan jangka panjang adalah…',['Non-volatile: data tetap tersimpan meskipun daya dimatikan','Volatile: data hilang saat daya mati sehingga aksesnya lebih cepat','Read-only: hanya bisa dibaca setelah diproduksi','Terhubung langsung ke register CPU tanpa bus'],'Memori eksternal bersifat non-volatile dan melengkapi RAM (memori utama) yang bersifat sementara.');
+P('mem',1,'Urutan evolusi media penyimpanan yang benar menurut materi adalah…',['Drum magnetik & pita (1950-an) → HDD standar industri (1980-an) → SSD (2000-an)','HDD (1950-an) → drum magnetik (1980-an) → SSD (2000-an)','Pita magnetik (1950-an) → SSD (1980-an) → HDD (2000-an)','SSD (1950-an) → HDD (1980-an) → pita magnetik (2000-an)'],'1950-an drum magnetik & pita (kapasitas terbatas); 1980-an HDD jadi standar (akses acak cepat, kapasitas besar); 2000-an SSD menggantikan mekanik.');
+P('mem',1,'Pada HDD, data disimpan sebagai…',['Orientasi magnet (0 dan 1) pada piringan logam berlapis bahan magnetik','Muatan listrik pada sel transistor NAND','Pit dan land yang dibaca sinar laser','Keadaan kuantum partikel'],'HDD = media logam berlapis bahan magnetik; bit disimpan sebagai orientasi magnet. Muatan listrik = SSD, pit/laser = optik.');
+P('mem',1,'Rentang kecepatan putar piringan HDD menurut materi adalah…',['5400–15000 rpm','540–1500 rpm','54.000–150.000 rpm','1000–3000 rpm'],'Piringan HDD berputar 5400–15000 rpm (rotation per minute).');
+P('mem',1,'Komponen HDD yang berfungsi memutar piringan pada kecepatan tertentu adalah…',['Spindle','Actuator','Read/write head','Actuator arm'],'Spindle memutar platter. Actuator menggerakkan arm, arm memegang head, head membaca/menulis.');
+P('mem',1,'Komponen yang menggerakkan lengan sehingga read/write head dapat berpindah dari pinggir ke tengah disk adalah…',['Actuator','Spindle','Platter','PCB/controller'],'Actuator adalah penggerak arm sehingga head berpindah posisi antar-track.');
+P('mem',1,'“Lokasi logis data pada permukaan disk” pada HDD disebut…',['Track dan sector','Page dan frame','Lane dan link','Segment dan offset'],'Track (lingkaran konsentris) & sector (potongan track) adalah lokasi logis data di permukaan platter. Page/frame milik paging, lane milik PCIe.');
+P('mem',1,'Seek time pada HDD adalah…',['Waktu memindahkan head ke posisi (track) data','Waktu menunggu sektor berputar ke bawah head','Jumlah data yang dibaca per detik','Waktu yang dibutuhkan untuk booting OS'],'Seek time = waktu memindahkan head ke posisi data. Menunggu sektor = rotational delay; data per detik = transfer rate.');
+P('mem',1,'Rotational delay adalah…',['Waktu menunggu sektor yang dituju berada di bawah head','Waktu memindahkan head antar-track','Waktu controller memeriksa ECC','Waktu piringan mencapai kecepatan penuh setelah dinyalakan'],'Rotational delay (latensi rotasi) = menunggu piringan berputar sampai sektor yang dituju lewat di bawah head.');
+P('mem',2,'Head HDD sudah berada di track yang benar, tetapi harus menunggu sektor yang dicari lewat. Komponen kinerja yang sedang terjadi adalah…',['Rotational delay','Seek time','Transfer rate','Garbage collection'],'Head sudah di track → seek sudah selesai. Yang tersisa adalah menunggu rotasi piringan = rotational delay.');
+P('mem',2,'Mengapa SSD tidak memiliki seek time dan rotational delay?',['Tidak ada komponen mekanik; data tersimpan di sel memori elektronik','Karena SSD berputar jauh lebih cepat (di atas 15000 rpm)','Karena SSD selalu memakai RAID 0 di dalamnya','Karena SSD menyimpan data di RAM yang volatile'],'SSD berbasis NAND flash (semikonduktor) tanpa piringan dan head, sehingga tidak ada keterlambatan mekanik.');
+P('mem',1,'Teknologi HDD modern yang mengurangi hambatan (gesekan) udara di dalam drive adalah…',['Helium drive','SMR','HAMR','NVMe'],'Helium drive: helium lebih ringan dari udara sehingga hambatan berkurang dan efisiensi naik.');
+P('mem',1,'SMR (Shingled Magnetic Recording) menaikkan kepadatan dengan cara…',['Menulis track magnetik saling tumpang tindih (bertumpuk)','Memanaskan media secara lokal saat menulis','Mengisi drive dengan helium','Menyimpan 4 bit per sel'],'SMR = track ditulis bertumpuk seperti genteng (shingle). Pemanasan lokal = HAMR.');
+P('mem',1,'HAMR (Heat Assisted Magnetic Recording) bekerja dengan…',['Pemanasan lokal untuk membantu menulis bit pada media berkerapatan tinggi','Menulis track yang saling tumpang tindih','Menggunakan laser biru-ungu seperti Blu-ray','Menyimpan data dalam volume material optik'],'HAMR memakai panas lokal sesaat agar bit dapat ditulis pada media berkerapatan sangat tinggi.');
+P('mem',2,'Pernyataan yang BENAR tentang HDD adalah…',['Kapasitas besar dan harga per GB rendah, tetapi sensitif guncangan','Lebih cepat daripada SSD karena piringan berputar hingga 15000 rpm','Harga per GB lebih mahal daripada SSD','Tidak memiliki komponen mekanik sehingga tahan guncangan'],'Keunggulan HDD: kapasitas besar, harga/GB rendah. Keterbatasan: lebih lambat dari SSD, sensitif guncangan (komponen mekanik).');
+P('mem',1,'Kepanjangan RAID adalah…',['Redundant Array of Independent Disks','Random Access Integrated Drive','Rapid Array of Integrated Data','Redundant Access of Internal Drives'],'RAID = Redundant Array of Independent Disks: menggabungkan beberapa disk menjadi satu unit logis.');
+P('mem',1,'Teknik RAID yang membagi blok data ke beberapa disk untuk meningkatkan throughput disebut…',['Striping','Mirroring','Parity','Shingling'],'Striping membagi data ke beberapa disk (kecepatan). Mirroring menggandakan (keandalan). Parity untuk rekonstruksi.');
+P('mem',1,'Teknik RAID yang menyimpan salinan data pada disk berbeda disebut…',['Mirroring','Striping','Parity','Wear leveling'],'Mirroring = data digandakan ke disk lain sehingga tetap aman bila salah satu rusak.');
+P('mem',1,'Fungsi parity pada RAID adalah…',['Menyediakan informasi perhitungan untuk merekonstruksi data bila disk gagal','Membagi data agar dibaca paralel','Menyalin seluruh data ke disk kedua','Mengurangi hambatan udara di dalam disk'],'Parity menyimpan hasil perhitungan (mis. XOR) sehingga isi disk yang gagal dapat dihitung ulang.');
+P('mem',1,'RAID 0 memiliki karakteristik…',['Striping: cepat, tetapi jika satu disk gagal semua data hilang','Mirroring: aman, kapasitas efektif setengah','Parity terdistribusi: toleransi 1 disk gagal','Dual parity: toleransi 2 disk gagal'],'RAID 0 hanya striping tanpa cadangan: performa tinggi, toleransi kegagalan nol.');
+P('mem',1,'RAID 1 memiliki karakteristik…',['Mirroring; data aman jika satu disk rusak, kapasitas efektif berkurang (setengah)','Striping tanpa cadangan','Bit-level dengan kode Hamming','Dual parity terdistribusi'],'RAID 1 menggandakan data ke dua disk atau lebih; kapasitas efektif ≈ satu disk.');
+P('mem',1,'Level RAID yang bekerja pada bit-level dengan kode koreksi kesalahan Hamming (dan kini jarang digunakan) adalah…',['RAID 2','RAID 3','RAID 4','RAID 6'],'RAID 2 = bit-level + Hamming code; kompleks dan mahal sehingga tidak dipakai lagi.');
+P('mem',1,'RAID 3 menggunakan…',['Byte-level dengan satu disk parity khusus','Block-level dengan parity terdistribusi','Bit-level dengan kode Hamming','Block-level dengan dua parity'],'RAID 3 = byte-level + parity tunggal di disk khusus; cocok untuk file besar, kurang efisien untuk banyak permintaan kecil.');
+P('mem',2,'Kelemahan utama RAID 4 dibandingkan RAID 5 adalah…',['Disk parity khusus menjadi bottleneck karena setiap penulisan harus memperbarui disk itu','Tidak bisa membaca secara paralel','Tidak memiliki parity sama sekali','Membutuhkan kode Hamming yang mahal'],'RAID 4 menaruh semua parity di satu disk sehingga disk itu sibuk di setiap write. RAID 5 menyebarkan parity ke semua disk.');
+P('mem',1,'RAID 5 adalah…',['Block-level dengan parity terdistribusi; tahan 1 disk gagal','Block-level dengan disk parity khusus; tahan 2 disk gagal','Mirroring murni; tahan semua disk gagal','Striping tanpa parity; tidak tahan gagal'],'RAID 5 menyebar parity di seluruh disk → keseimbangan performa, kapasitas, keandalan; toleransi 1 disk.');
+P('mem',1,'RAID 6 mampu bertahan dari kegagalan…',['Dua disk sekaligus karena dual parity','Satu disk saja karena parity tunggal','Semua disk karena mirroring','Tidak ada disk karena hanya striping'],'RAID 6 = dual parity terdistribusi → toleransi 2 disk gagal.');
+P('mem',3,'Materi menegaskan “RAID BUKAN pengganti backup”. Alasan paling tepat adalah…',['Penghapusan tak sengaja, korupsi data, atau ransomware ikut tercermin ke semua disk RAID','RAID selalu lebih lambat dari satu disk','RAID tidak bisa dipakai di server','RAID hanya bekerja pada SSD'],'RAID melindungi dari kegagalan perangkat (ketersediaan), bukan dari kesalahan data. Perubahan buruk langsung disalin/di-stripe ke semua disk, jadi backup terpisah tetap diperlukan.');
+P('mem',2,'Dua disk 2 TB dikonfigurasi sebagai RAID 1. Kapasitas efektifnya adalah…',['2 TB','4 TB','1 TB','3 TB'],'RAID 1 mirroring: data sama disimpan di kedua disk → kapasitas efektif = 1 disk = 2 TB.');
+P('mem',3,'Empat disk masing-masing 4 TB dikonfigurasi RAID 5. Kapasitas efektif dan toleransinya adalah…',['12 TB, tahan 1 disk gagal','16 TB, tahan 1 disk gagal','8 TB, tahan 2 disk gagal','12 TB, tahan 2 disk gagal'],'RAID 5: kapasitas (n−1)×ukuran = 3×4 = 12 TB (satu disk-setara untuk parity), toleransi 1 disk.');
+P('mem',3,'Enam disk 2 TB dikonfigurasi RAID 6. Kapasitas efektifnya adalah…',['8 TB','10 TB','12 TB','6 TB'],'RAID 6: (n−2)×ukuran = 4×2 = 8 TB karena dua disk-setara dipakai untuk dual parity.');
+P('mem',2,'Empat disk 1 TB dalam RAID 0 memberikan…',['4 TB, toleransi 0 disk','2 TB, toleransi 1 disk','3 TB, toleransi 1 disk','1 TB, toleransi 3 disk'],'RAID 0 memakai seluruh kapasitas (4×1 TB) tanpa redundansi: satu disk gagal = semua data hilang.');
+P('mem',2,'Server akademik membutuhkan redundansi sederhana dengan hanya 2 disk. Pilihan paling tepat adalah…',['RAID 1','RAID 0','RAID 5','RAID 6'],'Dengan 2 disk, redundansi sederhana = mirroring (RAID 1). RAID 5 minimal 3 disk, RAID 6 minimal 4 disk, RAID 0 tanpa redundansi.');
+P('mem',3,'Sebuah editor video butuh scratch disk tercepat untuk file sementara yang bisa dibuat ulang kapan saja. Konfigurasi paling sesuai adalah…',['RAID 0, karena striping maksimal dan kehilangan data dapat diterima','RAID 6, karena dual parity paling cepat menulis','RAID 1, karena kapasitasnya paling besar','RAID 2, karena memakai kode Hamming'],'Prioritas kecepatan + data tidak kritis → RAID 0. RAID 6 justru menambah beban hitung parity saat menulis.');
+P('mem',2,'Server penyimpanan besar harus tetap berjalan walaupun dua disk gagal bersamaan. Level RAID yang dipilih…',['RAID 6','RAID 5','RAID 0','RAID 4'],'Hanya RAID 6 (dual parity) di antara pilihan yang menoleransi 2 disk gagal.');
+P('mem',1,'SSD adalah media penyimpanan berbasis…',['Semikonduktor NAND flash memory','Piringan magnetik berputar','Pita magnetik berurutan','Cakram optik dengan laser'],'SSD menyimpan data di NAND flash (non-volatile) tanpa komponen mekanik.');
+P('mem',1,'Komponen SSD yang menangani ECC, wear leveling, dan garbage collection adalah…',['Controller','Cache DRAM','NAND flash','Spindle'],'Controller mengatur komunikasi host–NAND serta ECC, wear leveling, dan garbage collection.');
+P('mem',2,'Pernyataan yang BENAR tentang cache pada SSD adalah…',['Menyangga data sementara saat baca/tulis; tidak semua SSD memiliki DRAM khusus','Menjadi tempat penyimpanan data permanen utama','Wajib ada di semua SSD dalam bentuk DRAM','Berfungsi memutar sel NAND'],'Cache (DRAM atau SLC cache) mempercepat respons dan mengurangi beban NAND, tetapi tidak semua SSD punya DRAM.');
+P('mem',1,'Jenis NAND yang menyimpan tiga bit per sel dan umum di perangkat konsumen adalah…',['TLC','SLC','MLC','QLC'],'SLC=1, MLC=2, TLC=3, QLC=4 bit per sel.');
+P('mem',2,'Urutan jenis NAND dari yang paling cepat & tahan lama ke yang kapasitasnya paling tinggi namun umur tulis paling pendek adalah…',['SLC → MLC → TLC → QLC','QLC → TLC → MLC → SLC','MLC → SLC → QLC → TLC','TLC → SLC → QLC → MLC'],'Makin banyak bit per sel → kapasitas naik, tetapi kecepatan dan daya tahan tulis turun.');
+P('mem',3,'Sel QLC menyimpan 4 bit. Berapa banyak level muatan (keadaan tegangan) berbeda yang harus dibedakan oleh satu sel?',['16','4','8','32'],'n bit membutuhkan 2ⁿ keadaan: 2⁴ = 16. Semakin banyak level, selisih antar-level makin tipis → umur tulis lebih pendek.');
+P('mem',1,'Kecepatan antarmuka SATA III adalah…',['6 Gbps','3 Gbps','1,5 Gbps','80 Gbps'],'SATA III = 6 Gbps (antarmuka klasik). SATA generasi sebelumnya 1,5 dan 3 Gbps.');
+P('mem',1,'NVMe (Non-Volatile Memory Express) berjalan di atas…',['PCIe, dengan bandwidth tinggi dan latensi sangat rendah','SATA III 6 Gbps','USB 2.0','Ethernet RJ45'],'NVMe berbasis PCIe dan menjadi standar SSD performa tinggi di server/workstation.');
+P('mem',2,'Sebuah laptop ultrabook butuh boot cepat, senyap, hemat daya, dan tahan guncangan. Media yang paling tepat…',['SSD NVMe','HDD 5400 rpm','Pita LTO-9','Blu-ray Disc'],'SSD: cepat, tahan guncangan, senyap, efisien panas; NVMe memberi latensi rendah.');
+P('mem',1,'Memori optik membaca dan menulis data menggunakan…',['Sinar laser','Medan magnet','Muatan listrik pada transistor','Interferensi suara'],'CD, DVD, Blu-ray dibaca/ditulis memakai laser.');
+P('mem',1,'Kapasitas Blu-ray Disc satu lapis dan dua lapis adalah…',['25 GB dan 50 GB','4,7 GB dan 8,5 GB','650 MB dan 700 MB','12 TB dan 18 TB'],'Blu-ray: 25 GB (satu lapis), 50 GB (dua lapis). DVD: 4,7 GB / ~8,5 GB.');
+P('mem',1,'Kapasitas DVD satu sisi satu lapis adalah…',['4,7 GB','8,5 GB','25 GB','650 MB'],'DVD 4,7 GB (single layer), sekitar 8,5 GB (dual layer). Slide versi lama menyebut rentang 4,7–17 GB (termasuk dua sisi).');
+P('mem',1,'Kapasitas CD menurut materi adalah sekitar…',['650–700 MB','4,7 GB','25 GB','1,44 MB'],'CD sekitar 650–700 MB, dalam bentuk CD-ROM, CD-R, atau CD-RW.');
+P('mem',2,'Kelebihan memori optik adalah…',['Tahan lama, portabel, biaya produksi massal rendah','Kecepatan baca/tulis tertinggi di antara semua media','Akses acak tercepat untuk database','Kapasitas terbesar per keping dibanding pita LTO'],'Optik: tahan lama, portabel, murah diproduksi massal; keterbatasannya kecepatan baca/tulis terbatas.');
+P('mem',1,'Pita magnetik (magnetic tape) mengakses data secara…',['Sequential (berurutan)','Random (acak) seperti HDD','Paralel per sel seperti SSD','Melalui laser'],'Tape adalah media sequential: data diakses sesuai urutan, bukan posisi acak.');
+P('mem',1,'Kapasitas native LTO-8 dan LTO-9 adalah…',['12 TB dan 18 TB','18 TB dan 45 TB','6 TB dan 12 TB','32 TB dan 45 TB'],'LTO-8 = 12 TB native, LTO-9 = 18 TB native (terkompresi hingga 45 TB).');
+P('mem',2,'Kapasitas terkompresi LTO-9 hingga 45 TB diperoleh dengan asumsi rasio kompresi…',['2,5 : 1','2 : 1','3 : 1','1,5 : 1'],'18 TB native × 2,5 = 45 TB.');
+P('mem',2,'Perusahaan ingin mengarsipkan rekaman CCTV bertahun-tahun yang jarang dibuka, dengan biaya per GB serendah mungkin. Media paling tepat…',['Pita magnetik LTO','SSD QLC','RAID 0 dari SSD NVMe','Blu-ray satu lapis'],'Tape: biaya per GB sangat rendah, tahan lama, ideal untuk arsip besar & backup; kelemahannya akses lambat (tidak masalah untuk data jarang dibuka).');
+P('mem',1,'Hybrid storage adalah…',['Kombinasi SSD (kecepatan) dan HDD (kapasitas)','Kombinasi pita dan cakram optik','Penyimpanan di dekat sumber data','Penyimpanan berbasis molekul DNA'],'Hybrid storage memadukan kecepatan SSD dengan kapasitas HDD.');
+P('mem',1,'Edge/Fog storage menyimpan data…',['Dekat dengan sumber data agar latensi rendah','Di pusat data yang jauh dari pengguna','Di dalam molekul DNA','Dalam keadaan kuantum partikel'],'Edge/Fog storage menaruh data dekat sumbernya → latensi rendah.');
+P('mem',2,'Pernyataan yang tepat tentang DNA storage, holographic storage, dan quantum memory adalah…',['Masih tahap penelitian dan belum setara HDD/SSD sebagai penyimpanan konsumen umum','Sudah menggantikan HDD di laptop konsumen','Ketiganya memakai piringan magnetik','Ketiganya adalah antarmuka seperti SATA'],'Ketiganya arah masa depan (densitas sangat tinggi, penyimpanan 3D, keadaan kuantum), tetapi belum menjadi media konsumen umum.');
+P('mem',1,'Teknologi penyimpanan masa depan yang memanfaatkan interferensi cahaya dalam volume material optik (3D) adalah…',['Holographic storage','DNA storage','Quantum storage','SMR'],'Holographic storage menyimpan informasi di volume material optik berbasis interferensi cahaya.');
+P('mem',2,'Menurut kesimpulan materi, pemilihan media penyimpanan didasarkan pada…',['Kapasitas, kecepatan, dan biaya','Warna, bentuk, dan merek','Jumlah port USB saja','Kecepatan putar saja'],'Setiap media punya peran spesifik; dipilih berdasarkan kebutuhan kapasitas, kecepatan, dan biaya.');
+P('mem',3,'HDD berputar 7200 rpm. Rata-rata rotational delay (setengah putaran) kira-kira…',['4,17 ms','8,33 ms','2,08 ms','7,2 ms'],'Satu putaran = 60 s ÷ 7200 = 8,33 ms. Rata-rata menunggu setengah putaran = 4,17 ms. (Pengayaan dari konsep rotational delay.)');
+P('mem',3,'Manakah perbandingan yang paling tepat antara HDD dan SSD?',['SSD unggul di latensi dan ketahanan guncangan; HDD unggul di harga per GB','HDD unggul di latensi; SSD unggul di harga per GB','Keduanya memiliki seek time yang sama','SSD memakai piringan yang lebih kecil sehingga lebih cepat'],'SSD tanpa mekanik → latensi rendah & tahan guncangan. HDD → kapasitas besar dan harga per GB rendah.');
+I('mem',1,'Tuliskan kepanjangan dari RAID.','Redundant Array of Independent Disks|Redundant Array of Inexpensive Disks','RAID = Redundant Array of Independent Disks (istilah lama: Inexpensive).');
+I('mem',1,'Komponen HDD yang memutar piringan (platter) disebut …','spindle|spindel','Spindle memutar piringan pada kecepatan tertentu.');
+I('mem',1,'Singkatan jenis NAND yang menyimpan 1 bit per sel adalah …','SLC|single level cell|single-level cell','SLC = Single-Level Cell: cepat dan paling tahan lama.');
+I('mem',1,'Kecepatan SATA III adalah … Gbps.',{n:6},'SATA III = 6 Gbps.');
+I('mem',1,'Level RAID yang memakai dual parity adalah RAID …',{n:6},'RAID 6 = dual parity, toleransi 2 disk gagal.');
+I('mem',3,'Lima disk masing-masing 3 TB disusun RAID 5. Kapasitas efektifnya … TB.',{n:12},'(n−1)×ukuran = 4×3 = 12 TB.');
+I('mem',3,'Delapan disk 4 TB disusun RAID 6. Kapasitas efektifnya … TB.',{n:24},'(n−2)×ukuran = 6×4 = 24 TB.');
+I('mem',1,'Kapasitas native pita LTO-8 adalah … TB.',{n:12},'LTO-8 = 12 TB native; LTO-9 = 18 TB native.');
+I('mem',1,'Waktu yang dibutuhkan untuk memindahkan head ke posisi data disebut …','seek time|seek|waktu seek','Seek time.');
+I('mem',1,'Kepanjangan NVMe adalah …','Non-Volatile Memory Express|Non Volatile Memory Express|NonVolatile Memory Express','NVMe = Non-Volatile Memory Express, berbasis PCIe.');
+I('mem',1,'Teknik RAID yang menggandakan data ke disk lain disebut …','mirroring|mirror','Mirroring (RAID 1).');
+I('mem',1,'RAID 5 dapat menoleransi kegagalan maksimal … disk.',{n:1},'Parity terdistribusi tunggal → toleransi 1 disk.');
+I('mem',1,'Singkatan teknologi HDD yang menulis track saling tumpang tindih adalah …','SMR|Shingled Magnetic Recording','SMR = Shingled Magnetic Recording.');
+I('mem',1,'Komponen SSD yang mengatur wear leveling dan garbage collection adalah …','controller|kontroler|pengendali|controler','Controller (pengendali).');
+I('mem',3,'HDD 6000 rpm. Rata-rata rotational delay = … ms.',{d:5,tol:.05},'Satu putaran = 60 000 ms ÷ 6000 = 10 ms; rata-rata setengah putaran = 5 ms.');
+I('mem',2,'Media penyimpanan yang mengakses data secara berurutan (sequential) dan cocok untuk backup arsip besar adalah pita …','magnetik|magnetic|magnetic tape|pita magnetik|tape','Pita magnetik (magnetic tape), contoh LTO.');
+
+/* ---------- P10 INPUT/OUTPUT ---------- */
+P('io',1,'Urutan lapisan sistem I/O yang menghubungkan komputasi internal dengan perangkat eksternal adalah…',['CPU → system interconnect → I/O module → external device','CPU → external device → I/O module → system interconnect','I/O module → CPU → external device → interconnect','External device → CPU → main memory → I/O module'],'CPU (instruction & driver) ↔ system interconnect ↔ I/O module (command, data, status) ↔ external device; main memory menjadi data buffer.');
+P('io',2,'Menurut materi, I/O module bukan sekadar konektor fisik karena…',['Menyesuaikan protocol, timing, dan status perangkat','Hanya menyalurkan arus listrik','Menggantikan peran CPU sepenuhnya','Menyimpan seluruh sistem operasi'],'I/O module menyelaraskan protocol, timing, status, serta menangani error.');
+P('io',1,'Keyboard, monitor, printer, dan touchscreen termasuk kelas perangkat…',['Human-readable','Machine-readable','Communication','Storage'],'Human-readable devices berorientasi pada interaksi manusia dengan sistem.');
+P('io',1,'Sensor, actuator, scanner, dan storage drive termasuk kelas perangkat…',['Machine-readable','Human-readable','Communication','Transducer'],'Machine-readable devices berorientasi pada mesin, kontrol, dan data otomatis.');
+P('io',1,'NIC, modem, dan transceiver termasuk kelas perangkat…',['Communication devices','Human-readable','Machine-readable','I/O channel'],'Communication devices memindahkan data melalui jaringan kabel maupun nirkabel.');
+P('io',1,'Bagian external device yang mengonversi sinyal fisik menjadi sinyal elektrik (dan sebaliknya), contohnya mikrofon dan speaker, adalah…',['Transducer','Control logic','Buffer','Status register'],'Transducer mengonversi sinyal fisik ↔ elektrik.');
+P('io',1,'Control logic pada external device berfungsi…',['Mengendalikan operasi perangkat serta menangani command dan device status','Mengubah suara menjadi sinyal listrik','Menyimpan data sementara karena beda kecepatan','Menyimpan alamat descriptor DMA'],'Control logic = pengendali operasi perangkat, command, dan status.');
+P('io',1,'Buffer pada external device diperlukan ketika…',['Kecepatan perangkat dan host tidak sama','Perangkat tidak punya transducer','CPU melakukan polling','Kabel yang dipakai USB-C'],'Buffer menyimpan data sementara agar perbedaan kecepatan device–host dapat diatasi.');
+P('io',1,'Register I/O yang menyatakan operasi yang diinginkan (read, write, reset, start) adalah…',['Command register','Data register','Status register','Page table'],'Command register = operasi yang diminta.');
+P('io',1,'Register yang melaporkan kondisi ready, busy, completion, dan error kepada driver adalah…',['Status register','Command register','Data register','TLB'],'Status register memberi tahu driver keadaan perangkat.');
+P('io',2,'Driver membaca bit busy = 1, menunggu, lalu bit ready = 1 dan bit error = 0. Register yang dibaca driver adalah…',['Status register','Command register','Data register','Instruction register'],'Ready/busy/error adalah informasi status → status register.');
+P('io',1,'Data register pada I/O module berfungsi…',['Menyimpan data sementara atau menyediakan mekanisme pertukaran data','Menentukan operasi read/write','Melaporkan error','Menyimpan alamat terjemahan memori'],'Data register menampung data yang dipertukarkan antara CPU dan controller.');
+P('io',1,'Pada Programmed I/O…',['CPU memeriksa status dan melakukan transfer sendiri; polling dapat membebani CPU','Perangkat mengirim interrupt saat siap','DMA engine memindahkan blok data','Data langsung ditaruh di last-level cache'],'Programmed I/O: CPU aktif polling status lalu memindahkan data.');
+P('io',1,'Urutan tahapan Programmed I/O yang benar adalah…',['Issue command → poll status → transfer data → complete','Poll status → issue command → complete → transfer data','Setup → transfer → completion','Start I/O → continue work → device interrupt → handle event'],'CPU menulis register (command), cek ready/busy (poll), melakukan akses I/O (transfer), lanjutkan program.');
+P('io',1,'Trade-off utama Programmed I/O adalah…',['Implementasi sederhana vs waktu CPU terbuang untuk memeriksa status','Setup rumit vs coherence memori','Cache contention vs NUMA','Biaya platform tinggi vs parallel I/O'],'Sederhana, tetapi CPU sibuk saat polling (busy waiting).');
+P('io',1,'Pada Interrupt-Driven I/O…',['Perangkat memberi interrupt ketika perlu ditangani, sehingga CPU dapat mengerjakan task lain','CPU terus-menerus memeriksa status perangkat','CPU tidak terlibat sama sekali','Data selalu masuk ke LLC'],'Interrupt memberi sinyal saat perangkat butuh perhatian; tidak perlu busy waiting.');
+P('io',1,'Urutan Interrupt-Driven I/O yang benar adalah…',['Start I/O → continue work → device interrupt → handle event (ISR)','Issue command → poll status → transfer → complete','Device interrupt → start I/O → handle event → continue work','Setup → completion → transfer'],'Driver mengirim command, CPU kerjakan task lain, controller memberi interrupt, CPU jalankan ISR/deferred work.');
+P('io',2,'Pernyataan yang sesuai materi tentang interrupt adalah…',['Interrupt memberi tahu adanya event; mekanisme penyalinan data dapat terpisah dari interrupt','Interrupt selalu sekaligus menyalin seluruh data ke memori','Interrupt menghilangkan kebutuhan driver','Interrupt hanya ada pada Programmed I/O'],'Interrupt hanya sinyal event. Penyalinan data bisa dilakukan CPU atau DMA.');
+P('io',1,'Trade-off utama Interrupt-Driven I/O adalah…',['Overhead interrupt handler','CPU sibuk polling','LLC contention','Biaya channel subsystem'],'Setiap interrupt memicu context switch ke handler → ada overhead.');
+P('io',1,'DMA (Direct Memory Access) adalah…',['DMA engine memindahkan blok data antara device dan memory setelah CPU menyiapkan transfer','CPU menyalin setiap byte dari device ke memory','Fitur menempatkan data I/O di cache prosesor','Tabel pemetaan alamat virtual'],'CPU melakukan setup; perangkat ber-DMA memindahkan data tanpa copy per-byte oleh CPU.');
+P('io',1,'Tahapan siklus transfer DMA adalah…',['Setup → Transfer → Completion','Poll → Transfer → Interrupt','Fetch → Decode → Execute','Admission → Suspension → Dispatch'],'DMA lifecycle: Setup → Transfer → Completion.');
+P('io',2,'Informasi yang disiapkan CPU/driver pada tahap setup DMA adalah…',['Alamat, panjang, arah transfer, dan descriptor','Ready, busy, dan error','Nomor page dan offset','Lane, generasi, dan GT/s'],'Setup DMA: alamat, panjang, arah, descriptor.');
+P('io',1,'Penyelesaian (completion) transfer DMA dapat ditandai melalui…',['Status, interrupt, atau queue','Polling setiap byte oleh CPU','Page fault','Perubahan kecepatan spindle'],'Completion: status, interrupt, atau queue.');
+P('io',2,'Pernyataan yang SALAH tentang DMA adalah…',['CPU sama sekali tidak terlibat dalam transfer DMA','CPU tidak menyalin setiap byte','CPU tetap mengatur setup dan completion','Performa DMA bergantung pada bandwidth interconnect'],'CPU tetap mengatur setup, completion, dan keselamatan akses. Yang dihilangkan hanyalah copy per-byte.');
+P('io',2,'Faktor yang memengaruhi performa DMA menurut materi adalah…',['Buffer management, interconnect bandwidth, dan memory hierarchy','Jumlah piksel layar','Kecepatan polling CPU','Jumlah bit per sel NAND'],'Performa DMA bergantung pada buffer management, bandwidth interconnect, dan memory hierarchy.');
+P('io',1,'Trade-off DMA menurut tabel sintesis adalah…',['Biaya setup dan memory coherence','CPU sibuk saat polling','Overhead interrupt di setiap byte','Tidak bisa transfer blok'],'DMA efisien untuk block transfer, tetapi ada setup dan isu coherence memori.');
+P('io',1,'Intel DDIO (Data Direct I/O) adalah fitur yang…',['Dapat menempatkan data I/O langsung di last-level cache prosesor','Mengganti DMA dengan polling','Menambah jumlah lane PCIe','Mengompresi data pada pita LTO'],'DDIO/Direct Cache Access menaruh data I/O di LLC sehingga akses DRAM berkurang.');
+P('io',2,'Risiko yang harus diperhatikan saat memakai DDIO adalah…',['Cache contention (LLC) dan NUMA','Seek time dan rotational delay','Wear leveling dan garbage collection','Kode Hamming'],'Data I/O bersaing tempat di LLC dengan data aplikasi, dan lokasi socket (NUMA) memengaruhi manfaatnya.');
+P('io',3,'Perbedaan konseptual DMA dan DDIO yang paling tepat adalah…',['DMA adalah mekanisme transfer device–memory; DDIO memengaruhi jalur data memory–cache','DMA bekerja di cache; DDIO bekerja di disk','Keduanya identik, hanya beda merek','DDIO menghapus peran CPU/driver sepenuhnya'],'DMA tidak harus membuat data menetap di cache; DDIO adalah fitur platform tertentu yang mengurangi perjalanan lewat DRAM.');
+P('io',1,'I/O channel adalah…',['Hardware yang menjalankan alur I/O khusus dengan keterlibatan CPU lebih terbatas','Kabel USB yang membawa data dan display','Register yang berisi status','Bagian dari page table'],'I/O channel / I/O processor menangani operasi perangkat sehingga pekerjaan kontrol di CPU berkurang.');
+P('io',1,'Trade-off penggunaan I/O channel adalah…',['Kompleksitas dan biaya platform','CPU sibuk saat polling','Overhead setiap interrupt','Tidak mendukung parallel I/O'],'I/O channel unggul untuk parallel I/O kompleks, tetapi platform jadi kompleks dan mahal.');
+P('io',2,'Manfaat level sistem dari I/O channel/I/O processor adalah…',['Parallel I/O, pengurangan kerja kontrol CPU, reliability untuk workload besar','Menurunkan harga HDD per GB','Menghapus kebutuhan main memory','Membuat USB-C mendukung Thunderbolt'],'Disebut pada slide delegated I/O processing.');
+P('io',3,'Mikrokontroler membaca sensor suhu sederhana sekali per detik dan prosesornya tidak punya pekerjaan lain. Metode paling masuk akal…',['Programmed I/O, karena kontrolnya sederhana dan CPU memang menganggur','DMA, karena selalu paling cepat','I/O channel mainframe','DDIO, karena data harus di LLC'],'Kerangka sintesis bukan ranking kecepatan absolut. Saat CPU tidak punya tugas lain, polling sederhana sudah cukup.');
+P('io',2,'SSD NVMe memindahkan blok data berukuran besar ke memori. Metode yang paling efisien…',['DMA','Programmed I/O','Polling per byte','Interrupt per byte tanpa DMA'],'DMA efisien untuk block transfer.');
+P('io',2,'Keyboard menghasilkan event yang jarang dan tidak terduga. Metode yang menghindari busy waiting adalah…',['Interrupt-driven I/O','Programmed I/O dengan polling terus-menerus','I/O channel','DDIO'],'Interrupt memberi tahu saat ada tombol ditekan; CPU bebas mengerjakan task lain.');
+P('io',3,'NIC berkecepatan tinggi menerima jutaan paket kecil per detik dan traffic DRAM menjadi bottleneck. Pendekatan yang relevan dengan materi…',['Cache-aware I/O seperti DDIO, dengan memperhatikan LLC contention dan NUMA','Programmed I/O agar CPU memeriksa setiap paket','Mengganti NIC dengan modem','Menurunkan kecepatan link ke 1,5 Gbps'],'DDIO dapat mengurangi traffic DRAM, tetapi efektivitasnya bergantung LLC, NUMA, dan pola workload.');
+P('io',1,'Antarmuka yang dipakai untuk NVMe, GPU, NIC, dan accelerator adalah…',['PCIe','SATA','USB 2.0','RJ45'],'Storage & expansion: SATA untuk storage, PCIe untuk NVMe, GPU, NIC, accelerator.');
+P('io',1,'Generasi link speed SATA adalah…',['1,5 / 3 / 6 Gbps','32 / 64 / 128 GT/s','10 / 20 / 40 Gbps','5 / 10 / 80 Gbps'],'SATA 1,5 / 3 / 6 Gbps (signaling rate). 32/64/128 GT/s adalah PCIe 5.0/6.0/7.0.');
+P('io',2,'Angka 6 Gbps pada SATA merupakan signaling rate. Artinya…',['Throughput efektif yang diterima aplikasi lebih rendah dari 6 Gbps','Throughput efektif pasti tepat 6 Gbps','Kecepatan itu hanya untuk SSD NVMe','Itu adalah kapasitas penyimpanan'],'Signaling rate termasuk overhead encoding/protokol, sehingga throughput efektif lebih rendah.');
+P('io',3,'SATA 6 Gbps memakai encoding 8b/10b (10 bit dikirim untuk 8 bit data). Throughput data maksimum kira-kira…',['600 MB/s','750 MB/s','6000 MB/s','480 MB/s'],'6 Gbps × 8/10 = 4,8 Gbps data = 600 MB/s. (Pengayaan: contoh nyata “throughput efektif lebih rendah”.)');
+P('io',1,'Ciri PCI Express (PCIe) adalah…',['Link serial point-to-point yang diskalakan lewat jumlah lane dan generasi','Bus paralel bersama untuk semua perangkat','Hanya untuk keyboard dan mouse','Konektor RJ45 untuk jaringan'],'PCIe: point-to-point serial; skala dari jumlah lane (x1…x16) dan generasi.');
+P('io',2,'Setiap lane PCIe terdiri atas…',['Pasangan transmit (TX) dan receive (RX) yang independen','Satu kabel searah saja','Empat kabel daya','Satu bus bersama untuk semua kartu'],'Setiap lane membawa arah kirim dan terima yang independen.');
+P('io',1,'Raw transfer rate per lane PCIe 5.0, 6.0, dan 7.0 berturut-turut adalah…',['32, 64, 128 GT/s','8, 16, 32 GT/s','6, 12, 24 Gbps','40, 80, 120 Gbps'],'PCIe 5.0 = 32 GT/s, 6.0 = 64 GT/s, 7.0 = 128 GT/s (spesifikasi 2025).');
+P('io',3,'Manakah konfigurasi yang raw rate total per arahnya SAMA dengan PCIe 5.0 x16?',['PCIe 7.0 x4','PCIe 6.0 x4','PCIe 5.0 x8','PCIe 7.0 x8'],'PCIe 5.0 x16 = 32×16 = 512 GT/s. PCIe 7.0 x4 = 128×4 = 512 GT/s. (6.0 x4 = 256; 5.0 x8 = 256; 7.0 x8 = 1024.)');
+P('io',2,'Kalimat “raw transfer rate tidak sama dengan application payload throughput” berarti…',['Sebagian bandwidth terpakai untuk overhead encoding dan protokol','Raw rate selalu lebih kecil dari payload','PCIe tidak bisa mengirim data aplikasi','Lane TX dan RX tidak bisa aktif bersamaan'],'Payload aplikasi < raw rate karena ada header, encoding, dan protokol.');
+P('io',1,'Topologi USB adalah…',['Host-driven dengan hub; host controller menjadwalkan transfer','Peer-to-peer tanpa host','Point-to-point seperti PCIe lane','Ring seperti token ring'],'USB: host controller menjadwalkan transfer, hub memperluas port, device di ujung.');
+P('io',2,'Pernyataan yang BENAR tentang USB-C menurut materi adalah…',['USB-C adalah jenis konektor; data rate ditentukan kemampuan host, device, dan kabel','USB-C selalu berkecepatan 80 Gbps','USB-C pasti mendukung Thunderbolt','USB-C adalah nama protokol penyimpanan'],'Bedakan connector, protocol, dan capability. Kecepatan bergantung pada host, device, dan kabel.');
+P('io',3,'Laptop memiliki port USB-C, tetapi monitor Thunderbolt yang dicolokkan tidak menyala. Penjelasan paling tepat…',['USB-C tidak menjamin fitur Thunderbolt/USB4 tersedia; port tersebut mungkin hanya USB data','USB-C selalu rusak bila dipakai untuk display','Monitor harus memakai SATA','Thunderbolt hanya bekerja di port RJ45'],'Connector vs capability: bentuk colokan sama tidak berarti layanan (tunneling display/data) yang sama.');
+P('io',2,'Beberapa perangkat dicolokkan ke satu dock Thunderbolt dan kecepatan transfer turun. Menurut materi, penyebabnya…',['Perangkat pada dock berbagi bandwidth sehingga throughput perlu diuji','Dock mengubah USB menjadi SATA','Thunderbolt tidak mendukung lebih dari satu perangkat','Kabel otomatis menjadi USB 1.1'],'Shared resources: beberapa device berbagi bandwidth.');
+P('io',1,'USB4 versi 2.0 mendukung profil kecepatan hingga…',['80 Gbps','40 Gbps','6 Gbps','128 GT/s'],'USB4 v2.0: hingga 80 Gbps dengan perangkat dan kabel yang mendukung.');
+P('io',1,'Compute Express Link (CXL) adalah…',['Kemampuan interconnect/memory untuk platform kompatibel; bukan USB atau SATA','Versi baru USB untuk flashdisk','Standar kabel SATA','Protokol jaringan Ethernet'],'CXL menyediakan interconnect dan memory capability bagi platform yang kompatibel.');
+P('io',1,'Standar Ethernet ditetapkan oleh…',['IEEE 802.3','IEEE 802.11','PCI-SIG 7.0','USB-IF'],'Ethernet = IEEE 802.3 (802.11 adalah Wi-Fi).');
+P('io',2,'NIC menjembatani Ethernet dengan memory/CPU melalui…',['Driver, DMA, dan system interconnect','Spindle dan actuator','Page table dan TLB','Transducer dan laser'],'NIC memakai driver, DMA, dan interconnect (mis. PCIe).');
+P('io',3,'Menurut materi, mengevaluasi performa Ethernet tidak cukup dengan link speed. Hal yang juga perlu diperiksa…',['Packets per second, buffering, CPU cost, dan packet loss','Warna kabel dan panjang konektor','Jumlah sektor dan track','Jenis NAND pada switch'],'Evaluasi berbasis bukti: pps, buffering, biaya CPU, packet loss.');
+P('io',1,'IBM zEnterprise EC12 dibahas sebagai contoh…',['Mainframe historis dengan delegated dan parallel I/O lewat channel subsystem','Laptop dengan USB4','Smartphone dengan ARM','SSD NVMe untuk konsumen'],'Struktur: CPUs/Memory → Channel Subsystem → Control Units; dedicated I/O processing & redundancy.');
+P('io',3,'Prinsip desain I/O yang TIDAK sesuai dengan lima prinsip di materi adalah…',['Selalu pilih interface dengan link speed tertinggi tanpa perlu menguji workload','Perangkat dan controller harus kompatibel format, timing, layanan','Metode transfer berbeda memberi biaya CPU berbeda','Periksa effective throughput, latency, CPU cost, dan reliability'],'Materi menekankan pemilihan sesuai workload dan evaluasi berbasis bukti, bukan ranking kecepatan absolut.');
+P('io',2,'Dalam tabel sintesis, metode dengan peran CPU “kirim operasi tingkat tinggi” dan kekuatan “parallel I/O kompleks” adalah…',['I/O channel','Programmed I/O','Interrupt-driven','DDIO'],'I/O channel: CPU hanya mengirim operasi tingkat tinggi.');
+I('io',1,'Singkatan dari Direct Memory Access adalah …','DMA','DMA.');
+I('io',1,'Register I/O yang melaporkan ready, busy, completion, dan error adalah … register.','status|status register','Status register.');
+I('io',1,'Tahap pertama siklus DMA adalah …','setup|set up|set-up','Setup → Transfer → Completion.');
+I('io',1,'Bagian perangkat yang mengonversi sinyal fisik ke elektrik (contoh mikrofon) disebut …','transducer|transduser','Transducer.');
+I('io',1,'Raw rate per lane PCIe 7.0 adalah … GT/s.',{n:128},'PCIe 7.0 = 128 GT/s per lane.');
+I('io',1,'Nomor standar IEEE untuk Ethernet adalah IEEE …','802.3|8023|802,3','IEEE 802.3.');
+I('io',1,'Teknik CPU memeriksa status perangkat berulang-ulang pada Programmed I/O disebut …','polling|poll','Polling.');
+I('io',2,'Singkatan rutin yang dijalankan CPU untuk menangani interrupt adalah …','ISR|interrupt service routine|interrupt handler','ISR = Interrupt Service Routine.');
+I('io',1,'Kecepatan maksimum profil USB4 v2.0 adalah … Gbps.',{n:80},'USB4 v2.0 hingga 80 Gbps.');
+I('io',1,'Fitur Intel yang dapat menempatkan data I/O di last-level cache disebut Intel …','DDIO|Data Direct I/O|Data Direct IO','Intel DDIO.');
+I('io',3,'Total raw rate per arah untuk PCIe 6.0 x8 adalah … GT/s.',{n:512},'64 GT/s × 8 lane = 512 GT/s.');
+I('io',3,'PCIe 5.0 x4: total raw rate per arah = … GT/s.',{n:128},'32 GT/s × 4 = 128 GT/s.');
+I('io',1,'Singkatan LLC pada konteks DDIO adalah … cache.','last level|last-level|lastlevel','LLC = Last-Level Cache.');
+I('io',2,'Standar interkoneksi yang bukan USB/SATA dan menyediakan kemampuan interconnect/memory untuk platform kompatibel adalah … (singkatan)','CXL|Compute Express Link','CXL = Compute Express Link.');
+
+/* ---------- P11 DUKUNGAN SISTEM OPERASI ---------- */
+P('os',1,'Sistem operasi adalah…',['Perangkat lunak yang mengelola resources komputer dan menyediakan layanan bagi aplikasi','Perangkat keras yang menerjemahkan alamat virtual','Aplikasi pengolah kata','Kabel penghubung CPU dan memori'],'OS adalah lapisan software antara aplikasi dan hardware.');
+P('os',2,'Menurut materi, aplikasi berinteraksi dengan hardware dengan cara…',['Meminta layanan OS melalui interface, bukan mengendalikan seluruh hardware langsung','Mengakses semua register hardware secara bebas','Menulis langsung ke page table','Mematikan kernel sementara'],'Aplikasi memakai interface (mis. system call); OS mengatur akses agar aman dan efisien.');
+P('os',1,'Jenis OS yang memproses jobs dengan sedikit interaksi pengguna adalah…',['Batch','Time-sharing','Real-time','Mobile'],'Batch: jobs diproses dengan sedikit interaksi.');
+P('os',1,'Time-sharing adalah…',['CPU dibagi untuk banyak pengguna atau task interaktif','Jobs dikumpulkan dan dijalankan berurutan','OS yang menekankan deadline','OS untuk satu fungsi perangkat'],'Time-sharing membagi CPU menjadi interval agar banyak pengguna mendapat respons interaktif.');
+P('os',1,'Real-time OS menekankan…',['Deadline dan predictable latency sebagai bagian dari correctness','Throughput batch tertinggi','Tampilan GUI yang menarik','Jumlah aplikasi terbanyak'],'Pada real-time, hasil yang terlambat dianggap salah.');
+P('os',1,'Mobile OS secara khusus mempertimbangkan…',['Energy (daya baterai) dan sensor','Kartu punch dan batch job','Deadline industri saja','Mainframe channel subsystem'],'Mobile: touch interface, app isolation, sensors, power management.');
+P('os',1,'Multiprogramming (1960-an) meningkatkan utilisasi CPU dengan cara…',['Menyimpan beberapa jobs di memory sehingga CPU mengerjakan job lain saat satu job menunggu I/O','Menjalankan satu job sampai selesai sebelum memuat yang lain','Memakai GUI','Membagi memori menjadi segment'],'Saat satu job menunggu I/O, CPU dialihkan ke job lain → CPU yang mahal tidak menganggur.');
+P('os',1,'Urutan evolusi OS awal yang benar adalah…',['Batch (1950-an) → Multiprogramming (1960-an) → Time-sharing (1960–70-an)','Time-sharing → Batch → Multiprogramming','Multiprogramming → Time-sharing → Batch','Batch → Time-sharing → Mobile → Multiprogramming'],'Sesuai slide OS Evolution I.');
+P('os',1,'Pada era personal computing (1980-an), OS PC berkembang dari…',['CLI menuju GUI dengan multitasking yang makin kuat','GUI menuju kartu punch','Mobile menuju batch','Cloud menuju mainframe'],'PC OS: CLI → GUI + multitasking.');
+P('os',1,'Fokus platform modern (2010-an–2020-an) menurut materi adalah…',['Virtualization, containers, multicore awareness, dan security isolation','Kartu punch dan batch','Drum magnetik','Hanya CLI'],'Modern platforms: virtualization, containers, multicore, security isolation.');
+P('os',2,'Kematangan RTOS (1980-an–2000-an) ditandai dengan…',['Scheduling berbasis priority, bounded latency, dan mekanisme synchronization yang makin formal','GUI berbasis window','App store','Penggunaan RAID 6'],'Sesuai slide Real-Time and Embedded OS Evolution.');
+P('os',2,'Workload batch menekankan …, sedangkan workload interaktif membutuhkan …',['throughput; response time pendek','response time; throughput','deadline; energi','energi; deadline'],'Batch → throughput. Interactive → response time pendek.');
+P('os',2,'Sistem rem ABS pada mobil paling tepat memakai OS jenis…',['Real-time/embedded','Batch','Time-sharing multiuser','Desktop GUI'],'Rem harus merespons dalam batas waktu ketat (deadline) dan berjalan pada perangkat khusus.');
+P('os',2,'Server web yang melayani ribuan request per detik paling sesuai dengan kategori…',['Server OS','Batch OS tahun 1950-an','Embedded OS mikrokontroler','Mobile OS'],'Server melayani banyak request; fokus multiuser, networking, layanan skala besar.');
+P('os',1,'Tiga fungsi inti OS menurut materi adalah…',['Process management, memory management, I/O & file systems','Compiling, linking, debugging','Browsing, gaming, editing','Striping, mirroring, parity'],'Core functions: process, memory, I/O dan file systems.');
+P('os',1,'Process management mencakup…',['Membuat, menjadwalkan, menyinkronkan, dan menghentikan process/thread','Memetakan alamat virtual ke fisik','Mengendalikan file dan buffer','Mengatur kecepatan kipas'],'Memetakan alamat = memory management; file & buffer = I/O & file systems.');
+P('os',1,'Cara program meminta layanan kernel, seperti akses file atau pembuatan process, disebut…',['System call interface','GUI','CLI','Transducer'],'System call interface = jalur program ke layanan kernel.');
+P('os',1,'Interaksi melalui window, icon, menu, dan perangkat penunjuk disebut…',['GUI','CLI','System call','Shell'],'GUI = Graphical User Interface.');
+P('os',1,'Kernel adalah…',['Bagian inti OS dengan privilege untuk mengendalikan process, memory, dan akses hardware','Kumpulan aplikasi pengguna','Library grafis','Cache alamat'],'Kernel berjalan dengan hak istimewa (privilege).');
+P('os',1,'Tiga pendekatan desain kernel yang disebut di materi adalah…',['Monolithic, microkernel, hybrid','Batch, time-sharing, real-time','FCFS, SJF, Round Robin','x86, ARM, RISC-V'],'Ketiganya berbeda dalam pembagian layanan dan isolation.');
+P('os',1,'CPU burst adalah…',['Periode task mengeksekusi instruksi CPU sebelum blocking atau selesai','Waktu task menunggu di ready queue','Jumlah task selesai per satuan waktu','Lonjakan daya listrik CPU'],'CPU burst = periode eksekusi CPU sebelum task menunggu I/O atau selesai.');
+P('os',1,'Long-term scheduling bertugas…',['Memutuskan jobs yang dapat masuk ke sistem (admission)','Memilih ready task berikutnya untuk CPU','Menangguhkan process karena memory pressure','Mengalihkan context ke task terpilih'],'Long-term = admission control; mengendalikan degree of multiprogramming.');
+P('os',1,'Medium-term scheduling bertugas…',['Menangguhkan (suspend) atau mengaktifkan kembali process sesuai pengelolaan resource','Memilih job baru yang masuk sistem','Memilih task berikutnya untuk CPU setiap beberapa milidetik','Menerjemahkan alamat virtual'],'Medium-term: suspension/resumption, terkait swapping dan memory pressure.');
+P('os',1,'Short-term scheduling bertugas…',['Memilih ready task berikutnya untuk memperoleh CPU','Memutuskan jobs yang diterima sistem','Memindahkan process ke storage','Menentukan ukuran page'],'Short-term (CPU scheduler) memilih dari ready queue.');
+P('os',2,'Perbedaan scheduler dan dispatcher adalah…',['Scheduler memilih task; dispatcher mengalihkan execution context ke task terpilih','Scheduler mengalihkan context; dispatcher memilih task','Keduanya bagian dari DMA','Dispatcher hanya ada di batch OS'],'Scheduler = keputusan; dispatcher = eksekusi pergantian context.');
+P('os',2,'Degree of multiprogramming adalah…',['Jumlah pekerjaan aktif yang berbagi kemampuan komputasi sistem','Jumlah core CPU','Jumlah level page table','Jumlah lane PCIe'],'Dikendalikan oleh long-term scheduling.');
+P('os',3,'Long-term scheduler menerima terlalu banyak job CPU-bound sehingga perangkat I/O menganggur. Menurut materi, yang seharusnya ditimbang adalah…',['Workload balance antara CPU-bound dan I/O-bound agar resource tidak timpang','Menghapus semua job I/O-bound','Mengubah semua job menjadi batch','Menaikkan ukuran page'],'Slide long-term scheduling: menimbang kebutuhan CPU-bound dan I/O-bound.');
+P('os',2,'Kondisi ketika kebutuhan memory aktif mendekati atau melebihi kapasitas RAM disebut … dan ditangani oleh … scheduling.',['Memory pressure; medium-term','Page hit; short-term','Throughput; long-term','Deadline; real-time'],'Medium-term scheduling menangguhkan process (mis. swapping) saat memory pressure.');
+P('os',1,'Swapping adalah…',['Pemindahan state atau memory terkait process ke storage','Penukaran urutan bit biner','Pergantian kabel USB','Pertukaran isi TLB antar-core'],'Swapping terkait medium-term scheduling.');
+P('os',1,'Waiting time dalam penjadwalan CPU adalah…',['Waktu yang dihabiskan task di ready queue','Waktu dari arrival sampai completion','Waktu dari arrival sampai pertama kali mendapat CPU','Jumlah task selesai per satuan waktu'],'Waiting = total waktu di ready queue.');
+P('os',1,'Turnaround time adalah…',['Waktu dari arrival hingga completion','Waktu di ready queue','Waktu dari arrival hingga pertama mendapat CPU','Proporsi waktu CPU bekerja'],'Turnaround = completion − arrival.');
+P('os',1,'Response time adalah…',['Waktu dari arrival hingga pertama kali memperoleh CPU','Waktu dari arrival hingga completion','Waktu total eksekusi CPU','Jumlah task per detik'],'Response = first run − arrival.');
+P('os',1,'Throughput dalam penjadwalan CPU adalah…',['Jumlah task selesai per satuan waktu','Proporsi waktu CPU bekerja','Waktu di ready queue','Keadilan alokasi CPU'],'Utilization = proporsi waktu CPU sibuk; throughput = task selesai per satuan waktu.');
+P('os',2,'Manakah yang BUKAN kebijakan short-term CPU scheduling yang disebut di materi?',['LRU (Least Recently Used)','FCFS','Round Robin','Priority Scheduling'],'Materi menyebut FCFS, SJF/SJN, Round Robin, Priority. LRU adalah algoritma page replacement.');
+P('os',3,'Tiga proses datang pada t=0 dengan urutan P1, P2, P3 dan burst 24, 3, 3. Dengan FCFS, rata-rata waiting time adalah…',['17','3','27','5,67'],'Waiting: P1=0, P2=24, P3=27 → (0+24+27)/3 = 17.');
+P('os',3,'Data yang sama (P1=24, P2=3, P3=3, semua tiba t=0) dijadwalkan SJF non-preemptive. Rata-rata waiting time menjadi…',['3','17','6','10'],'Urutan P2, P3, P1 → waiting 0, 3, 6 → 9/3 = 3. SJF meminimalkan rata-rata waiting.');
+P('os',3,'Untuk FCFS (P1=24, P2=3, P3=3, tiba t=0), rata-rata turnaround time adalah…',['27','17','30','13'],'Selesai di 24, 27, 30 → (24+27+30)/3 = 27.');
+P('os',3,'Round Robin quantum = 4 untuk P1=24, P2=3, P3=3 (tiba t=0, urutan P1, P2, P3). Rata-rata waiting time adalah…',['≈ 5,67','17','3','≈ 3,67'],'Gantt: P1 0–4, P2 4–7, P3 7–10, P1 10–30. Waiting: P1 = 30−24 = 6, P2 = 4, P3 = 7 → 17/3 ≈ 5,67.');
+P('os',3,'Pada soal Round Robin yang sama (q=4), rata-rata response time adalah…',['≈ 3,67','≈ 5,67','0','17'],'Pertama kali dapat CPU: P1=0, P2=4, P3=7 → 11/3 ≈ 3,67. RR unggul di response time.');
+P('os',3,'Proses (burst, prioritas; angka kecil = prioritas tinggi), semua tiba t=0: P1(10,3), P2(1,1), P3(2,4), P4(1,5), P5(5,2). Rata-rata waiting time Priority non-preemptive adalah…',['8,2','8,0','9,6','6,2'],'Urutan P2, P5, P1, P3, P4 → waiting 0, 1, 6, 16, 18 → 41/5 = 8,2.');
+P('os',1,'Memory protection berfungsi…',['Membatasi akses sehingga process tidak sembarang membaca/menulis memori process lain','Mempercepat transfer DMA','Mengompresi data RAM','Menyimpan page di disk'],'Protection menjaga isolasi antar-process.');
+P('os',1,'Address space adalah…',['Rentang virtual address yang dilihat sebuah process','Ukuran fisik RAM','Jumlah sektor disk','Alamat IP komputer'],'Setiap process melihat address space virtualnya sendiri.');
+P('os',1,'Pada paging, page dan frame adalah…',['Page = blok tetap di virtual address space; frame = blok berukuran sama di physical memory','Page = blok di RAM; frame = blok di disk dengan ukuran berbeda','Keduanya berukuran bervariasi','Page = segment code; frame = segment stack'],'Page (virtual) dan frame (fisik) berukuran sama dan tetap.');
+P('os',1,'Page table adalah…',['Struktur data yang memetakan virtual page ke physical frame','Cache hardware alamat terbaru','Daftar task siap jalan','Tabel kecepatan USB'],'TLB = cache; page table = struktur pemetaan lengkap.');
+P('os',2,'Keuntungan utama paging (fixed-size mapping) adalah…',['Menghindari kebutuhan alokasi physical memory yang berurutan (contiguous)','Membuat semua program berukuran sama','Menghapus kebutuhan page table','Menghilangkan page fault'],'Page dapat ditaruh di frame mana pun yang kosong.');
+P('os',1,'Demand paging adalah…',['Page dimuat ke RAM hanya ketika benar-benar dibutuhkan','Semua page dimuat saat program dimulai','Page dipindahkan ke cache L1','Page dihapus setiap interrupt'],'Demand paging menunda pemuatan sampai diakses.');
+P('os',1,'Page fault adalah…',['Event ketika mapping atau akses page membutuhkan penanganan oleh OS','Kerusakan fisik RAM','Kesalahan sintaks program','Page yang berhasil ditemukan di TLB'],'Contoh: page yang diakses belum ada di RAM → OS harus memuatnya.');
+P('os',1,'TLB (Translation Lookaside Buffer) adalah…',['Cache hardware yang menyimpan mapping virtual-to-physical terbaru','Tabel penjadwalan process','Buffer data pada perangkat I/O','Register status DMA'],'TLB mempercepat translasi alamat.');
+P('os',2,'Jika terjadi TLB miss, yang terjadi selanjutnya adalah…',['Page-table walk atau penanganan lain untuk mencari mapping','Process langsung dihentikan','Data diambil dari pita magnetik','CPU melakukan polling status register'],'TLB miss → cari di page table (page-table walk); bila tidak valid bisa berlanjut page fault.');
+P('os',2,'Perbedaan segmentation dan paging adalah…',['Segmentation mengikuti wilayah logis berukuran bervariasi; paging memakai blok berukuran tetap','Segmentation memakai blok tetap; paging berukuran bervariasi','Keduanya identik','Segmentation hanya untuk I/O'],'Segment = code, data, stack dengan ukuran bervariasi.');
+P('os',1,'Model klasik segmentation menggunakan … untuk lokasi awal dan batas ukuran segment.',['Base dan limit','Page dan frame','TX dan RX','Seek dan rotation'],'Base = alamat awal, limit = ukuran maksimum segment.');
+P('os',1,'x86 adalah keluarga ISA yang…',['Berkembang dari Intel 8086 dan umum pada PC serta server','Berbasis RISC dan dominan di smartphone','Hanya untuk mikrokontroler','Merupakan standar USB'],'x86 dari Intel 8086; ARM berbasis RISC.');
+P('os',1,'ARM adalah keluarga ISA yang…',['Berbasis RISC; dipakai di smartphone, embedded, laptop, dan server','Berkembang dari Intel 8086','Khusus mainframe IBM','Merupakan jenis NAND'],'ARM: RISC, luas dari mobile hingga server.');
+P('os',2,'Pada x86-64 modern, manajemen memori terutama memakai…',['Paging (segmentation penting secara historis/legacy)','Segmentation murni tanpa paging','Swapping ke pita','Base-limit tanpa page table'],'Slide x86: hierarchical page tables; segmentation legacy.');
+P('os',1,'Pada ARM, hardware yang menerjemahkan virtual address dan memeriksa permissions adalah…',['MMU (Memory Management Unit)','DMA engine','NIC','Spindle'],'MMU memakai translation tables bertingkat.');
+P('os',3,'Manakah yang termasuk PERBEDAAN (bukan prinsip bersama) x86 dan ARM menurut materi?',['Format page table, execution levels, translation granularity, dan register','Adanya virtual memory','Adanya TLB','Adanya address translation dan protection'],'Prinsip bersama: virtual memory, paging, TLB, translation, protection. Detail implementasi yang berbeda.');
+P('os',2,'Perbedaan VM dan container menurut materi adalah…',['VM menyediakan lingkungan mesin virtual; container mengisolasi workload pada kernel bersama','Container punya kernel sendiri; VM berbagi kernel','Keduanya hanya untuk mobile','VM adalah jenis scheduling'],'Container berbagi kernel host; VM mengemulasikan mesin.');
+P('os',2,'Heterogeneous computing dalam OS modern berarti…',['OS mengoordinasikan CPU, GPU, dan accelerator melalui driver dan runtime','OS hanya memakai satu jenis core','OS menolak GPU','OS berjalan tanpa driver'],'Sesuai slide Modern OS Directions.');
+P('os',3,'Menurut slide sintesis, response time sebuah aplikasi dapat dipengaruhi oleh…',['Waiting, page faults, I/O, dan overhead','Hanya kecepatan clock CPU','Hanya ukuran layar','Hanya jumlah RAM'],'Scheduling dan memory decision saling memengaruhi (combined effect).');
+P('os',3,'Alamat virtual 32-bit dengan ukuran page 4 KB. Pembagian bit page number dan offset adalah…',['20 bit page number, 12 bit offset','12 bit page number, 20 bit offset','22 bit page number, 10 bit offset','16 bit page number, 16 bit offset'],'4 KB = 2¹² byte → offset 12 bit; sisa 32 − 12 = 20 bit page number. (Pengayaan paging.)');
+P('os',3,'Dengan page 4 KB, alamat virtual 0x3A7C memiliki page number dan offset…',['Page 0x3, offset 0xA7C','Page 0x3A, offset 0x7C','Page 0xA7C, offset 0x3','Page 0x3A7, offset 0xC'],'Offset = 12 bit terbawah = 3 digit hex terakhir (A7C); page = sisanya (3).');
+P('os',3,'Jika page 0x3 dipetakan ke frame 0x7 (page 4 KB), alamat fisik dari alamat virtual 0x3A7C adalah…',['0x7A7C','0x3A7C','0xA7C7','0x7003'],'Offset tetap, page number diganti frame number: 0x7 | A7C = 0x7A7C.');
+I('os',1,'Singkatan dari Translation Lookaside Buffer adalah …','TLB','TLB.');
+I('os',1,'Komponen yang mengalihkan execution context ke task terpilih disebut …','dispatcher|dispatch','Scheduler memilih, dispatcher mengalihkan context.');
+I('os',1,'Tingkat penjadwalan yang memilih ready task berikutnya untuk CPU adalah … term scheduling.','short|short-term|jangka pendek|shortterm','Short-term scheduling.');
+I('os',1,'Event ketika page yang diakses memerlukan penanganan OS (mis. belum ada di RAM) disebut …','page fault|pagefault','Page fault.');
+I('os',1,'Blok berukuran tetap pada physical memory yang berukuran sama dengan page disebut …','frame|page frame','Frame.');
+I('os',3,'FCFS, semua tiba t=0, urutan P1, P2, P3 dengan burst 6, 3, 9. Rata-rata waiting time = …',{d:5,tol:.01},'Waiting: 0, 6, 9 → 15/3 = 5.');
+I('os',3,'SJF non-preemptive, semua tiba t=0, burst P1=6, P2=8, P3=7, P4=3. Rata-rata waiting time = …',{d:7,tol:.01},'Urutan P4, P1, P3, P2 → waiting 0, 3, 9, 16 → 28/4 = 7.');
+I('os',3,'Ukuran page 8 KB. Jumlah bit offset pada alamat = … bit.',{n:13},'8 KB = 2¹³ byte → 13 bit offset.');
+I('os',3,'Alamat virtual 32-bit, page 4 KB, page table satu level. Jumlah entri page table = 2 pangkat …',{n:20},'Page number 32 − 12 = 20 bit → 2²⁰ = 1.048.576 entri.');
+I('os',3,'Ruang alamat logis terdiri atas 64 page, masing-masing 1 KB. Alamat logis membutuhkan … bit.',{n:16},'64 = 2⁶ (page) dan 1 KB = 2¹⁰ (offset) → 6 + 10 = 16 bit.');
+I('os',1,'Kepanjangan MMU adalah …','Memory Management Unit','MMU = Memory Management Unit.');
+I('os',1,'Pemindahan state/memory process ke storage pada medium-term scheduling disebut …','swapping|swap','Swapping.');
+I('os',1,'ISA yang berkembang dari Intel 8086 adalah …','x86|x86-64|x8664|x 86','x86.');
+I('os',2,'Turnaround time = completion time − … time.','arrival|kedatangan|waktu kedatangan|arrival time','Turnaround = completion − arrival.');
+I('os',1,'Pendekatan desain kernel yang menjalankan sebagian besar layanan di luar kernel inti (kernel minimal) disebut …','microkernel|mikrokernel|micro kernel','Microkernel (vs monolithic dan hybrid).');
+
+/* ---------- P12–13 SISTEM BILANGAN ---------- */
+P('bil',1,'Komputer modern menggunakan sistem biner (basis-2) karena…',['Hardware hanya mengenali dua kondisi logika: 0 (off) dan 1 (on)','Biner paling mudah dibaca manusia','Biner memiliki 10 digit','Biner tidak dapat dikonversi ke basis lain'],'Dua kondisi logika → basis 2.');
+P('bil',1,'Sistem bilangan oktal memiliki basis dan digit…',['Basis 8, digit 0–7','Basis 8, digit 1–8','Basis 16, digit 0–F','Basis 2, digit 0–1'],'Oktal: 8 digit (0,1,2,3,4,5,6,7).');
+P('bil',1,'Digit heksadesimal F bernilai … dalam desimal.',['15','16','14','F tidak punya nilai'],'A=10, B=11, C=12, D=13, E=14, F=15.');
+P('bil',2,'Penulisan bilangan yang TIDAK valid adalah…',['1298₈','1011₂','70A₁₆','527₁₀'],'Oktal hanya memakai digit 0–7; angka 8 dan 9 tidak valid di basis 8.');
+P('bil',2,'Konversi biner ke oktal memakai kelompok 3 bit dan ke heksadesimal kelompok 4 bit karena…',['8 = 2³ dan 16 = 2⁴','Oktal punya 3 digit dan hex punya 4 digit','Itu aturan kesepakatan tanpa alasan matematis','3 dan 4 adalah bilangan prima'],'Setiap digit oktal tepat mewakili 3 bit, digit hex tepat 4 bit.');
+P('bil',2,'Saat mengelompokkan bit untuk konversi biner → oktal/hex, pengelompokan dimulai dari…',['Kanan (LSB), lalu tambahkan nol di kiri bila kurang','Kiri (MSB), lalu tambahkan nol di kanan','Tengah bilangan','Bit dengan nilai 1 pertama'],'Contoh 1110101₂ → 001 110 101 = 165₈. Mengelompokkan dari kiri memberi hasil salah.');
+P('bil',2,'Pada konversi desimal ke biner dengan pembagian berulang, hasil dibaca dari…',['Sisa pembagian terakhir ke pertama (bawah ke atas)','Sisa pertama ke terakhir (atas ke bawah)','Hasil bagi terbesar','Digit paling kiri bilangan desimal'],'Sisa pertama adalah LSB, sisa terakhir adalah MSB.');
+P('bil',1,'Contoh pada slide: 9₁₀ = …₂',['1001','1010','1100','0111'],'9 ÷ 2 = 4 s1; 4 ÷ 2 = 2 s0; 2 ÷ 2 = 1 s0; 1 ÷ 2 = 0 s1 → baca ke atas: 1001.');
+P('bil',2,'Contoh pada slide: 529₁₀ = …₈',['1021','1201','1102','2101'],'529 ÷ 8 = 66 s1; 66 ÷ 8 = 8 s2; 8 ÷ 8 = 1 s0; 1 ÷ 8 = 0 s1 → 1021₈.');
+P('bil',2,'Contoh pada slide: 2479₁₀ = …₁₆',['9AF','FA9','9FA','A9F'],'2479 ÷ 16 = 154 s15(F); 154 ÷ 16 = 9 s10(A); 9 ÷ 16 = 0 s9 → 9AF₁₆.');
+P('bil',1,'Contoh pada slide: 1011₂ = …₁₀',['11','13','9','10'],'8 + 0 + 2 + 1 = 11.');
+P('bil',2,'Contoh pada slide: 624₈ = …₁₀',['404','624','1572','412'],'6×64 + 2×8 + 4 = 384 + 16 + 4 = 404.');
+P('bil',2,'Contoh pada slide: 624₁₆ = …₁₀',['1572','404','1536','1600'],'6×256 + 2×16 + 4 = 1536 + 32 + 4 = 1572.');
+P('bil',2,'Hasil 110010₂ = …₈',['62','26','310','52'],'110 010 → 6 2 → 62₈.');
+P('bil',2,'Hasil 624₈ = …₂',['110010100','110100010','011001010','110010010'],'6=110, 2=010, 4=100 → 110 010 100.');
+P('bil',2,'Hasil 100111001011₂ = …₁₆',['9CB','9BC','BC9','93B'],'1001 1100 1011 → 9 C B.');
+P('bil',2,'Hasil 2AC₁₆ = …₂',['1010101100','1010110010','0010101011','1100101010'],'2=0010, A=1010, C=1100 → 0010 1010 1100 → 1010101100.');
+P('bil',3,'Konversi 755₈ ke heksadesimal (lewat biner) menghasilkan…',['1ED₁₆','7B5₁₆','1DE₁₆','ED1₁₆'],'755₈ → 111 101 101 → dikelompokkan 4 dari kanan: 0001 1110 1101 → 1ED₁₆ (=493₁₀).');
+P('bil',3,'Konversi 1F4₁₆ ke oktal menghasilkan…',['764₈','574₈','467₈','1764₈'],'1F4₁₆ = 0001 1111 0100 → 111 110 100 → 764₈ (=500₁₀).');
+P('bil',3,'Manakah bilangan yang nilainya PALING BESAR?',['256₁₀','11111111₂','377₈','FF₁₆'],'11111111₂ = 377₈ = FF₁₆ = 255. Jadi 256₁₀ yang terbesar.');
+P('bil',3,'Jika 121₍b₎ = 49₁₀, maka basis b adalah…',['6','7','8','5'],'b² + 2b + 1 = 49 → (b + 1)² = 49 → b = 6.');
+P('bil',2,'Nilai desimal terbesar yang dapat dinyatakan dengan 8 bit tanpa tanda adalah…',['255','256','127','512'],'2⁸ − 1 = 255.');
+P('bil',2,'Jumlah bit minimum untuk menyatakan 1000₁₀ dalam biner adalah…',['10','9','11','8'],'2⁹ = 512 < 1000 < 1024 = 2¹⁰ → 10 bit (1111101000₂).');
+P('bil',2,'Bilangan biner 32-bit dapat ditulis ringkas dengan … digit heksadesimal.',['8','4','16','32'],'Setiap digit hex = 4 bit → 32/4 = 8 digit.');
+P('bil',3,'Jika 25₍b₎ = 21₁₀, maka b = …',['8','9','6','7'],'2b + 5 = 21 → b = 8.');
+P('bil',1,'Nilai FFF₁₆ dalam desimal adalah…',['4095','4096','3840','255'],'16³ − 1 = 4095.');
+I('bil',1,'205₁₀ = …₂ (latihan slide)',{b:2,n:205},'Pembagian berulang ÷2 lalu baca sisa dari bawah: 11001101₂.');
+I('bil',1,'554₁₀ = …₂ (latihan slide)',{b:2,n:554},'554 = 512 + 32 + 8 + 2 → 1000101010₂.');
+I('bil',2,'789₁₀ = …₂ (latihan slide)',{b:2,n:789},'789 = 512 + 256 + 16 + 4 + 1 → 1100010101₂.');
+I('bil',1,'205₁₀ = …₈ (latihan slide)',{b:8,n:205},'205 ÷ 8 = 25 s5; 25 ÷ 8 = 3 s1; 3 ÷ 8 = 0 s3 → 315₈.');
+I('bil',1,'554₁₀ = …₈ (latihan slide)',{b:8,n:554},'554 ÷ 8 = 69 s2; 69 ÷ 8 = 8 s5; 8 ÷ 8 = 1 s0; 1 → 1052₈.');
+I('bil',2,'789₁₀ = …₈ (latihan slide)',{b:8,n:789},'789 ÷ 8 = 98 s5; 98 ÷ 8 = 12 s2; 12 ÷ 8 = 1 s4; 1 → 1425₈.');
+I('bil',1,'205₁₀ = …₁₆ (latihan slide)',{b:16,n:205},'205 ÷ 16 = 12 s13(D); 12 = C → CD₁₆.');
+I('bil',1,'554₁₀ = …₁₆ (latihan slide)',{b:16,n:554},'554 ÷ 16 = 34 s10(A); 34 ÷ 16 = 2 s2; 2 → 22A₁₆.');
+I('bil',2,'789₁₀ = …₁₆ (latihan slide)',{b:16,n:789},'789 ÷ 16 = 49 s5; 49 ÷ 16 = 3 s1; 3 → 315₁₆.');
+I('bil',1,'110101₂ = …₁₀ (latihan slide)',{n:53},'32 + 16 + 4 + 1 = 53.');
+I('bil',1,'10110110₂ = …₁₀ (latihan slide)',{n:182},'128 + 32 + 16 + 4 + 2 = 182.');
+I('bil',2,'111001011₂ = …₁₀ (latihan slide)',{n:459},'256 + 128 + 64 + 8 + 2 + 1 = 459.');
+I('bil',1,'527₈ = …₁₀ (latihan slide)',{n:343},'5×64 + 2×8 + 7 = 320 + 16 + 7 = 343.');
+I('bil',1,'634₈ = …₁₀ (latihan slide)',{n:412},'6×64 + 3×8 + 4 = 384 + 24 + 4 = 412.');
+I('bil',2,'1752₈ = …₁₀ (latihan slide)',{n:1002},'1×512 + 7×64 + 5×8 + 2 = 512 + 448 + 40 + 2 = 1002.');
+I('bil',1,'2A7₁₆ = …₁₀ (latihan slide)',{n:679},'2×256 + 10×16 + 7 = 512 + 160 + 7 = 679.');
+I('bil',2,'B4F₁₆ = …₁₀ (latihan slide)',{n:2895},'11×256 + 4×16 + 15 = 2816 + 64 + 15 = 2895.');
+I('bil',1,'1C9₁₆ = …₁₀ (latihan slide)',{n:457},'256 + 12×16 + 9 = 256 + 192 + 9 = 457.');
+I('bil',1,'1110101₂ = …₈ (latihan slide)',{b:8,n:117},'001 110 101 → 165₈.');
+I('bil',1,'01100101₂ = …₈ (latihan slide)',{b:8,n:101},'001 100 101 → 145₈.');
+I('bil',1,'101110011₂ = …₈ (latihan slide)',{b:8,n:371},'101 110 011 → 563₈.');
+I('bil',1,'723₈ = …₂ (latihan slide)',{b:2,n:467},'7=111, 2=010, 3=011 → 111010011₂.');
+I('bil',1,'154₈ = …₂ (latihan slide)',{b:2,n:108},'1=001, 5=101, 4=100 → 001101100 → 1101100₂.');
+I('bil',1,'607₈ = …₂ (latihan slide)',{b:2,n:391},'6=110, 0=000, 7=111 → 110000111₂.');
+I('bil',1,'101111000111₂ = …₁₆ (latihan slide)',{b:16,n:3015},'1011 1100 0111 → BC7₁₆.');
+I('bil',1,'100010001000₂ = …₁₆ (latihan slide)',{b:16,n:2184},'1000 1000 1000 → 888₁₆.');
+I('bil',1,'110101101011₂ = …₁₆ (latihan slide)',{b:16,n:3435},'1101 0110 1011 → D6B₁₆.');
+I('bil',1,'F1D₁₆ = …₂ (latihan slide)',{b:2,n:3869},'F=1111, 1=0001, D=1101 → 111100011101₂.');
+I('bil',1,'9B7₁₆ = …₂ (latihan slide)',{b:2,n:2487},'9=1001, B=1011, 7=0111 → 100110110111₂.');
+I('bil',1,'3AC₁₆ = …₂ (latihan slide)',{b:2,n:940},'3=0011, A=1010, C=1100 → 1110101100₂.');
+I('bil',2,'1000110₂ = …₁₀ (latihan pemantapan)',{n:70},'64 + 4 + 2 = 70.');
+I('bil',2,'11010010011₂ = …₁₀ (latihan pemantapan)',{n:1683},'1024 + 512 + 128 + 16 + 2 + 1 = 1683.');
+I('bil',2,'345₈ = …₁₀ (latihan pemantapan)',{n:229},'3×64 + 4×8 + 5 = 192 + 32 + 5 = 229.');
+I('bil',2,'11011101₂ = …₁₀ (soal “Kerjakanlah”)',{n:221},'128 + 64 + 16 + 8 + 4 + 1 = 221.');
+I('bil',2,'1101110₂ ubah ke oktal dan heksadesimal.',[['Oktal',{b:8,n:110}],['Heksadesimal',{b:16,n:110}]],'001 101 110 → 156₈; 0110 1110 → 6E₁₆ (=110₁₀).');
+I('bil',3,'755₈ = …₁₆',{b:16,n:493},'111 101 101 → 0001 1110 1101 → 1ED₁₆.');
+I('bil',3,'Jika 121₍b₎ = 49₁₀, berapakah b?',{n:6},'(b + 1)² = 49 → b = 6.');
+I('bil',2,'Nilai desimal maksimum dari bilangan biner 12 bit tanpa tanda adalah …',{n:4095},'2¹² − 1 = 4095.');
+
+/* ---------- P14 OPERASI ARITMATIKA BINER ---------- */
+P('ari',1,'Pada penjumlahan biner, 1 + 1 = …',['10₂: tulis 0, carry 1 ke kolom kiri','2: tulis 2','11₂: tulis 1, carry 1','0 tanpa carry'],'1 + 1 = 10₂ → tulis 0, pindahkan carry 1 ke kolom berikutnya.');
+P('ari',2,'Pada satu kolom, 1 + 1 + carry 1 menghasilkan…',['Tulis 1, carry 1','Tulis 0, carry 1','Tulis 1, tanpa carry','Tulis 0, carry 10'],'1 + 1 + 1 = 3 = 11₂ → tulis 1, carry 1.');
+P('ari',1,'Pada pengurangan biner, 0 − 1 menghasilkan…',['1 dengan borrow (pinjam) 1 dari kiri','0 tanpa borrow','−1','1 tanpa borrow'],'Tabel aturan: A=0, B=1 → hasil 1, borrow 1.');
+P('ari',2,'Tabel perkalian satu bit identik dengan operasi logika…',['AND','OR','XOR','NOT'],'Hanya 1 × 1 = 1; selain itu 0 → sama dengan AND.');
+P('ari',1,'Perkalian biner dikerjakan dengan…',['Hasil kali parsial dan pergeseran posisi, lalu dijumlahkan','Pengurangan berulang','Membaca sisa pembagian dari bawah','Kelompok 3 bit'],'Setiap bit pengali 1 menghasilkan salinan bilangan yang digeser; bit 0 menghasilkan baris nol.');
+P('ari',2,'Dalam pembagian panjang biner, jika bagian sementara ≥ pembagi maka…',['Bit hasil bagi 1, lalu kurangi dengan pembagi','Bit hasil bagi 0, turunkan bit berikutnya','Proses dihentikan','Tukar pembilang dan pembagi'],'Nilai ≥ pembagi → tulis 1 dan kurangkan; nilai < pembagi → tulis 0 dan turunkan bit berikutnya.');
+P('ari',1,'Rumus pemeriksaan hasil pembagian adalah…',['Pembilang = pembagi × hasil bagi + sisa','Pembagi = pembilang × sisa + hasil bagi','Sisa = pembilang + pembagi','Hasil bagi = pembilang − pembagi'],'Slide: pembilang = pembagi × hasil bagi + sisa.');
+P('ari',1,'Contoh slide: 1011₂ + 0110₂ = …₂',['10001','10011','1101','10000'],'11 + 6 = 17 = 10001₂.');
+P('ari',2,'Pada penjumlahan 1011₂ + 0110₂, berapa kali carry 1 terjadi?',['3','1','2','4'],'Kolom 2¹, 2², dan 2³ menghasilkan carry; carry terakhir menjadi digit paling kiri.');
+P('ari',1,'Contoh slide: 10110₂ − 01101₂ = …₂',['01001','01011','00111','10011'],'22 − 13 = 9 = 01001₂.');
+P('ari',2,'Pada 10110₂ − 01101₂, peminjaman (borrow) terjadi di bit…',['2⁰ dan 2³','2¹ dan 2²','2⁰ saja','2⁴ saja'],'Bit 2⁰: 0 − 1 pinjam dari 2¹; bit 2³: 0 − 1 pinjam dari 2⁴.');
+P('ari',1,'Contoh slide: 1011₂ × 0101₂ = …₂',['110111','111011','101111','110101'],'11 × 5 = 55 = 110111₂.');
+P('ari',2,'Pada 1011₂ × 0101₂, baris parsial yang bukan nol berasal dari bit pengali…',['2⁰ dan 2² (dua baris)','2¹ dan 2³','Semua bit (empat baris)','Hanya 2⁰'],'0101 bernilai 1 di posisi 2⁰ dan 2²: 1011 dan 1011 digeser dua tempat.');
+P('ari',2,'Menggeser bilangan biner satu posisi ke kiri (menambah 0 di kanan) sama dengan…',['Mengalikan 2','Membagi 2','Menambah 1','Mengalikan 10'],'Setiap geser kiri = × 2; geser dua tempat = × 4.');
+P('ari',1,'Contoh slide: 110010₂ ÷ 101₂ = …',['1010₂ sisa 0','1001₂ sisa 1','1100₂ sisa 0','101₂ sisa 101'],'50 ÷ 5 = 10 = 1010₂, sisa 0. Digit hasil bagi didapat berurutan 1 → 0 → 1 → 0.');
+P('ari',2,'Langkah pertama pada 110010₂ ÷ 101₂ (slide) adalah…',['Ambil 110₂ (≥ 101₂), tulis 1, sisa sementara 001₂','Ambil 11₂, tulis 1','Ambil 1100₂, tulis 10','Ambil 110010₂ langsung dan tulis 1010'],'Mulai dari tiga bit pertama karena pembagi 3 bit.');
+P('ari',3,'(1101₂ + 1011₂) × 10₂ = …₂',['110000','11000','1100000','101000'],'13 + 11 = 24; 24 × 2 = 48 = 110000₂.');
+P('ari',2,'111111₂ + 1₂ = …₂',['1000000','111110','1111111','100000'],'63 + 1 = 64 = 2⁶ → carry merambat sampai ujung.');
+P('ari',2,'10000₂ − 1₂ = …₂',['1111','1110','10001','0111'],'16 − 1 = 15 = 1111₂ → borrow merambat.');
+P('ari',3,'1111₂ × 1111₂ = …₂',['11100001','11110000','11111111','10000001'],'15 × 15 = 225 = 11100001₂.');
+P('ari',3,'Hasil kali dua bilangan biner 4-bit paling banyak membutuhkan … bit.',['8','4','5','16'],'Maksimum 15 × 15 = 225 < 256 = 2⁸ → paling banyak 8 bit (n + m).');
+P('ari',3,'Hasil jumlah dua bilangan biner 4-bit paling banyak membutuhkan … bit.',['5','4','8','6'],'Maksimum 15 + 15 = 30 < 32 → 5 bit (tambah satu bit carry).');
+P('ari',3,'1111011₂ ÷ 1011₂ = …',['1011₂ sisa 10₂','1010₂ sisa 11₂','1011₂ sisa 0','1100₂ sisa 1₂'],'123 ÷ 11 = 11 sisa 2 → 1011₂ sisa 10₂. Cek: 11 × 11 + 2 = 123.');
+I('ari',1,'1010₂ + 0101₂ = …₂ (latihan slide)',{b:2,n:15},'10 + 5 = 15 = 1111₂ (tidak ada carry).');
+I('ari',1,'1101₂ + 0111₂ = …₂ (latihan slide)',{b:2,n:20},'13 + 7 = 20 = 10100₂.');
+I('ari',2,'10111₂ + 01010₂ = …₂ (latihan slide)',{b:2,n:33},'23 + 10 = 33 = 100001₂.');
+I('ari',1,'11001₂ − 00111₂ = …₂ (latihan slide)',{b:2,n:18},'25 − 7 = 18 = 10010₂.');
+I('ari',2,'10110₂ − 01001₂ = …₂ (latihan slide)',{b:2,n:13},'22 − 9 = 13 = 01101₂.');
+I('ari',2,'100000₂ − 001101₂ = …₂ (latihan slide)',{b:2,n:19},'32 − 13 = 19 = 010011₂.');
+I('ari',1,'101₂ × 11₂ = …₂ (latihan slide)',{b:2,n:15},'5 × 3 = 15 = 1111₂.');
+I('ari',2,'110₂ × 101₂ = …₂ (latihan slide)',{b:2,n:30},'6 × 5 = 30 = 11110₂.');
+I('ari',2,'1011₂ × 11₂ = …₂ (latihan slide)',{b:2,n:33},'11 × 3 = 33 = 100001₂.');
+I('ari',2,'10100₂ ÷ 100₂ (latihan slide)',[['Hasil bagi (biner)',{b:2,n:5}],['Sisa (biner)',{b:2,n:0}]],'20 ÷ 4 = 5 sisa 0 → 101₂ sisa 0.');
+I('ari',2,'11110₂ ÷ 10₂ (latihan slide)',[['Hasil bagi (biner)',{b:2,n:15}],['Sisa (biner)',{b:2,n:0}]],'30 ÷ 2 = 15 sisa 0 → 1111₂ sisa 0.');
+I('ari',3,'11011₂ ÷ 101₂ (latihan slide)',[['Hasil bagi (biner)',{b:2,n:5}],['Sisa (biner)',{b:2,n:2}]],'27 ÷ 5 = 5 sisa 2 → 101₂ sisa 10₂. Cek: 5 × 5 + 2 = 27.');
+I('ari',3,'101101₂ ÷ 11₂',[['Hasil bagi (biner)',{b:2,n:15}],['Sisa (biner)',{b:2,n:0}]],'45 ÷ 3 = 15 → 1111₂ sisa 0.');
+I('ari',3,'(1110₂ − 101₂) × 11₂ = …₂',{b:2,n:27},'14 − 5 = 9; 9 × 3 = 27 = 11011₂.');
+I('ari',2,'1 + 1 + 1 (biner) = …₂',{b:2,n:3},'3 = 11₂ → tulis 1, carry 1.');
+</script>
+<script>
+{
+/* ===== util ===== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\n/g,'<br>');
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SUB={2:'₂',8:'₈',10:'₁₀',16:'₁₆'};
+const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹';
+const sup=n=>String(n).split('').map(d=>SUP[d]).join('');
+const tb=(n,b)=>n.toString(b).toUpperCase();
+const TOP={mem:['Memori Eksternal','P8–9'],io:['Input/Output','P10'],os:['Dukungan Sistem Operasi','P11'],bil:['Sistem Bilangan','P12–13'],ari:['Aritmatika Biner','P14']};
+const TCOL={mem:'var(--ink)',io:'var(--red)',os:'var(--mut)',bil:'var(--line)',ari:'var(--redt)'};
+const LV={1:'Dasar',2:'Menengah',3:'HOTS'};
+const cnt={};BANK.forEach(q=>{cnt[q.t]=(cnt[q.t]||0)+1;q.id=q.t+cnt[q.t]});
+$('#totq').textContent=BANK.length;
+
+/* ===== storage (per viewer, optional) ===== */
+const LSK='kuisOAK.v1';
+let store={hist:[],wrong:[],npm:0};
+try{const s=JSON.parse(localStorage.getItem(LSK)||'null');if(s)store=Object.assign(store,s)}catch(e){}
+const persist=()=>{try{localStorage.setItem(LSK,JSON.stringify(store))}catch(e){}};
+
+/* ===== langkah pengerjaan ===== */
+function stepsDec(n,b){
+  const w=String(n).length,L=[];let x=n;
+  while(x>0){const q=Math.floor(x/b),r=x%b;L.push(`${String(x).padStart(w)} ÷ ${b} = ${String(q).padEnd(w)} sisa ${r}${b===16&&r>9?' ('+tb(r,16)+')':''}`);x=q}
+  if(!L.length)L.push('0');
+  L[0]+='   ← digit paling kanan';
+  L.push(`Baca sisa dari bawah ke atas → ${tb(n,b)}${SUB[b]}`);
+  return L.join('\n');
+}
+function stepsToDec(s,b){
+  const n=s.length,terms=[],vals=[];
+  s.split('').forEach((c,i)=>{const v=parseInt(c,b),p=n-1-i;
+    if(b===2){if(v){terms.push('2'+sup(p));vals.push(2**p)}}
+    else{terms.push(`${c}${v>9?'('+v+')':''}×${b}${sup(p)}`);vals.push(v*b**p)}});
+  const t=vals.reduce((a,c)=>a+c,0);
+  return `${s}${SUB[b]} = ${terms.join(' + ')}\n= ${vals.join(' + ')}\n= ${t}₁₀`;
+}
+function stepsGroup(bin,b){
+  const k=b===8?3:4,pad=(k-bin.length%k)%k,s='0'.repeat(pad)+bin,g=s.match(new RegExp('.{'+k+'}','g')),d=g.map(x=>tb(parseInt(x,2),16));
+  return `Kelompokkan ${k} bit dari kanan${pad?` (tambah ${pad} nol di kiri)`:''}:\n${g.join(' ')}\n${d.map(x=>x.padStart(k)).join(' ')}\n= ${d.join('').replace(/^0+(?=.)/,'')}${SUB[b]}`;
+}
+function stepsExpand(str,b){
+  const k=b===8?3:4,g=str.split('').map(c=>parseInt(c,b).toString(2).padStart(k,'0'));
+  return `Ubah tiap digit menjadi ${k} bit:\n${str.split('').map((c,i)=>`${c}→${g[i]}`).join('  ')}\n= ${g.join(' ')}\n= ${g.join('').replace(/^0+(?=.)/,'')}₂ (nol di depan dibuang)`;
+}
+const sp=s=>s.split('').join(' ');
+function stepsAdd(a,b,L){
+  const S=tb(a+b,2),W=Math.max(S.length,L),cr=[];let c=0;
+  for(let i=0;i<W;i++){cr[i]=c;c=(((a>>i)&1)+((b>>i)&1)+c)>1?1:0}
+  const crow=Array.from({length:W},(_,j)=>cr[W-1-j]?'1':' ').join('');
+  const P=s=>s.padStart(W,' ');
+  const A=tb(a,2).padStart(L,'0'),B=tb(b,2).padStart(L,'0');
+  const nc=cr.filter(Boolean).length;
+  return `carry  ${sp(crow)}\n       ${sp(P(A))}\n    +  ${sp(P(B))}\n       ${'─'.repeat(2*W-1)}\n       ${sp(P(S))}\n\nTerjadi ${nc} carry. Cek desimal: ${a} + ${b} = ${a+b} = ${S}₂ ✓`;
+}
+function stepsSub(a,b,L){
+  const R=a-b,bw=[];let br=0;
+  for(let i=0;i<L;i++){let d=((a>>i)&1)-((b>>i)&1)-br;if(d<0){br=1;bw.push(i)}else br=0}
+  const A=tb(a,2).padStart(L,'0'),B=tb(b,2).padStart(L,'0'),Rs=tb(R,2).padStart(L,'0');
+  return `     ${sp(A)}\n  −  ${sp(B)}\n     ${'─'.repeat(2*L-1)}\n     ${sp(Rs)}\n\n${bw.length?'Peminjaman terjadi di bit '+bw.map(i=>'2'+sup(i)).join(', ')+' (0 − 1 → pinjam dari kiri).':'Tidak ada peminjaman.'}\nCek desimal: ${a} − ${b} = ${R} = ${Rs}₂ ✓`;
+}
+function stepsMul(a,b){
+  const A=tb(a,2),B=tb(b,2),P=tb(a*b,2),W=Math.max(P.length,A.length+B.length-1)+0;
+  const rows=[];for(let i=0;i<B.length;i++){const bit=(b>>i)&1;const r=(bit?A:'0'.repeat(A.length))+' '.repeat(i);rows.push(`  ${sp(r.padStart(W,' '))}   ← bit 2${sup(i)} = ${bit}`)}
+  const pad=s=>sp(s.padStart(W,' '));
+  return `  ${pad(A)}\n× ${pad(B)}\n  ${'─'.repeat(2*W-1)}\n${rows.join('\n')}\n  ${'─'.repeat(2*W-1)}\n  ${pad(P)}\n\nJumlahkan baris parsial → ${P}₂\nCek desimal: ${a} × ${b} = ${a*b} ✓`;
+}
+function stepsDiv(n,d){
+  const D=tb(n,2),Ds=tb(d,2),L=Ds.length,out=[];let p=parseInt(D.slice(0,L),2),idx=L,q='',k=1;
+  out.push(`Pembilang ${D}₂ (${n}), pembagi ${Ds}₂ (${d})`);
+  let line=`${k++}) Ambil ${D.slice(0,L)}`;
+  while(true){
+    if(p>=d){const r=p-d;line+=` → ${tb(p,2)} ≥ ${Ds} → tulis 1; ${tb(p,2)} − ${Ds} = ${tb(r,2)}`;q+='1';p=r}
+    else{line+=` → ${tb(p,2)} < ${Ds} → tulis 0`;q+='0'}
+    out.push(line);
+    if(idx>=D.length)break;
+    const bit=D[idx++];p=p*2+ +bit;line=`${k++}) Turunkan ${bit}`;
+  }
+  const Q=q.replace(/^0+(?=.)/,'');
+  out.push(`Hasil bagi = ${Q}₂, sisa = ${tb(p,2)}₂`);
+  out.push(`Cek: ${d} × ${parseInt(Q,2)} + ${p} = ${n} ✓`);
+  return out.join('\n');
+}
+
+/* ===== generator soal hitungan ===== */
+function distract(v,b,extra){
+  const s=tb(v,b),smart=[...(extra||[]),parseInt(s.split('').reverse().join(''),b)],more=[v+1,v-1,v+b,v-b,v+2];
+  if(b===2)for(let k=0;k<s.length;k++)more.push(v^(1<<k));
+  else for(let k=0;k<s.length;k++)more.push(v+b**k,v-b**k);
+  const out=[],seen=new Set([v]);
+  const take=x=>{if(out.length<3&&Number.isInteger(x)&&x>=0&&!seen.has(x)){seen.add(x);out.push(x)}};
+  smart.forEach(take);shuffle(more).forEach(take);
+  let g=2;while(out.length<3)take(v+g++);
+  return out;
+}
+const NB={d2b:[10,2],d2o:[10,8],d2h:[10,16],b2d:[2,10],o2d:[8,10],h2d:[16,10],b2o:[2,8],b2h:[2,16],o2b:[8,2],h2b:[16,2],o2h:[8,16],h2o:[16,8]};
+const GK={bil:[['d2b',3],['d2o',2],['d2h',2],['b2d',3],['o2d',2],['h2d',2],['b2o',2],['b2h',2],['o2b',1],['h2b',2],['o2h',1],['h2o',1]],ari:[['add',3],['sub',3],['mul',3],['div',3]]};
+function pickKind(ts){const pool=[];ts.forEach(t=>GK[t].forEach(([k,w])=>{for(let i=0;i<w;i++)pool.push([t,k])}));return pool[rnd(0,pool.length-1)]}
+function genQ(t,kind,pg){
+  let q,f,e,x,lv=2,o=null;
+  if(NB[kind]){
+    const [fb,tbse]=NB[kind];
+    let n=fb===2||tbse===2?rnd(20,1023):rnd(64,4095);
+    if(kind==='d2h'||kind==='h2d')n=rnd(256,9999);
+    const src=tb(n,fb);
+    q=`${src}${SUB[fb]} = …${SUB[tbse]}`;
+    if(fb===10)x=stepsDec(n,tbse);
+    else if(tbse===10)x=stepsToDec(src,fb);
+    else if(fb===2)x=stepsGroup(src,tbse);
+    else if(tbse===2)x=stepsExpand(src,fb);
+    else x=stepsExpand(src,fb)+'\n\nLalu:\n'+stepsGroup(tb(n,2),tbse);
+    lv=(fb!==2&&tbse!==2&&fb!==10&&tbse!==10)?3:(n>400?2:1);
+    e=fb===10?'Bagi berulang, baca sisa dari bawah ke atas.':tbse===10?'Kalikan tiap digit dengan bobot posisinya lalu jumlahkan.':'Gunakan kelompok bit (3 bit = 1 digit oktal, 4 bit = 1 digit hex).';
+    if(pg){const ex=[];if(tbse===10){const L=src.length;ex.push(n+fb**rnd(0,L-1),n-fb**rnd(0,L-1))}
+      if(fb===2&&tbse!==10){const k=tbse===8?3:4,r=(k-src.length%k)%k;ex.push(parseInt((src+'0'.repeat(r)),2))}
+      o=[n,...distract(n,tbse,ex)].map(v=>tb(v,tbse)+SUB[tbse]);}
+    f=[['',{b:tbse,n}]];
+  }else if(kind==='add'){
+    const a=rnd(5,63),b=rnd(3,63),L=Math.max(tb(a,2).length,tb(b,2).length);
+    q=`${tb(a,2).padStart(L,'0')}₂ + ${tb(b,2).padStart(L,'0')}₂ = …₂`;x=stepsAdd(a,b,L);e='Jumlahkan dari kolom kanan; 1 + 1 = 10 (tulis 0, carry 1).';lv=a+b>63?2:1;
+    if(pg)o=[a+b,...distract(a+b,2,[(a+b)&((1<<L)-1),a^b])].map(v=>tb(v,2)+'₂');
+    f=[['',{b:2,n:a+b}]];
+  }else if(kind==='sub'){
+    const a=rnd(12,63),b=rnd(3,a-1),L=tb(a,2).length;
+    q=`${tb(a,2)}₂ − ${tb(b,2).padStart(L,'0')}₂ = …₂`;x=stepsSub(a,b,L);e='Kurangi per kolom dari kanan; 0 − 1 = 1 dengan pinjam 1 dari kiri.';
+    if(pg)o=[a-b,...distract(a-b,2,[a^b,a-b+2])].map(v=>tb(v,2)+'₂');
+    f=[['',{b:2,n:a-b}]];
+  }else if(kind==='mul'){
+    const a=rnd(5,31),b=rnd(3,15);let pc=0;for(let i=0;i<5;i++)pc+=(b>>i)&1;
+    q=`${tb(a,2)}₂ × ${tb(b,2)}₂ = …₂`;x=stepsMul(a,b);e='Buat baris parsial (bit 1 → salin & geser, bit 0 → nol), lalu jumlahkan.';lv=2;
+    if(pg)o=[a*b,...distract(a*b,2,[a*pc,a*b+a,a*b-a])].map(v=>tb(v,2)+'₂');
+    f=[['',{b:2,n:a*b}]];
+  }else{
+    const d=rnd(2,13),qq=rnd(2,25),r=rnd(0,d-1),n=d*qq+r;
+    q=`${tb(n,2)}₂ ÷ ${tb(d,2)}₂ = … (hasil bagi dan sisa)`;x=stepsDiv(n,d);e='Pembagian panjang: ≥ pembagi tulis 1 lalu kurangi; < pembagi tulis 0 lalu turunkan bit.';lv=qq>7?3:2;
+    const S=(a,b)=>`${tb(a,2)}₂ sisa ${tb(b,2)}₂`;
+    if(pg){const c=[S(qq,r)],seen=new Set(c),cand=shuffle([[qq+1,r],[qq-1,r],[qq,(r+1)%d],[qq+1,Math.max(0,r-1)],[parseInt(tb(qq,2).split('').reverse().join(''),2),r],[qq,r+d]]);
+      for(const [a,b] of cand){const s=S(a,b);if(a>0&&!seen.has(s)&&c.length<4){seen.add(s);c.push(s)}}o=c}
+    f=[['Hasil bagi (biner)',{b:2,n:qq}],['Sisa (biner)',{b:2,n:r}]];
+  }
+  const base={t,lv,q,e,x,gen:1,id:'g'};
+  return pg?{...base,k:'pg',o}:{...base,k:'isi',f};
+}
+
+/* ===== pemeriksaan jawaban isian ===== */
+const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');
+function parseBase(s,b){
+  s=String(s||'').trim().toUpperCase().replace(/[\s_']/g,'');
+  s=s.replace(/[₀-₉].*$/,'').replace(/\((2|8|10|16)\)$/,'');
+  if(b===10){const m=s.replace(/^(\d{1,3})(\.\d{3})+$/,x=>x.replace(/\./g,'')).match(/\d+/);return m?parseInt(m[0],10):NaN}
+  if(b===16)s=s.replace(/^0X/,'');if(b===2)s=s.replace(/^0B/,'');if(b===8)s=s.replace(/^0O/,'');
+  const ok={2:/^[01]+$/,8:/^[0-7]+$/,16:/^[0-9A-F]+$/}[b];
+  return ok.test(s)?parseInt(s,b):NaN;
+}
+function matchF(spec,v){
+  if(typeof spec==='string')return spec.split('|').map(norm).includes(norm(v))&&norm(v)!=='';
+  if(spec.d!==undefined){const m=String(v||'').replace(',','.').match(/-?\d+(\.\d+)?/);return !!m&&Math.abs(parseFloat(m[0])-spec.d)<=(spec.tol??.01)}
+  return parseBase(v,spec.b||10)===spec.n;
+}
+const showF=spec=>typeof spec==='string'?spec.split('|')[0]:spec.d!==undefined?String(spec.d).replace('.',','):tb(spec.n,spec.b||10)+((spec.b||10)!==10?SUB[spec.b]:'');
+const hintF=spec=>typeof spec==='string'?'Ketik jawaban singkat; huruf besar/kecil tidak berpengaruh.':spec.d!==undefined?'Angka saja; koma atau titik desimal boleh.':(spec.b||10)===10?'Angka desimal saja, tanpa satuan juga boleh.':`Tulis dalam basis ${spec.b} tanpa subskrip${spec.b===16?' (A–F)':''}; nol di depan boleh.`;
+
+/* ===== konfigurasi ===== */
+const cfg={topics:new Set(Object.keys(TOP)),type:'mix',lv:'all',count:20,gen:10,mode:'latihan',per:60};
+const OPTS={type:[['mix','Campur'],['pg','Pilihan ganda'],['isi','Isian']],lv:[['all','Semua'],['1','Dasar'],['2','Menengah'],['3','HOTS / analisis']],count:[[10,'10'],[20,'20'],[30,'30'],[50,'50'],['all','Semua']],gen:[[0,'Tidak'],[5,'5'],[10,'10'],[20,'20']],mode:[['latihan','Latihan'],['ujian','Ujian']],per:[[45,'45 dtk'],[60,'60 dtk'],[90,'90 dtk']]};
+function renderPicks(){
+  for(const k in OPTS){$('#p-'+k).innerHTML=OPTS[k].map(([v,l],i)=>`<label><input class="sr" type="radio" name="${k}" id="${k}-${i}" value="${v}" ${String(cfg[k])===String(v)?'checked':''}><span class="bub"></span>${l}</label>`).join('')}
+  $('#topics').innerHTML=Object.keys(TOP).map(t=>{const n=BANK.filter(q=>q.t===t),pg=n.filter(q=>q.k==='pg').length;
+    return `<label class="trow"><input class="sr" type="checkbox" id="tp-${t}" value="${t}" ${cfg.topics.has(t)?'checked':''}><span class="bub"></span><span><b>${TOP[t][0]}</b><span class="pp">${TOP[t][1]}</span></span><span class="ct">${pg} PG · ${n.length-pg} isian</span></label>`}).join('');
+}
+function pool(c){return BANK.filter(q=>c.topics.has(q.t)&&(c.type==='mix'||q.k===c.type)&&(c.lv==='all'||q.lv==c.lv))}
+function plan(c){
+  const p=pool(c),gt=['bil','ari'].filter(t=>c.topics.has(t));
+  const g=gt.length?c.gen:0,ns=c.count==='all'?p.length:Math.min(p.length,c.count);
+  return {p,ns,g,gt};
+}
+function renderTally(){
+  const {p,ns,g}=plan(cfg),N=ns+g;
+  $('#tN').innerHTML=`${N}<small>soal</small>`;
+  $('#tSub').textContent=N?`${ns} dari bank soal${g?` + ${g} hitungan acak`:''} · ${cfg.mode==='ujian'?`waktu ${Math.ceil(N*cfg.per/60)} menit`:'tanpa batas waktu, langsung dibahas'}`:'Tidak ada soal yang cocok. Tambah topik atau longgarkan filter.';
+  const by={};p.forEach(q=>by[q.t]=(by[q.t]||0)+1);const tot=p.length||1;
+  $('#tMix').innerHTML=Object.keys(by).map(t=>`<span style="width:${by[t]/tot*100}%;background:${TCOL[t]}" title="${TOP[t][0]}"></span>`).join('');
+  $('#tLeg').innerHTML=Object.keys(by).map(t=>`<span><i style="background:${TCOL[t]}"></i>${TOP[t][0]} ${by[t]}</span>`).join('')+(p.length?'':'');
+  $('#start').disabled=!N;
+  $('#fs-per').hidden=cfg.mode!=='ujian';
+  $('#modeNote').textContent=cfg.mode==='ujian'?'Ujian: jawaban baru dinilai setelah dikumpulkan; waktu berjalan mundur.':'Latihan: setiap jawaban langsung diperiksa beserta pembahasannya.';
+  const w=store.wrong.filter(id=>BANK.some(q=>q.id===id));
+  $('#redo').hidden=!w.length;$('#redo').textContent=`Latih ${w.length} soal yang pernah salah`;
+  $('#hist').innerHTML=store.hist.length?`<h3>Riwayat</h3><ol>${store.hist.slice(0,6).map(h=>`<li><span class="sc">${h.s}</span><span>${esc(h.c)}/${esc(h.n)} benar · ${h.m==='ujian'?'ujian':'latihan'}</span><span class="note">${esc(h.d)}</span></li>`).join('')}</ol>`:'';
+}
+$('#cfg').addEventListener('change',ev=>{
+  const el=ev.target;
+  if(el.type==='checkbox'){el.checked?cfg.topics.add(el.value):cfg.topics.delete(el.value)}
+  else{const v=el.value;cfg[el.name]=/^\d+$/.test(v)?+v:v}
+  renderTally();
+});
+$('#allTop').onclick=()=>{Object.keys(TOP).forEach(t=>cfg.topics.add(t));renderPicks();renderTally()};
+
+/* ===== kuis ===== */
+let S=null,timer=null;
+function inst(q){
+  if(q.k!=='pg')return {q,a:null};
+  const idx=shuffle(q.o.map((_,i)=>i));return {q,o:idx.map(i=>q.o[i]),a:idx.indexOf(0)};
+}
+function startQuiz(items,mode,per,label){
+  S={items:items.map(inst),ans:items.map(()=>({v:null,done:false,ok:null,flag:false})),i:0,mode,per,t0:Date.now(),limit:mode==='ujian'?items.length*per:0,label:label||'',over:false};
+  if(location.hash!=='#kuis')location.hash='kuis';
+  go('kuis-aktif');renderQ();tick();clearInterval(timer);timer=setInterval(tick,1000);window.scrollTo(0,0);
+}
+function build(){
+  const {p,ns,g,gt}=plan(cfg);const items=shuffle([...p]).slice(0,ns);
+  for(let i=0;i<g;i++){const [t,k]=pickKind(gt);const pg=cfg.type==='pg'?true:cfg.type==='isi'?false:Math.random()<.5;items.push(genQ(t,k,pg))}
+  return shuffle(items);
+}
+function tick(){
+  if(!S)return;const el=$('#qClock');const sec=Math.floor((Date.now()-S.t0)/1000);
+  if(S.mode==='ujian'){const left=S.limit-sec;el.textContent=(left<0?'0:00':`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`);el.classList.toggle('low',left<=60);if(left<=0&&!S.over){finish(true)}}
+  else{const c=S.ans.filter(a=>a.done&&a.ok).length,d=S.ans.filter(a=>a.done).length;el.textContent=`${c}/${d} benar · ${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;el.classList.remove('low')}
+}
+function ansText(it,v){
+  if(v==null)return '— (kosong)';
+  if(it.q.k==='pg')return it.o[v];
+  return it.q.f.map((f,k)=>(f[0]?f[0]+': ':'')+(v[k]||'—')).join(' · ');
+}
+function rightText(it){return it.q.k==='pg'?it.o[it.a]:it.q.f.map(f=>(f[0]?f[0]+': ':'')+showF(f[1])).join(' · ')}
+function grade(it,v){
+  if(v==null)return false;
+  if(it.q.k==='pg')return v===it.a;
+  return it.q.f.every((f,k)=>matchF(f[1],v[k]));
+}
+function fbHTML(it,st){
+  const q=it.q;
+  return `<div class="fb ${st.ok?'ok':'no'}" role="status"><div class="v">${st.ok?'Benar ✓':st.v==null?'Kosong':'Salah ✕'}</div>
+  ${st.ok?'':`<p class="ans">Jawaban benar: ${fmt(rightText(it))}</p>`}
+  <p>${fmt(q.e||'')}</p>${q.x?`<pre class="steps">${esc(q.x)}</pre>`:''}</div>`;
+}
+function renderQ(){
+  const it=S.items[S.i],q=it.q,st=S.ans[S.i],N=S.items.length,show=S.mode==='latihan'&&st.done;
+  $('#qPos').textContent=`${S.i+1}/${N}`;
+  $('#qMeta').innerHTML=`<span>${S.label?esc(S.label)+' · ':''}${S.mode==='ujian'?'Mode ujian':'Mode latihan'}</span>`;
+  $('#qProg').style.width=(S.ans.filter(a=>a.done||a.v!=null).length/N*100)+'%';
+  let body;
+  if(q.k==='pg'){
+    body=`<div class="opts" role="group" aria-label="Pilihan jawaban">${it.o.map((o,j)=>{
+      let c='',mk='';
+      if(show){if(j===it.a){c='right';mk='Jawaban benar'}else if(j===st.v){c='wrong';mk='Jawabanmu'}}
+      else if(st.v===j)c='sel';
+      return `<button type="button" class="opt ${c}" data-j="${j}" aria-pressed="${st.v===j}" ${show?'disabled':''}><span class="bub">${'ABCDE'[j]}</span><span>${fmt(o)}</span><span class="mk">${mk}</span></button>`}).join('')}</div>`;
+  }else{
+    body=`<div class="fields">${q.f.map((f,k)=>{const val=st.v?st.v[k]||'':'';const cls=show?(matchF(f[1],val)?'okf':'nof'):'';
+      return `<label class="fld" for="fi${k}">${esc(f[0]||'Jawaban')}<input id="fi${k}" data-k="${k}" class="${cls}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(val)}" ${show?'readonly':''}><span class="h">${hintF(f[1])}</span></label>`}).join('')}</div>`;
+  }
+  const last=S.i===N-1;
+  let pri;
+  if(S.mode==='latihan'){pri=st.done?(last?'Lihat hasil':'Berikutnya →'):(q.k==='pg'?'':'Periksa')}
+  else pri=last?'Kumpulkan':'Berikutnya →';
+  $('#qCard').innerHTML=`<div class="qhead"><span class="qno">No. ${S.i+1}</span><span class="tag">${TOP[q.t][0]} · ${TOP[q.t][1]}</span><span class="pill ${q.lv===3?'lv3':''}">${LV[q.lv]}</span><span class="pill">${q.k==='pg'?'Pilihan ganda':'Isian'}${q.gen?' · acak':''}</span></div>
+  <div class="qtext">${fmt(q.q)}</div>${body}
+  ${show?fbHTML(it,st):''}
+  <div class="acts"><button type="button" class="btn flagb" id="bFlag" aria-pressed="${st.flag}">Ragu-ragu</button><button type="button" class="btn" id="bPrev" ${S.i?'':'disabled'}>← Sebelumnya</button><span class="sp"></span>${pri?`<button type="button" class="btn pri" id="bPri">${pri}</button>`:(!last?`<button type="button" class="btn" id="bSkip">Lewati →</button>`:'')}</div>`;
+  renderLJK();
+  const inp=$('#fi0');if(inp&&!show&&matchMedia('(min-width:900px)').matches)inp.focus({preventScroll:true});
+}
+function renderLJK(){
+  const N=S.items.length;
+  $('#ljk').innerHTML=S.ans.map((a,i)=>{let c='';
+    if(S.over||(S.mode==='latihan'&&a.done))c=a.ok?'ok':(a.v==null?'':'no');
+    else if(a.v!=null&&(S.items[i].q.k==='pg'||(a.v||[]).some(x=>x)))c='ans';
+    if(a.flag)c+=' flag';if(i===S.i)c+=' cur';
+    return `<button type="button" class="cell ${c}" data-i="${i}" aria-label="Soal ${i+1}">${i+1}<span class="b"></span></button>`}).join('');
+  const filled=S.ans.filter((a,i)=>a.done||(a.v!=null&&(S.items[i].q.k==='pg'||(a.v||[]).some(x=>x)))).length;
+  $('#ljkCount').textContent=`${filled}/${N}`;
+}
+function readFields(){const st=S.ans[S.i];const ins=[...document.querySelectorAll('#qCard input[data-k]')];if(ins.length){st.v=ins.map(x=>x.value)}}
+function check(){
+  const it=S.items[S.i],st=S.ans[S.i];
+  if(it.q.k!=='pg'){readFields();if(!st.v||st.v.every(x=>!x.trim())){const i=$('#fi0');i&&i.focus();return}}
+  if(st.v==null)return;
+  st.done=true;st.ok=grade(it,st.v);renderQ();tick();
+}
+function move(d){
+  if(S.items[S.i].q.k!=='pg'&&!S.ans[S.i].done)readFields();
+  const n=S.i+d;if(n<0||n>=S.items.length)return;S.i=n;renderQ();
+  const c=$('#qCard');if(c.getBoundingClientRect().top<0)c.scrollIntoView({block:'start'});
+}
+function primary(){
+  const st=S.ans[S.i],last=S.i===S.items.length-1;
+  if(S.mode==='latihan'){if(!st.done){check();return}if(last){finish(false)}else move(1);return}
+  if(S.items[S.i].q.k!=='pg')readFields();
+  if(last)askFinish();else move(1);
+}
+$('#qCard').addEventListener('click',ev=>{
+  const o=ev.target.closest('.opt');
+  if(o&&!o.disabled){const st=S.ans[S.i];const j=+o.dataset.j;
+    if(S.mode==='latihan'){st.v=j;check()}else{st.v=st.v===j?null:j;renderQ()}return}
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.id==='bPri')primary();else if(b.id==='bPrev')move(-1);else if(b.id==='bSkip')move(1);
+  else if(b.id==='bFlag'){if(S.items[S.i].q.k!=='pg')readFields();S.ans[S.i].flag=!S.ans[S.i].flag;renderQ()}
+});
+$('#qCard').addEventListener('input',ev=>{if(ev.target.dataset.k!=null&&S.mode==='ujian'){readFields();renderLJK()}});
+$('#ljk').addEventListener('click',ev=>{const c=ev.target.closest('.cell');if(!c)return;if(S.items[S.i].q.k!=='pg'&&!S.ans[S.i].done)readFields();S.i=+c.dataset.i;renderQ()});
+document.addEventListener('keydown',ev=>{
+  if(!S||S.over||$('#v-quiz').hidden||!$('#modal').hidden)return;
+  const inInput=ev.target.tagName==='INPUT';
+  if(ev.key==='Enter'){if(ev.target.tagName==='BUTTON')return;ev.preventDefault();primary();return}
+  if(inInput||ev.ctrlKey||ev.metaKey||ev.altKey)return;
+  const it=S.items[S.i];const k=ev.key.toLowerCase();
+  let j='abcde'.indexOf(k);if(j<0&&/^[1-5]$/.test(k))j=+k-1;
+  if(j>=0&&it.q.k==='pg'&&j<it.o.length){const b=document.querySelector(`.opt[data-j="${j}"]`);b&&!b.disabled&&b.click();return}
+  if(ev.key==='ArrowRight')move(1);else if(ev.key==='ArrowLeft')move(-1);
+  else if(k==='r')$('#bFlag')?.click();
+});
+function modal(title,body,btns){
+  $('#mT').textContent=title;$('#mB').textContent=body;
+  $('#mA').innerHTML=btns.map((b,i)=>`<button type="button" class="btn ${b[2]||''}" data-i="${i}">${b[0]}</button>`).join('');
+  $('#modal').hidden=false;($('#mA .pri')||$('#mA button')).focus();
+  $('#mA').onclick=ev=>{const x=ev.target.closest('button');if(!x)return;$('#modal').hidden=true;btns[+x.dataset.i][1]&&btns[+x.dataset.i][1]()};
+}
+$('#modal').addEventListener('keydown',ev=>{if(ev.key==='Escape')$('#modal').hidden=true});
+function askFinish(){
+  if(S.items[S.i].q.k!=='pg'&&!S.ans[S.i].done)readFields();
+  const empty=S.ans.filter((a,i)=>S.mode==='latihan'?!a.done:(a.v==null||(S.items[i].q.k!=='pg'&&!a.v.some(x=>x&&x.trim())))).length;
+  const fl=S.ans.filter(a=>a.flag).length;
+  modal('Kumpulkan sekarang?',`${empty?empty+' soal belum dijawab. ':'Semua soal sudah dijawab. '}${fl?fl+' soal ditandai ragu-ragu.':''}`,[['Kembali',null],['Kumpulkan',()=>finish(false),'pri']]);
+}
+$('#qFinish').onclick=askFinish;
+$('#qExit').onclick=()=>modal('Keluar dari kuis?','Kemajuan kuis ini tidak akan dinilai.',[['Lanjutkan kuis',null,'pri'],['Keluar',()=>{clearInterval(timer);S=null;go('kuis')}]]);
+
+/* ===== hasil ===== */
+function finish(timeUp){
+  clearInterval(timer);
+  if(!$('#v-quiz').hidden&&S.items[S.i].q.k!=='pg'&&!S.ans[S.i].done)readFields();
+  S.ans.forEach((a,i)=>{const it=S.items[i];if(!a.done){a.ok=grade(it,a.v);a.done=true}});
+  S.over=true;S.dur=Math.floor((Date.now()-S.t0)/1000);
+  const N=S.items.length,c=S.ans.filter(a=>a.ok).length,sc=Math.round(c/N*100);
+  const d=new Date();
+  store.hist.unshift({d:d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})+' '+d.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),s:sc,n:N,c,m:S.mode});
+  store.hist=store.hist.slice(0,10);
+  const W=new Set(store.wrong);
+  S.items.forEach((it,i)=>{if(it.q.gen)return;if(S.ans[i].ok)W.delete(it.q.id);else W.add(it.q.id)});
+  store.wrong=[...W];persist();
+  S.timeUp=timeUp;S.filter='all';renderResult();go('hasil');window.scrollTo(0,0);
+}
+function renderResult(){
+  const N=S.items.length,c=S.ans.filter(a=>a.ok).length,emp=S.ans.filter((a,i)=>a.v==null||(S.items[i].q.k!=='pg'&&!a.v.some(x=>x&&x.trim()))).length,sc=Math.round(c/N*100);
+  const by={};S.items.forEach((it,i)=>{const t=it.q.t;by[t]=by[t]||[0,0];by[t][1]++;if(S.ans[i].ok)by[t][0]++});
+  const bl={};S.items.forEach((it,i)=>{const l=it.q.lv;bl[l]=bl[l]||[0,0];bl[l][1]++;if(S.ans[i].ok)bl[l][0]++});
+  const row=(name,[a,b])=>`<div class="row"><span>${name}</span><span class="bar"><i class="${a/b<.6?'lo':''}" style="width:${a/b*100}%"></i></span><span class="v">${a}/${b}</span></div>`;
+  const m=Math.floor(S.dur/60),s=S.dur%60;
+  const verdict=sc>=85?'Siap untuk kuis besok.':sc>=70?'Sudah bagus. Ulangi yang salah sekali lagi.':sc>=50?'Separuh jalan. Baca ringkasan topik yang merah lalu ulangi.':'Mulai dari ringkasan, lalu kerjakan mode latihan per topik.';
+  const list=S.items.map((it,i)=>({it,a:S.ans[i],i})).filter(x=>S.filter==='all'||(S.filter==='no'&&!x.a.ok)||(S.filter==='flag'&&x.a.flag));
+  $('#v-result').innerHTML=`<div class="res-top"><div><p class="note">${S.timeUp?'Waktu habis, jawaban dikumpulkan otomatis. ':''}${S.label?esc(S.label)+' · ':''}${S.mode==='ujian'?'Mode ujian':'Mode latihan'}</p><div class="score">${sc}<small> / 100</small></div><p><b>${c} benar</b> · ${N-c-emp} salah · ${emp} kosong · ${m} menit ${s} detik</p><p>${verdict}</p></div>
+  <div><h3 style="margin-bottom:10px">Per topik</h3><div class="rows">${Object.keys(by).map(t=>row(TOP[t][0],by[t])).join('')}</div>
+  <h3 style="margin:16px 0 10px">Per tingkat</h3><div class="rows">${Object.keys(bl).sort().map(l=>row(LV[l],bl[l])).join('')}</div></div></div>
+  <div class="res-acts"><button class="btn pri" id="rWrong" type="button" ${c===N?'disabled':''}>Ulangi ${N-c} soal yang salah</button><button class="btn" id="rSame" type="button">Ulangi set ini (diacak)</button><button class="btn" id="rNew" type="button">Atur kuis baru</button></div>
+  <h2>Pembahasan</h2>
+  <div class="rev-f" role="group" aria-label="Saring pembahasan">${[['all','Semua ('+N+')'],['no','Salah/kosong ('+(N-c)+')'],['flag','Ragu-ragu ('+S.ans.filter(a=>a.flag).length+')']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}</div>
+  <div class="rev">${list.length?list.map(({it,a,i})=>`<div class="ri ${a.ok?'':'no'}"><div class="h"><b>No. ${i+1}</b><span class="st">${a.ok?'Benar ✓':a.v==null?'Kosong':'Salah ✕'}</span><span class="tag">${TOP[it.q.t][0]} · ${LV[it.q.lv]}${a.flag?' · ragu-ragu':''}</span></div>
+    <div class="q">${fmt(it.q.q)}</div><dl><dt>Jawabanmu</dt><dd>${fmt(ansText(it,a.v))}</dd>${a.ok?'':`<dt>Kunci</dt><dd>${fmt(rightText(it))}</dd>`}</dl>
+    <div class="e">${fmt(it.q.e||'')}</div>${it.q.x?`<pre class="steps">${esc(it.q.x)}</pre>`:''}</div>`).join(''):'<p class="note">Tidak ada soal pada saringan ini.</p>'}</div>`;
+}
+$('#v-result').addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.f){S.filter=b.dataset.f;renderResult();return}
+  if(b.id==='rWrong'){const it=S.items.filter((_,i)=>!S.ans[i].ok).map(x=>x.q);startQuiz(shuffle(it),'latihan',60,'Ulang soal salah')}
+  else if(b.id==='rSame'){startQuiz(shuffle(S.items.map(x=>x.q)),S.mode,S.per,S.label)}
+  else if(b.id==='rNew'){S=null;go('kuis')}
+});
+$('#start').onclick=()=>startQuiz(build(),cfg.mode,cfg.per,'');
+$('#redo').onclick=()=>{const it=BANK.filter(q=>store.wrong.includes(q.id));startQuiz(shuffle(it),'latihan',60,'Soal yang pernah salah')};
+
+/* ===== latihan NPM ===== */
+function npmItems(N){
+  const H=s=>s.replace(/N/g,N);
+  const L=[];
+  const toD=(no,s,b)=>{const str=H(s),n=parseInt(str,b);L.push({no,disp:`${str}${SUB[b]} = …₁₀`,raw:s,b,q:`${str}${SUB[b]} = …₁₀ (ubah ke desimal)`,f:[['',{n}]],x:stepsToDec(str.replace(/^0+(?=.)/,''),b),key:`${n}₁₀`})};
+  const toB=(no,s,b)=>{const str=H(s),n=parseInt(str,b),bin=tb(n,2);const x=(b===10?stepsDec(n,2):stepsExpand(str,b))+`\n\nKonversi balik untuk cek:\n`+(b===10?stepsToDec(bin,2):stepsGroup(bin,b));
+    L.push({no,disp:`${str}${SUB[b]} = …₂`,raw:s,b,q:`${str}${SUB[b]} = …₂ (lalu cek dengan konversi balik)`,f:[['',{b:2,n}]],x,key:`${bin}₂`})};
+  const toOH=(no,s,b)=>{const str=H(s),n=parseInt(str,b);const x=(b===10?stepsDec(n,8)+'\n\n'+stepsDec(n,16):stepsGroup(str,8)+'\n\n'+stepsGroup(str,16))+`\n\nCek balik: ${tb(n,8)}₈ = ${tb(n,16)}₁₆ = ${n}₁₀ ✓`;
+    L.push({no,disp:`${str}${SUB[b]} = …₈ = …₁₆`,raw:s,b,q:`${str}${SUB[b]}: ubah ke oktal dan heksadesimal`,f:[['Oktal',{b:8,n}],['Heksadesimal',{b:16,n}]],x,key:`${tb(n,8)}₈ dan ${tb(n,16)}₁₆`})};
+  toD('1a','1000110',2);toD('1b','11010010011',2);toD('1c','345',8);toD('1d','15324',8);toD('1e','1NAB',16);toD('1f','2FNE2',16);
+  toB('2a','2N8',10);toB('2b','513',8);toB('2c','NC2D',16);toB('2d','37N',10);
+  toOH('3a','2N9',10);toOH('3b','50N0',10);toOH('3c','1101110',2);
+  toD('4a','11011101',2);toB('4b','792N',10);
+  return L;
+}
+function renderNPM(){
+  const N=store.npm;
+  $('#digits').innerHTML=Array.from({length:10},(_,d)=>`<label for="dg${d}"><input class="sr" type="radio" name="npm" id="dg${d}" value="${d}" ${d===N?'checked':''}><span class="bub">${d}</span></label>`).join('');
+  $('#nlist').innerHTML=npmItems(N).map(it=>{const mark=it.raw.split('').map(ch=>ch==='N'?`<span class="nd">${N}</span>`:esc(ch)).join('')+SUB[it.b]+esc(it.disp.slice(it.disp.indexOf(' =')));
+    return `<div class="ni"><div class="t"><b>${it.no}</b><span>${mark}</span></div><details><summary>Kunci &amp; langkah</summary><p class="ky">${esc(it.key)}</p><pre class="steps">${esc(it.x)}</pre></details></div>`}).join('');
+}
+$('#digits').addEventListener('change',ev=>{store.npm=+ev.target.value;persist();renderNPM()});
+$('#npmGo').onclick=()=>{const L=npmItems(store.npm).map(it=>({t:'bil',lv:2,k:'isi',q:`Soal ${it.no}: ${it.q}`,f:it.f,e:`Kunci: ${it.key}`,x:it.x,gen:1,id:'npm'}));startQuiz(L,'latihan',60,`Latihan slide N = ${store.npm}`)};
+$('#npmKeys').onclick=()=>{const ds=[...document.querySelectorAll('#nlist details')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);$('#npmKeys').textContent=open?'Tutup semua kunci':'Buka semua kunci'};
+
+/* ===== ringkasan: tabel konversi ===== */
+$('#convTab').innerHTML=Array.from({length:16},(_,i)=>`<span>${i.toString(2).padStart(4,'0')} = ${tb(i,16)}${i<8?' · '+i.toString(2).padStart(3,'0')+' = '+i+'₈':''}</span>`).join('');
+
+/* ===== navigasi ===== */
+const VIEWS={kuis:'#v-setup','kuis-aktif':'#v-quiz',hasil:'#v-result','latihan-npm':'#v-npm',ringkasan:'#v-sum'};
+function go(v){
+  for(const k in VIEWS)$(VIEWS[k]).hidden=k!==v;
+  const tab=v==='kuis-aktif'||v==='hasil'?'kuis':v;
+  document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='kuis')renderTally();
+  if(v==='latihan-npm')renderNPM();
+}
+function route(){
+  const h=location.hash.slice(1);
+  if(h==='latihan-npm'||h==='ringkasan'){go(h);return}
+  if(h==='kuis'||!h){if(S&&!S.over){go('kuis-aktif');renderQ()}else if(S&&S.over){go('hasil')}else go('kuis')}
+}
+document.querySelector('.tabs').addEventListener('click',ev=>{const a=ev.target.closest('a');if(!a)return;ev.preventDefault();
+  if(location.hash==='#'+a.dataset.v)route();else location.hash=a.dataset.v;
+  if(a.dataset.v==='kuis'&&S&&S.over){S=null;go('kuis')}});
+window.addEventListener('hashchange',route);
+
+/* ===== boot (dengan pemulihan saat halaman diperbarui) ===== */
+function boot(data){
+  renderPicks();renderTally();
+  if(data&&data.S&&data.S.items&&!data.S.over){S=data.S;go('kuis-aktif');renderQ();clearInterval(timer);timer=setInterval(tick,1000);tick()}
+  else route();
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body></html>
